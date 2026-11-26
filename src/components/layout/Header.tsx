@@ -1,38 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, useScroll } from "motion/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { navigation } from "@/data/content";
+import { ArrowUpRight } from "lucide-react";
+import { consultationLink, navigation } from "@/data/content";
 import { site } from "@/lib/site";
 
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
 /**
- * Minimal header: wordmark, a live indicator naming the section in view, and a full-screen index menu.
- * The bar uses mix-blend-difference so it reads on both light and dark sections without switching themes.
+ * Opaque ivory bar that sits above the page (never over photography), with page links,
+ * a consultation CTA and an EXPLORE index that opens full screen.
  */
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState<{ label: string; index: number } | null>(null);
-  const { scrollYProgress } = useScroll();
-
-  useEffect(() => {
-    const sections = navigation
-      .map((n, index) => ({ el: document.querySelector<HTMLElement>(n.href), label: n.label, index }))
-      .filter((s): s is { el: HTMLElement; label: string; index: number } => Boolean(s.el));
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const match = sections.find((s) => s.el === e.target);
-          if (match) setCurrent({ label: match.label, index: match.index });
-        }
-        if (window.scrollY < window.innerHeight * 0.5) setCurrent(null);
-      },
-      { rootMargin: "-50% 0px -50% 0px" },
-    );
-    sections.forEach((s) => io.observe(s.el));
-    return () => io.disconnect();
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -49,105 +36,133 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 text-bone mix-blend-difference">
-        <div className="frame flex h-20 items-center justify-between gap-6">
-          <a href="#top" onClick={close} className="serif text-2xl tracking-tight" aria-label={`${site.name}, back to top`}>
-            Abdullah Anwaar
-          </a>
+      <header className="sticky top-0 z-50 border-b border-ink/12 bg-bone/95 text-ink backdrop-blur-md supports-[backdrop-filter]:bg-bone/88">
+        <div className="frame flex h-16 items-center justify-between gap-4 lg:h-20">
+          <Link href="/" onClick={close} className="group flex flex-col leading-none" aria-label={`${site.name}, home`}>
+            <span className="serif text-[1.55rem] tracking-tight lg:text-[1.8rem]">Abdullah Anwaar</span>
+            <span className="label mt-1 hidden text-[0.58rem] text-ink-soft sm:block">Business & IT Consultant · Dubai</span>
+          </Link>
 
-          <div aria-live="polite" className="label hidden h-4 min-w-48 overflow-hidden md:block">
-            <AnimatePresence mode="wait" initial={false}>
-              <m.span
-                key={current?.label ?? "intro"}
-                className="block"
-                initial={{ y: "100%" }}
-                animate={{ y: "0%" }}
-                exit={{ y: "-100%" }}
-                transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-              >
-                {current ? `${String(current.index + 1).padStart(2, "0")} — ${current.label}` : `${site.role} · ${site.locationShort}`}
-              </m.span>
-            </AnimatePresence>
-          </div>
+          <nav aria-label="Primary" className="hidden xl:block">
+            <ul className="flex items-center gap-7">
+              {navigation.map((item) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative py-2 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:bg-copper after:transition-transform after:duration-500 ${
+                        active ? "font-medium text-ink after:scale-x-100" : "text-ink-soft after:scale-x-0 hover:text-ink hover:after:scale-x-100"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-          <div className="flex items-center gap-6">
-            <a href="#contact" className="label hidden underline-offset-8 hover:underline sm:block">
-              Start a Conversation
-            </a>
+          <div className="flex items-center gap-2 sm:gap-4">
+            <Link
+              href={consultationLink.href}
+              onClick={close}
+              className="hidden min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-bone transition-colors hover:bg-copper-deep sm:inline-flex"
+            >
+              {consultationLink.label}
+              <ArrowUpRight aria-hidden className="size-4" />
+            </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
-              aria-controls="site-menu"
-              className="label flex min-h-11 items-center gap-3"
+              aria-controls="explore-panel"
+              className="flex min-h-11 items-center gap-3 rounded-full border border-ink/20 px-4 transition-colors hover:border-ink"
             >
-              <span>{open ? "Close" : "Menu"}</span>
-              <span aria-hidden className="relative block h-3 w-7">
-                <span className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-                <span className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+              <span className="label text-[0.68rem] text-ink">{open ? "Close" : "Explore"}</span>
+              <span aria-hidden className="relative block h-2.5 w-5">
+                <span className={`absolute left-0 h-[1.5px] w-full bg-ink transition-all duration-500 ${open ? "top-[4px] rotate-45" : "top-0"}`} />
+                <span className={`absolute left-0 h-[1.5px] bg-ink transition-all duration-500 ${open ? "top-[4px] w-full -rotate-45" : "top-[9px] w-3/5"}`} />
               </span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Reading progress: a hairline down the right edge */}
-      <m.div
-        aria-hidden
-        className="fixed right-0 top-0 z-40 hidden h-full w-px origin-top bg-copper lg:block"
-        style={{ scaleY: scrollYProgress }}
-      />
-
       <AnimatePresence>
         {open && (
-          <m.nav
-            id="site-menu"
-            aria-label="Site"
-            className="fixed inset-0 z-40 overflow-y-auto bg-forest text-bone"
+          <m.div
+            id="explore-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Explore the site"
+            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-forest text-bone lg:top-20"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="facade absolute inset-0" aria-hidden />
-            <div className="frame relative grid min-h-full gap-12 pb-12 pt-28 lg:grid-cols-12">
-              <ol className="lg:col-span-8">
-                {navigation.map((item, i) => (
-                  <li key={item.href} className="overflow-hidden border-b border-bone/10">
-                    <m.a
-                      href={item.href}
-                      onClick={close}
-                      className="group flex items-baseline gap-5 py-3 sm:py-4"
-                      initial={{ y: "100%" }}
-                      animate={{ y: "0%" }}
-                      transition={{ delay: 0.25 + i * 0.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      <span className="label w-8 text-sage">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="serif text-[clamp(2.4rem,6vw,5rem)] transition-[color,transform] duration-500 group-hover:translate-x-3 group-hover:text-copper-light">
-                        {item.label}
-                      </span>
-                    </m.a>
-                  </li>
-                ))}
-              </ol>
-              <m.div
+            <div aria-hidden className="facade absolute inset-0" />
+            <div className="frame relative grid gap-10 py-10 lg:grid-cols-12 lg:py-16">
+              <nav aria-label="Site" className="lg:col-span-8">
+                <ol>
+                  {navigation.map((item, i) => {
+                    const active = isActive(pathname, item.href);
+                    return (
+                      <li key={item.href} className="overflow-hidden border-b border-bone/12">
+                        <m.div
+                          initial={{ y: "100%" }}
+                          animate={{ y: "0%" }}
+                          transition={{ delay: 0.2 + i * 0.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                          <Link
+                            href={item.href}
+                            onClick={close}
+                            aria-current={active ? "page" : undefined}
+                            className="group grid grid-cols-[2.25rem_1fr] items-baseline gap-x-3 py-4 sm:grid-cols-[3rem_1fr_auto] sm:py-5"
+                          >
+                            <span className="label text-sage">{String(i + 1).padStart(2, "0")}</span>
+                            <span
+                              className={`serif text-[clamp(2.2rem,6vw,4.6rem)] transition-[color,transform] duration-500 group-hover:translate-x-2 ${
+                                active ? "italic text-copper-light" : "text-bone group-hover:text-copper-light"
+                              }`}
+                            >
+                              {item.label}
+                            </span>
+                            <span className="col-start-2 text-sm text-bone/65 sm:col-start-3 sm:text-right">
+                              {active ? "You are here" : item.note}
+                            </span>
+                          </Link>
+                        </m.div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </nav>
+              <m.aside
                 className="flex flex-col justify-end gap-6 lg:col-span-4"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
               >
-                <p className="serif text-3xl">{site.tagline}</p>
-                <p className="text-sm text-bone/60">
-                  {site.role}
+                <p className="serif text-3xl leading-tight sm:text-4xl">{site.tagline}</p>
+                <p className="text-sm leading-relaxed text-bone/70">
+                  One point of contact. The right specialists. Coordinated delivery.
                   <br />
                   {site.location}
                 </p>
-                <a href="#contact" onClick={close} className="label self-start border-b border-copper-light pb-1 text-copper-light">
-                  Start a Conversation
-                </a>
-              </m.div>
+                <Link
+                  href={consultationLink.href}
+                  onClick={close}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-copper px-6 text-sm font-medium text-bone transition-colors hover:bg-copper-deep"
+                >
+                  {consultationLink.label}
+                  <ArrowUpRight aria-hidden className="size-4" />
+                </Link>
+              </m.aside>
             </div>
-          </m.nav>
+          </m.div>
         )}
       </AnimatePresence>
     </>

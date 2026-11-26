@@ -31,19 +31,24 @@ export function ServiceArt({ id, className = "" }: { id: ServiceKey; className?:
           <path d="M310 122v-14M90 128h-24" />
         </g>
       )}
-      {id === "technology" && (
+      {id === "support" && (
         <g {...s}>
-          {/* Browser window connected to system nodes */}
-          <rect x="40" y="50" width="200" height="140" />
-          <path d="M40 72h200" />
-          <circle cx="54" cy="61" r="3" />
-          <circle cx="66" cy="61" r="3" />
-          <path d="M60 96h90M60 112h140M60 128h120M60 160h60" opacity="0.6" />
-          <path d="M240 120h50M290 120V60h50M290 120v60h50M290 120h70" />
-          <rect x="340" y="46" width="28" height="28" />
-          <rect x="340" y="166" width="28" height="28" />
-          <circle cx="368" cy="120" r="14" />
-          <path d="M120 190v40M80 250h80M100 230h40" opacity="0.5" />
+          {/* One contact at the centre of connected providers */}
+          <rect x="165" y="120" width="70" height="44" />
+          <path d="M180 142h40" />
+          {[
+            [60, 50],
+            [300, 50],
+            [40, 200],
+            [320, 210],
+            [180, 250],
+          ].map(([x, y]) => (
+            <g key={x + "-" + y}>
+              <rect x={x} y={y} width="48" height="30" />
+              <path d={`M${x + 24} ${y + 15}L200 142`} opacity="0.45" strokeDasharray="4 5" />
+            </g>
+          ))}
+          <path d="M20 290h360" opacity="0.4" />
         </g>
       )}
       {id === "marketing" && (

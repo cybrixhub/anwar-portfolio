@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Plus } from "lucide-react";
+import { ConsultCta } from "@/components/ui/ConsultCta";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { PageHero } from "@/components/ui/PageHero";
+import { faqs } from "@/data/content";
+
+export const metadata: Metadata = {
+  title: "FAQ",
+  description: "Straight answers about starting or growing a business in Dubai with Abdullah Anwaar's coordinated consultancy.",
+  alternates: { canonical: "/faq" },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
+/** Native <details> accordions: accessible, keyboard-friendly and zero JavaScript. */
+export default function FaqPage() {
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <PageHero
+        eyebrow="Frequently asked questions"
+        title={
+          <>
+            Have questions about doing business <em className="text-copper-deep">in Dubai?</em>
+          </>
+        }
+        intro="Clear answers about how the consultancy works, what Abdullah does, and what no one can promise."
+      />
+
+      <section aria-label="Questions and answers" className="bg-bone py-16 sm:py-24">
+        <div className="frame grid gap-12 lg:grid-cols-12">
+          <aside className="lg:col-span-3">
+            <div className="lg:sticky lg:top-32">
+              <p className="label text-copper-deep">{faqs.length} questions</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+                Can&apos;t find your answer? Ask it during a consultation — there&apos;s no obligation.
+              </p>
+              <Link href="/contact" className="label mt-6 inline-flex min-h-11 items-center border-b border-copper-deep text-copper-deep">
+                Book a consultation
+              </Link>
+            </div>
+          </aside>
+
+          <div className="border-t border-ink/15 lg:col-span-9">
+            {faqs.map((f, i) => (
+              <details key={f.q} className="faq group border-b border-ink/15" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-start gap-4 py-6 sm:gap-6 sm:py-7 [&::-webkit-details-marker]:hidden">
+                  <span className="label w-8 shrink-0 pt-2 text-copper-deep">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="serif flex-1 text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight text-ink">{f.q}</span>
+                  <span
+                    aria-hidden
+                    className="mt-1 grid size-10 shrink-0 place-items-center rounded-full border border-ink/25 text-ink transition-all duration-500 group-open:rotate-45 group-open:border-copper group-open:bg-copper group-open:text-bone"
+                  >
+                    <Plus className="size-4" />
+                  </span>
+                </summary>
+                <div className="faq-answer pb-8 pl-12 pr-2 sm:pl-14 sm:pr-16">
+                  <p className="max-w-2xl text-lg leading-relaxed text-ink-soft">{f.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ConsultCta secondary={{ label: "Browse services", href: "/services" }} />
+    </>
+  );
+}

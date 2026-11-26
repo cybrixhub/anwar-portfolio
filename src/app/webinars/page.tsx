@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { ConsultCta } from "@/components/ui/ConsultCta";
+import { PageHero } from "@/components/ui/PageHero";
+import { ScheduleList } from "@/components/webinars/ScheduleList";
+import { webinars } from "@/data/webinars";
+
+export const metadata: Metadata = {
+  title: "Webinars",
+  description: "Free educational webinars with Abdullah Anwaar: How to Start Business in Dubai, and How to Represent Your Business Digitally.",
+  alternates: { canonical: "/webinars" },
+};
+
+export default function WebinarsPage() {
+  return (
+    <>
+      <PageHero
+        tone="dark"
+        eyebrow="Webinars"
+        title={
+          <>
+            Learn the ground <em className="text-copper-light">before you build.</em>
+          </>
+        }
+        intro="Two practical sessions presented by Abdullah Anwaar — one on starting a business in Dubai, one on how your business shows up online."
+      />
+
+      {webinars.map((w, i) => {
+        const forest = w.theme === "forest";
+        const flip = i % 2 === 1;
+        return (
+          <section
+            key={w.slug}
+            aria-labelledby={`${w.slug}-title`}
+            className={`relative overflow-hidden py-16 sm:py-24 ${forest ? "bg-limestone text-ink" : "bg-bone text-ink"}`}
+          >
+            <div className="frame grid gap-10 lg:grid-cols-12 lg:items-center">
+              <Link
+                href={`/webinars/${w.slug}`}
+                className={`group relative block overflow-hidden lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""}`}
+                aria-label={`${w.title} — details`}
+              >
+                <div className="relative aspect-[4/5]">
+                  <Image
+                    src={w.portrait}
+                    alt={w.portraitAlt}
+                    fill
+                    sizes="(min-width: 1024px) 38vw, 92vw"
+                    className="object-cover object-[50%_22%] transition-transform duration-1000 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <span className={`label absolute left-0 top-0 px-4 py-3 text-bone ${forest ? "bg-forest" : "bg-copper-deep"}`}>Webinar {w.number}</span>
+              </Link>
+
+              <div className={`lg:col-span-6 ${flip ? "lg:order-1" : "lg:col-start-7"}`}>
+                <p className={`label ${forest ? "text-forest" : "text-copper-deep"}`}>Presented by Abdullah Anwaar</p>
+                <h2 id={`${w.slug}-title`} className="serif mt-5 text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.92]">
+                  {w.title}
+                </h2>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{w.intro}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {w.topics.slice(0, 5).map((t) => (
+                    <li key={t.title} className="border border-ink/20 px-3 py-1.5 text-xs text-ink">
+                      {t.title}
+                    </li>
+                  ))}
+                  <li className="px-1 py-1.5 text-xs text-ink-soft">+{w.topics.length - 5} more</li>
+                </ul>
+                <div className="mt-8 max-w-md">
+                  <ScheduleList schedule={{ ...w.schedule, deadline: null }} />
+                </div>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href={`/webinars/${w.slug}/register`}
+                    className={`inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-7 text-sm font-medium text-bone transition-colors ${
+                      forest ? "bg-forest hover:bg-forest-soft" : "bg-copper-deep hover:bg-ink"
+                    }`}
+                  >
+                    Register
+                    <ArrowUpRight aria-hidden className="size-4" />
+                  </Link>
+                  <Link
+                    href={`/webinars/${w.slug}`}
+                    className="inline-flex min-h-14 items-center justify-center rounded-full border border-ink/25 px-7 text-sm text-ink transition-colors hover:border-ink"
+                  >
+                    View details
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      <ConsultCta
+        title={
+          <>
+            Prefer to talk about <em className="text-copper-light">your own business?</em>
+          </>
+        }
+        body="A webinar covers the general picture. A consultation looks at your goals, your challenges and the specialists that could help."
+      />
+    </>
+  );
+}

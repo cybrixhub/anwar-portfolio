@@ -1,12 +1,12 @@
+import Link from "next/link";
 import Image from "next/image";
 import portrait from "../../../public/images/abdullah-portrait-desk.jpg";
 
 const remFacts: [string, string][] = [
   ["Role", "Business systems implementation"],
   ["Context", "Previous role at REM"],
-  ["Sector", "Real estate"],
   ["Location", "Dubai, UAE"],
-  ["Duration", "Approximately three years"],
+  ["Scope", "More than 500 companies"],
 ];
 
 /**
@@ -15,10 +15,10 @@ const remFacts: [string, string][] = [
  */
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="relative overflow-hidden bg-limestone py-24 md:py-36">
+    <section aria-labelledby="experience-title" className="relative overflow-hidden bg-limestone py-20 sm:py-28 lg:py-36">
       <div className="frame">
         <div className="grid gap-6 border-t border-ink/15 pt-6 lg:grid-cols-12">
-          <p className="label text-copper-deep lg:col-span-3">(08) — Experience</p>
+          <p className="label text-copper-deep lg:col-span-3">Experience</p>
           <p className="label text-ink-soft lg:col-span-6">Case files</p>
         </div>
 
@@ -30,7 +30,7 @@ export function Experience() {
         <article className="mt-20 grid gap-10 border-t border-ink pt-8 lg:grid-cols-12">
           <header className="lg:col-span-3">
             <p className="label text-copper-deep">Case file 01</p>
-            <h3 className="serif mt-4 text-4xl text-ink">Business systems for Dubai real estate</h3>
+            <h3 className="serif mt-4 text-4xl text-ink">Business systems with REM</h3>
           </header>
 
           <div className="relative lg:col-span-5">
@@ -38,9 +38,7 @@ export function Experience() {
               500+
             </p>
             <p className="mt-6 max-w-md leading-relaxed text-ink-soft">
-              Through his previous work with REM, Abdullah helped implement business systems for more than 500
-              real-estate companies — working directly with owners, sales teams and operations staff so the systems were
-              actually adopted in day-to-day work.
+              Through his previous work with REM, Abdullah helped more than 500 companies set up business systems — working directly with owners, sales teams and operations staff so the systems were actually adopted in day-to-day work.
             </p>
             <p className="label mt-6 text-ink-soft">
               <span className="sr-only">More than 500 companies. </span>Attribution: previous role at REM · not clients
@@ -79,9 +77,9 @@ export function Experience() {
             <p className="text-sm leading-relaxed text-ink-soft">
               The working method behind each engagement, with five phases and a concrete deliverable at every step.
             </p>
-            <a href="#journey" className="label self-start border-b border-copper-deep pb-1 text-copper-deep transition-colors hover:text-ink">
+            <Link href="/#journey" className="label self-start border-b border-copper-deep pb-1 text-copper-deep transition-colors hover:text-ink">
               Travel the journey ↗
-            </a>
+            </Link>
           </div>
         </article>
 

@@ -1,21 +1,19 @@
+import { SectionTag } from "@/components/ui/SectionTag";
 import { WordsReveal } from "@/components/animations/WordsReveal";
 import { networkLoop } from "@/data/content";
 import { AccountabilityLoop } from "./network/AccountabilityLoop";
 
 const principles = [
-  { title: "Fit over commission", body: "Introductions are based on your scope, budget and timing." },
-  { title: "Commitments followed up", body: "Agreed deliverables are tracked, and slipped deadlines are chased." },
-  { title: "Honest by design", body: "No paid endorsements, no invented partnerships, no guaranteed results." },
+  { title: "Matched to your needs", body: "Introductions consider the needs of each project, drawing on experience with providers in Dubai." },
+  { title: "Commitments followed up", body: "Abdullah follows up on agreed work and helps address issues with the provider." },
+  { title: "Honest about limits", body: "Each specialist remains responsible for their own work. Approvals and results can't be guaranteed." },
 ];
 
 export function Network() {
   return (
-    <section id="network" aria-labelledby="network-title" className="relative overflow-hidden bg-forest-deep py-24 text-bone md:py-36">
+    <section id="network" aria-labelledby="network-title" className="relative overflow-hidden bg-ink py-20 text-bone sm:py-28 lg:py-36">
       <div className="frame">
-        <div className="grid gap-6 border-t border-bone/15 pt-6 lg:grid-cols-12">
-          <p className="label text-copper-light lg:col-span-3">(07) — The network</p>
-          <p className="label text-bone/60 lg:col-span-6">Accountability, in a loop</p>
-        </div>
+        <SectionTag index="07" label="Trust & accountability" note="How the network works" tone="dark" />
 
         <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
@@ -27,8 +25,7 @@ export function Network() {
               className="serif text-[clamp(3rem,6.4vw,6.4rem)]"
             />
             <p className="mt-8 max-w-md leading-relaxed text-bone/70">
-              Each engagement ends with your feedback on how the specialists performed against what was agreed. That
-              feedback decides who gets recommended next, so the network keeps getting more reliable.
+              Experience with each provider — and your feedback on how the agreed work went — informs who is recommended next time. Responsibilities are clarified as part of the agreed scope.
             </p>
             <ul className="mt-12 border-t border-bone/15">
               {principles.map((p) => (

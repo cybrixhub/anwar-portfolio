@@ -1,67 +1,87 @@
-import { navigation } from "@/data/content";
+import Link from "next/link";
+import { consultationLink, navigation } from "@/data/content";
 import { services } from "@/data/services";
+import { webinars } from "@/data/webinars";
 import { site } from "@/lib/site";
 
 export function Footer() {
   const { email, phone, whatsapp } = site.contact;
-  const contactLinks = [
+  const direct = [
     email && { label: email, href: `mailto:${email}` },
     phone && { label: phone, href: `tel:${phone.replace(/\s/g, "")}` },
-    whatsapp && { label: "WhatsApp", href: `https://wa.me/${whatsapp}`, external: true },
-    ...site.socials.map((s) => ({ ...s, external: true })),
-    { label: "Write a letter", href: "#enquiry" },
-  ].filter(Boolean) as { label: string; href: string; external?: boolean }[];
+    whatsapp && { label: "WhatsApp", href: `https://wa.me/${whatsapp}` },
+    ...site.socials,
+  ].filter(Boolean) as { label: string; href: string }[];
 
   return (
     <footer className="relative overflow-hidden bg-ink text-bone">
-      <div className="frame grid gap-12 pb-10 pt-20 md:grid-cols-12">
-        <div className="md:col-span-4">
-          <p className="serif text-3xl">{site.tagline}</p>
-          <p className="mt-6 text-sm text-bone/60">
+      <div className="frame grid gap-12 pb-12 pt-20 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="sm:col-span-2 lg:col-span-4">
+          <p className="serif text-3xl leading-tight sm:text-4xl">{site.tagline}</p>
+          <p className="mt-6 text-sm leading-relaxed text-bone/70">
             {site.role}
             <br />
             {site.location}
           </p>
+          <Link
+            href={consultationLink.href}
+            className="mt-8 inline-flex min-h-12 items-center rounded-full bg-copper px-6 text-sm font-medium text-bone transition-colors hover:bg-copper-deep"
+          >
+            {consultationLink.label}
+          </Link>
         </div>
-        <nav aria-label="Footer" className="md:col-span-3">
-          <p className="label text-sage">Index</p>
-          <ul className="mt-5 space-y-2.5 text-sm text-bone/75">
-            {navigation.map((n) => (
+
+        <nav aria-label="Footer" className="lg:col-span-2">
+          <p className="label text-sage">Pages</p>
+          <ul className="mt-5 space-y-3 text-sm text-bone/80">
+            {[...navigation, { label: "Consultation", href: consultationLink.href }].map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="transition-colors hover:text-copper-light">
+                <Link href={n.href} className="transition-colors hover:text-copper-light">
                   {n.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="md:col-span-3">
+
+        <div className="lg:col-span-3">
           <p className="label text-sage">Services</p>
-          <ul className="mt-5 space-y-2.5 text-sm text-bone/75">
+          <ul className="mt-5 space-y-3 text-sm text-bone/80">
             {services.map((s) => (
               <li key={s.id}>
-                <a href={`#service-${s.id}`} className="transition-colors hover:text-copper-light">
+                <Link href={`/services#${s.id}`} className="transition-colors hover:text-copper-light">
                   {s.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
-        <div className="md:col-span-2">
-          <p className="label text-sage">Contact</p>
-          <ul className="mt-5 space-y-2.5 text-sm text-bone/75">
-            {contactLinks.map((c) => (
-              <li key={c.href}>
-                <a
-                  href={c.href}
-                  {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="break-all transition-colors hover:text-copper-light"
-                >
-                  {c.label}
-                </a>
+
+        <div className="lg:col-span-3">
+          <p className="label text-sage">Webinars</p>
+          <ul className="mt-5 space-y-3 text-sm text-bone/80">
+            {webinars.map((w) => (
+              <li key={w.slug}>
+                <Link href={`/webinars/${w.slug}`} className="transition-colors hover:text-copper-light">
+                  {w.title}
+                </Link>
               </li>
             ))}
           </ul>
+          {direct.length > 0 && (
+            <>
+              <p className="label mt-10 text-sage">Contact</p>
+              <ul className="mt-5 space-y-3 text-sm text-bone/80">
+                {direct.map((c) => (
+                  <li key={c.href}>
+                    <a href={c.href} className="break-all transition-colors hover:text-copper-light">
+                      {c.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
 
@@ -69,11 +89,11 @@ export function Footer() {
         Abdullah Anwaar
       </p>
 
-      <div className="frame flex flex-col gap-2 border-t border-bone/10 py-6 text-xs text-bone/50 sm:flex-row sm:justify-between">
+      <div className="frame flex flex-col gap-2 border-t border-bone/10 py-6 text-xs text-bone/60 sm:flex-row sm:justify-between">
         <p>
           © {site.copyrightYear} {site.name}. All rights reserved.
         </p>
-        <p>Specialist services are delivered by independent partners and coordinated by {site.name}.</p>
+        <p>Specialist services are delivered by independent providers and coordinated by {site.name}.</p>
       </div>
     </footer>
   );

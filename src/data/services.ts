@@ -1,4 +1,8 @@
-export type ServiceKey = "setup" | "office" | "technology" | "marketing" | "people";
+/** Source: service catalogue, PDF page 4 ("Proposed service catalogue") */
+
+export type ServiceKey = "setup" | "office" | "marketing" | "people" | "support";
+
+export type ServiceItem = { title: string; description: string };
 
 export type ServiceChapter = {
   id: ServiceKey;
@@ -7,10 +11,10 @@ export type ServiceChapter = {
   /** Short name used in the ecosystem orbit */
   short: string;
   summary: string;
-  capabilities: string[];
+  items: ServiceItem[];
   /** What Abdullah does personally */
   advise: string;
-  /** What independent specialist partners deliver */
+  /** What independent specialists deliver */
   partners: string;
 };
 
@@ -18,90 +22,109 @@ export const services: ServiceChapter[] = [
   {
     id: "setup",
     index: "01",
-    title: "Business Setup & Consulting",
+    title: "Business Setup",
     short: "Setup",
-    summary: "From the first question to a licensed, operating entity — with a plan you understand before you spend.",
-    capabilities: [
-      "Company formation guidance",
-      "Mainland and Free Zone guidance",
-      "Licensing consultation",
-      "Business planning",
-      "Market research",
-      "Office search",
-      "Business expansion",
+    summary: "Start your business in Dubai — from the first plan to a licensed company with the essentials in place.",
+    items: [
+      {
+        title: "Business Planning & Consultancy",
+        description: "Get practical guidance to plan your business, understand your options, and identify the steps and specialists you need.",
+      },
+      {
+        title: "Dubai Arrival & Market Exploration",
+        description: "Get assistance coordinating airport reception, accommodation, company visits, and opportunities to explore the market before making decisions.",
+      },
+      {
+        title: "Company Formation & Licensing",
+        description: "Get connected with specialists who can guide you through company registration, licensing, and essential documentation.",
+      },
+      {
+        title: "Visa & PRO Services",
+        description: "Find professional support for visa applications, documentation, and administrative procedures in Dubai.",
+      },
+      {
+        title: "Bank Account Application Assistance",
+        description: "Receive guidance and coordination throughout the bank account application process, subject to the bank's approval.",
+      },
     ],
-    advise: "Requirements, jurisdiction options, business planning and the full setup roadmap.",
-    partners: "Licensed setup agents handle submissions, licensing and registrations with the authorities.",
+    advise: "Business planning, your options, the setup roadmap, and coordination of arrival, visits and introductions.",
+    partners: "Company formation, licensing, visa and PRO specialists handle registrations and documentation. Banks and authorities make their own decisions.",
   },
   {
     id: "office",
     index: "02",
     title: "Office & Infrastructure",
     short: "Office",
-    summary: "A ready-to-work office: the space, the interior and the technology running underneath it.",
-    capabilities: [
-      "Office space",
-      "Interiors and fit-out",
-      "Furniture and equipment",
-      "CCTV installation",
-      "Networking and Wi-Fi",
-      "IT hardware",
-      "Office technology",
+    summary: "Build your business infrastructure — the space, the brand and the systems your team works with every day.",
+    items: [
+      { title: "Offices, Interiors & Furnishing", description: "Find suitable office space and coordinate interior design, furnishing, and fit-out services." },
+      { title: "Security & Monitoring Systems", description: "Connect with providers for security cameras and monitoring systems suited to your workplace." },
+      { title: "Branding & Business Materials", description: "Coordinate branding, business cards, brochures, flyers, and printed materials for your company." },
+      { title: "Website Development", description: "Work with specialists to create a professional website tailored to your business needs." },
+      { title: "CRM & Business Systems", description: "Get support selecting and implementing systems to organize customer information, leads, and sales processes." },
     ],
-    advise: "Space requirements, IT planning, budgets, and sequencing alongside licensing and hiring.",
-    partners: "Fit-out contractors, furniture suppliers, and IT, CCTV and network installers.",
-  },
-  {
-    id: "technology",
-    index: "03",
-    title: "Technology & Digital",
-    short: "Technology",
-    summary: "Websites, CRM and systems chosen for how your business actually works — informed by hands-on implementation.",
-    capabilities: [
-      "Websites",
-      "3D websites",
-      "CRM implementation",
-      "ERP solutions",
-      "Business automation",
-      "Software implementation",
-      "IT support",
-    ],
-    advise: "Systems requirements, process design, vendor selection and implementation oversight.",
-    partners: "Web developers, CRM and ERP implementers, automation specialists and IT support providers.",
+    advise: "Requirements, budgets and sequencing — plus hands-on business systems experience when choosing a CRM.",
+    partners: "Brokers, fit-out and furniture providers, security installers, designers, printers, web developers and CRM implementers.",
   },
   {
     id: "marketing",
-    index: "04",
+    index: "03",
     title: "Marketing & Growth",
     short: "Marketing",
-    summary: "Campaigns wired into your CRM, so every lead is captured, routed and followed up.",
-    capabilities: [
-      "Digital marketing",
-      "Paid advertising — Meta & Google",
-      "SEO",
-      "Social media",
-      "Landing pages",
-      "Lead generation",
-      "Marketing strategy",
+    summary: "Attract customers — and find out what is slowing the business down.",
+    items: [
+      { title: "Digital Marketing & Advertising", description: "Plan and coordinate online campaigns with specialists to help your business reach potential customers." },
+      { title: "Lead Generation", description: "Explore in-house or outsourced lead generation solutions to help your sales team connect with potential customers." },
+      {
+        title: "Campaign Coordination",
+        description: "Keep campaign specialists, landing pages, lead forms and your CRM working to one plan, with one contact following up on the agreed work.",
+      },
+      { title: "Business Growth & Problem Solving", description: "Identify what's slowing your business down and coordinate specialists to help address those challenges." },
     ],
-    advise: "Strategy, channel priorities, budgets and how leads flow into the sales team.",
-    partners: "Performance marketers, SEO and social media specialists, and landing page designers.",
+    advise: "Priorities, budgets and how leads flow from campaigns into the sales team.",
+    partners: "Digital marketers, advertising and lead generation specialists run the campaigns.",
   },
   {
     id: "people",
-    index: "05",
+    index: "04",
     title: "People & Sales",
     short: "People",
-    summary: "The right people, onboarded and trained, working from a pipeline you can actually see.",
-    capabilities: [
-      "Recruitment",
-      "Sales hiring",
-      "Onboarding",
-      "Sales training",
-      "CRM-based sales management",
-      "Sales pipeline coordination",
+    summary: "Build your team and improve how sales work — from the first hire to a structured sales department.",
+    items: [
+      { title: "Recruitment & Hiring", description: "Get assistance with job campaigns, CV screening, interviews, and selecting people for your business." },
+      { title: "Sales Team Training", description: "Prepare your staff to handle leads, follow sales processes, and communicate with potential customers." },
+      {
+        title: "Sales Department Setup",
+        description: "Get help organizing your sales department, defining responsibilities, and putting clearer commercial processes in place.",
+      },
+      { title: "Sales Outsourcing", description: "Access external sales support and potential deal-closing assistance based on your business needs and agreed scope." },
     ],
-    advise: "Role definitions, commission structures, CRM sales processes and pipeline reviews.",
-    partners: "Recruitment specialists and sales trainers, coordinated against your hiring plan.",
+    advise: "Roles, responsibilities and sales processes — and how the team uses the CRM.",
+    partners: "Recruitment specialists, sales trainers and external sales teams, within the agreed scope.",
+  },
+  {
+    id: "support",
+    index: "05",
+    title: "Additional Business Support",
+    short: "Support",
+    summary: "One contact, flexible support — for property needs, ongoing coordination or a single service.",
+    items: [
+      {
+        title: "Real Estate & Property Services",
+        description: "Access broker connections and support coordinating property-related services, including cleaning and operational needs.",
+      },
+      {
+        title: "Dedicated Specialist Coordination",
+        description: "Work with one main contact who helps connect providers, coordinate responsibilities, track commitments, and follow up when issues arise.",
+      },
+      {
+        title: "Flexible Consultancy Support",
+        description: "Choose assistance for a single service or a broader engagement covering several stages of your business, depending on your needs.",
+      },
+    ],
+    advise: "This is Abdullah's core role: one main contact who coordinates responsibilities and follows up.",
+    partners: "Brokers and property-service providers deliver their own services.",
   },
 ];
+
+export const catalogueNote = "Proposed service catalogue. Availability and responsibilities are confirmed when the scope is agreed.";

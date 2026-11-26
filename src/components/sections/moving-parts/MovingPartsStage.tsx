@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { useScroll, useTransform, type MotionValue } from "motion/react";
 import * as m from "motion/react-m";
 import type { MovingPart, StoryBeat } from "@/data/content";
-import { LazyAssemblyScene, useCan3D } from "@/components/three/LazyAssemblyScene";
+import { LazyAssemblyScene } from "@/components/three/LazyAssemblyScene";
 
 const ASSEMBLE: [number, number] = [0.32, 0.72];
 
@@ -60,67 +60,62 @@ function Beat({ beat, index, total, progress }: { beat: StoryBeat; index: number
   const end = (index + 1) / total;
   const first = index === 0;
   const last = index === total - 1;
-  // Offsets must stay within 0–1 and increase: scroll-linked opacity is hardware-accelerated by the browser
-  const offsets = [Math.max(0, start - 0.06), start + 0.04, end - 0.06, Math.min(1, end + 0.02)];
+  // Strictly sequential: one beat has fully left before the next arrives, so text never overlaps.
+  // (Offsets stay within 0–1 and increase — scroll-linked opacity is hardware-accelerated.)
+  const fadeInEnd = first ? 0.001 : start + 0.06;
+  const fadeOutStart = last ? 0.998 : end - 0.07;
+  const offsets = [first ? 0 : start, fadeInEnd, fadeOutStart, last ? 1 : end - 0.01];
   const opacity = useTransform(progress, offsets, [first ? 1 : 0, 1, 1, last ? 1 : 0]);
-  const y = useTransform(progress, offsets, [first ? 0 : 40, 0, 0, last ? 0 : -40]);
+  const y = useTransform(progress, offsets, [first ? 0 : 28, 0, 0, last ? 0 : -28]);
 
   return (
     <m.div style={{ opacity, y }} className="absolute inset-x-0 bottom-0 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2">
       <p className="label text-copper-deep">
         {String(index + 1).padStart(2, "0")} / {beat.kicker}
       </p>
-      <h3 className="serif mt-4 text-[clamp(2.2rem,4.6vw,4.4rem)] text-ink">{beat.title}</h3>
-      <p className="mt-5 max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">{beat.body}</p>
+      <h3 className="serif mt-3 text-[clamp(2rem,4.6vw,4.4rem)] text-ink lg:mt-4">{beat.title}</h3>
+      <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft sm:text-lg lg:mt-5">{beat.body}</p>
     </m.div>
   );
 }
 
-/** Pinned scroll story: scattered requirements with friction notes converge around one contact. */
+/** Pinned scroll story: scattered requirements converge while the 3D volumes assemble into one building. */
 export function MovingPartsStage({ parts, beats }: { parts: MovingPart[]; beats: StoryBeat[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const hubScale = useTransform(scrollYProgress, [0.6, 0.78], [0, 1]);
+  const tagOpacity = useTransform(scrollYProgress, [0.66, 0.78], [0, 1]);
   const ringOpacity = useTransform(scrollYProgress, [0.55, 0.8], [0, 1]);
   const counter = useTransform(scrollYProgress, [0, 0.32, 0.72, 1], [7, 7, 1, 1]);
   const counterText = useTransform(counter, (v) => String(Math.round(v)).padStart(2, "0"));
-  const show3D = useCan3D();
 
   return (
     <div ref={ref} className="relative h-[340vh]">
-      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden pb-10 pt-24 lg:grid lg:grid-cols-12 lg:gap-8 lg:pb-0 lg:pt-0 frame">
+      <div className="frame sticky top-16 flex h-[calc(100svh-4rem)] flex-col overflow-hidden pb-6 pt-4 lg:top-20 lg:grid lg:h-[calc(100svh-5rem)] lg:grid-cols-12 lg:gap-8 lg:pb-0 lg:pt-0">
         {/* Narrative column */}
-        <div className="relative order-2 h-[38svh] lg:order-1 lg:col-span-5 lg:h-full">
+        <div className="relative order-2 h-[34svh] min-h-60 lg:order-1 lg:col-span-5 lg:h-full">
           {beats.map((b, i) => (
             <Beat key={b.title} beat={b} index={i} total={beats.length} progress={scrollYProgress} />
           ))}
         </div>
 
-        {/* Stage */}
-        <div className="relative order-1 flex-1 lg:order-2 lg:col-span-7 lg:my-24">
-          {show3D && <LazyAssemblyScene progress={scrollYProgress} className="absolute inset-[16%]" />}
-          <m.div aria-hidden style={{ opacity: ringOpacity }} className="absolute inset-[10%] rounded-full border border-dashed border-ink/15" />
-          {parts.map((p, i) => (
-            <Part key={p.label} part={p} index={i} total={parts.length} progress={scrollYProgress} />
-          ))}
-          {show3D ? (
-            <m.p style={{ opacity: hubScale }} className="label absolute bottom-[3%] left-1/2 -translate-x-1/2 whitespace-nowrap bg-forest px-4 py-2 text-bone">
+        {/* Stage: same composition on every screen size */}
+        <div className="relative order-1 min-h-0 flex-1 lg:order-2 lg:col-span-7 lg:my-24">
+          <div className="absolute inset-x-0 top-0 bottom-9 lg:bottom-12">
+            <LazyAssemblyScene progress={scrollYProgress} className="absolute inset-[24%] sm:inset-[20%] lg:inset-[17%]" />
+            <m.div aria-hidden style={{ opacity: ringOpacity }} className="absolute inset-[9%] border border-dashed border-ink/20" />
+            {parts.map((p, i) => (
+              <Part key={p.label} part={p} index={i} total={parts.length} progress={scrollYProgress} />
+            ))}
+          </div>
+          {/* Caption sits in its own row under the diagram, so it never covers a label */}
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-center lg:justify-between">
+            <m.p style={{ opacity: tagOpacity }} className="label whitespace-nowrap bg-forest px-3 py-1.5 text-[0.6rem] text-bone sm:px-4 sm:py-2 sm:text-[0.7rem]">
               One contact · Abdullah Anwaar
             </m.p>
-          ) : (
-          <m.div
-            style={{ scale: hubScale }}
-            className="absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-forest text-center text-bone shadow-2xl sm:size-28"
-          >
-            <span>
-              <span className="serif block text-3xl">AA</span>
-              <span className="label block text-[0.55rem] text-sage">One contact</span>
-            </span>
-          </m.div>
-          )}
-          <div className="label absolute bottom-0 right-0 hidden items-baseline gap-3 text-ink-soft lg:flex">
-            Points of contact
-            <m.span className="serif text-5xl tracking-normal text-ink">{counterText}</m.span>
+            <div className="label hidden items-baseline gap-3 text-ink-soft lg:flex">
+              Points of contact
+              <m.span className="serif text-5xl tracking-normal text-ink">{counterText}</m.span>
+            </div>
           </div>
         </div>
       </div>

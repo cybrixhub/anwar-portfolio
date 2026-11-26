@@ -1,3 +1,4 @@
+import { SectionTag } from "@/components/ui/SectionTag";
 import { WordsReveal } from "@/components/animations/WordsReveal";
 import { services } from "@/data/services";
 import portrait from "../../../public/images/abdullah-portrait-smile.jpg";
@@ -5,12 +6,9 @@ import { EcosystemOrbit } from "./approach/EcosystemOrbit";
 
 export function Approach() {
   return (
-    <section id="approach" aria-labelledby="approach-title" className="relative overflow-hidden bg-bone py-24 md:py-36">
+    <section id="approach" aria-labelledby="approach-title" className="relative overflow-hidden bg-bone py-20 sm:py-28 lg:py-36">
       <div className="frame">
-        <div className="grid gap-6 border-t border-ink/15 pt-6 lg:grid-cols-12">
-          <p className="label text-copper-deep lg:col-span-3">(03) — The approach</p>
-          <p className="label text-ink-soft lg:col-span-6">One connected ecosystem</p>
-        </div>
+        <SectionTag index="03" label="The approach" note="One connected ecosystem" />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-end">
           <WordsReveal

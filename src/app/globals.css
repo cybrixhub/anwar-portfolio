@@ -8,9 +8,9 @@
   --color-forest-deep: #0f1f1c;
   --color-forest-soft: #23403a;
   --color-ink: #202321;
-  --color-ink-soft: #4d524e;
+  --color-ink-soft: #3f4540;
   --color-copper: #a66d4f;
-  --color-copper-deep: #8a553a;
+  --color-copper-deep: #84502f;
   --color-copper-light: #cf9677;
   --color-sage: #89988a;
   --color-olive: #a5a18a;
@@ -200,7 +200,25 @@
     animation-play-state: paused;
   }
 
+  /* FAQ: answers ease open on supporting browsers; plain <details> everywhere else */
+  .faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.5s var(--ease-out-expo),
+      content-visibility 0.5s allow-discrete;
+  }
+  .faq[open]::details-content {
+    block-size: auto;
+  }
+  html {
+    interpolate-size: allow-keywords;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .faq::details-content {
+      transition: none;
+    }
     .line-mask > span,
     .hero-unveil,
     .fade-up,

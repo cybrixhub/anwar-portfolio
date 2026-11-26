@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Outfit } from "next/font/google";
 import { MotionProvider } from "@/components/animations/MotionProvider";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -18,7 +20,7 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const title = `${site.name} — Business & IT Consultant in Dubai`;
+const title = `${site.name} — Business Consultant in Dubai`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -67,7 +69,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

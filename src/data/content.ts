@@ -1,16 +1,18 @@
-export type NavItem = { label: string; href: string };
+/** Primary site navigation (real routes, not homepage anchors) */
+export type NavItem = { label: string; href: string; note: string };
 
-/** Sections that appear in the menu and the live section indicator */
 export const navigation: NavItem[] = [
-  { label: "The Problem", href: "#moving-parts" },
-  { label: "The Approach", href: "#approach" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "The Journey", href: "#journey" },
-  { label: "The Network", href: "#network" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/", note: "Every business, every step" },
+  { label: "About", href: "/about", note: "Meet Abdullah" },
+  { label: "Services", href: "/services", note: "The full service catalogue" },
+  { label: "How It Works", href: "/how-it-works", note: "Five simple steps" },
+  { label: "Webinars", href: "/webinars", note: "Free educational sessions" },
+  { label: "FAQ", href: "/faq", note: "Straight answers" },
 ];
+
+export const consultationLink = { label: "Book a Consultation", href: "/contact" };
+
+/* ---------- Home: the moving-parts story ---------- */
 
 export type StoryBeat = { kicker: string; title: string; body: string };
 
@@ -18,17 +20,17 @@ export const storyBeats: StoryBeat[] = [
   {
     kicker: "The reality",
     title: "Every business has a hundred moving parts.",
-    body: "Office. Technology. People. Marketing. Sales. Infrastructure. Operations. Each one needs a different specialist — and each one moves at its own pace.",
+    body: "Licensing. Office. Technology. People. Marketing. Sales. Operations. Each one needs a different specialist — and each one moves at its own pace.",
   },
   {
     kicker: "The cost",
-    title: "And every specialist is another relationship to manage.",
-    body: "Another vendor to brief. Another deadline that slips. Another proposal that promised more than it delivered. Before long, you are managing the people you hired to help.",
+    title: "Spend less time chasing providers.",
+    body: "You hire one company for licensing, another for marketing and another for hiring. When work is late or falls short, your costs rise, your plans stall and your trust fades.",
   },
   {
     kicker: "The shift",
-    title: "Until one person holds it all together.",
-    body: "One contact who understands the whole business, brings in the right specialists and keeps every commitment moving — so the parts finally work as one.",
+    title: "Until one contact coordinates it all.",
+    body: "One person who understands your needs, connects you with the right specialists and takes responsibility for coordinating the work you agree on.",
   },
 ];
 
@@ -40,47 +42,154 @@ export type MovingPart = {
   friction?: string;
 };
 
+// Each part starts in its own sector of the stage and travels a short path to its slot on the ring,
+// so labels never cross over each other during the animation.
 export const movingParts: MovingPart[] = [
-  { label: "Office", from: [12, 14], friction: "Lease still unsigned" },
-  { label: "Technology", from: [78, 10] },
-  { label: "People", from: [88, 48], friction: "Two hires fell through" },
-  { label: "Marketing", from: [70, 86] },
-  { label: "Sales", from: [24, 88], friction: "Leads not followed up" },
-  { label: "Infrastructure", from: [18, 50] },
-  { label: "Operations", from: [46, 4], friction: "No reply since Tuesday" },
+  { label: "Office", from: [62, 5], friction: "Lease still unsigned" },
+  { label: "Technology", from: [84, 19] },
+  { label: "People", from: [84, 43], friction: "Two hires fell through" },
+  { label: "Marketing", from: [76, 95] },
+  { label: "Sales", from: [22, 93], friction: "Leads not followed up" },
+  { label: "Licensing", from: [15, 42] },
+  { label: "Operations", from: [30, 14], friction: "No reply since Tuesday" },
 ];
+
+/* ---------- Accountability loop ---------- */
 
 export type LoopStep = { title: string; body: string };
 
 export const networkLoop: LoopStep[] = [
   { title: "Client requirement", body: "A clear brief: scope, budget, timing and what success looks like." },
-  { title: "Specialist introduction", body: "Introductions matched to the brief — chosen for fit, not commission." },
-  { title: "Delivery", body: "Commitments tracked and followed up until the agreed work is done." },
-  { title: "Client feedback", body: "An honest review of how the provider performed against what was agreed." },
-  { title: "Better recommendations", body: "That feedback decides who is introduced to the next client." },
+  { title: "Specialist introduction", body: "Introductions matched to the needs of each project." },
+  { title: "Delivery", body: "Each specialist handles their assigned work; agreed commitments are followed up." },
+  { title: "Client feedback", body: "An honest review of how the work went against what was agreed." },
+  { title: "Better recommendations", body: "Experience with each provider informs the next introduction." },
 ];
+
+/* ---------- About ---------- */
 
 export type AboutChapter = { numeral: string; title: string; body: string };
 
 export const aboutChapters: AboutChapter[] = [
   {
     numeral: "I",
-    title: "Inside the businesses",
-    body: "For around three years Abdullah worked closely with business owners and their teams across Dubai — in their offices, inside their workflows, watching how decisions actually get made.",
+    title: "Arriving in Dubai",
+    body: "Abdullah came to Dubai from abroad to work in technology and business development, so he knows how difficult it can be to find your way in a new market.",
   },
   {
     numeral: "II",
-    title: "Systems at scale",
-    body: "Through his previous work with REM, he helped implement business systems for more than 500 real-estate companies. Owners, sales teams, operations staff: he worked with all of them directly.",
+    title: "Three years inside businesses",
+    body: "Over the past three years he has worked in technology, business services and real estate, with businesses in fields including real estate, e-commerce, health and fitness, shipping and logistics.",
   },
   {
     numeral: "III",
-    title: "The questions behind the software",
-    body: "The conversations kept widening. Who can I trust with marketing? With hiring? With the website, the CRM, the office? Even experienced owners struggled to find reliable people.",
+    title: "Systems at scale with REM",
+    body: "Through his previous work with REM, he helped more than 500 companies set up business systems — working directly with owners and their teams.",
   },
   {
     numeral: "IV",
-    title: "A network, earned",
-    body: "Working alongside specialist providers, he saw who delivered and who didn't. Those relationships, shaped by real client feedback, became the network behind a new kind of consultancy.",
+    title: "Problems beyond his role",
+    body: "As he met local business owners, he heard about unreliable providers, wasted time and broken promises. Those stories shaped an idea for a different kind of consultancy.",
+  },
+];
+
+/* ---------- How it works (PDF page 5) ---------- */
+
+export type ProcessStep = { n: string; title: string; body: string; detail: string };
+
+export const processSteps: ProcessStep[] = [
+  {
+    n: "01",
+    title: "Tell Us What You Need",
+    body: "Book a consultation with Abdullah and tell us about your business, your goals, and the challenges you're facing.",
+    detail: "Starting from zero or already operating — the conversation begins with where you are today.",
+  },
+  {
+    n: "02",
+    title: "Get a Clear Plan",
+    body: "We'll review your needs, priorities, and budget to identify the services and specialists that could help you move forward.",
+    detail: "You see the priorities and the likely specialists before deciding anything.",
+  },
+  {
+    n: "03",
+    title: "Choose Your Support",
+    body: "Whether you need one service or complete business support, we'll help define the right scope, specialists, and responsibilities for your project.",
+    detail: "Scope, responsibilities and third-party costs are agreed up front.",
+  },
+  {
+    n: "04",
+    title: "Let Us Coordinate the Work",
+    body: "Our specialists handle their assigned tasks while Abdullah coordinates the work, follows up on commitments, and helps address any issues.",
+    detail: "One main contact across providers — so you are not the one chasing updates.",
+  },
+  {
+    n: "05",
+    title: "Stay Focused on Your Business",
+    body: "Review progress, make informed decisions, and focus on running your business while we help coordinate the next steps.",
+    detail: "More time for customers, partners and decisions that move the business.",
+  },
+];
+
+/* ---------- Comparison (PDF page 6) ---------- */
+
+export const comparisonColumns = ["Abdullah Consultancy", "Separate agencies", "Independent freelancers", "Do it yourself"];
+
+export const comparisonRows: { label: string; values: [boolean, boolean, boolean, boolean] }[] = [
+  { label: "One main contact across different services", values: [true, false, false, false] },
+  { label: "Help finding specialists across different fields", values: [true, false, false, false] },
+  { label: "Coordination between multiple service providers", values: [true, false, false, false] },
+  { label: "Follow-up on agreed work across suppliers", values: [true, false, false, false] },
+  { label: "Support for both company setup and business growth", values: [true, true, true, true] },
+  { label: "Option to start with a single service", values: [true, true, true, true] },
+  { label: "Less need to personally manage every provider", values: [true, false, false, false] },
+];
+
+export const comparisonNote =
+  "Comparison based on the proposed coordinated consultancy model versus independently managed providers. Other companies may offer similar coordination. Services and responsibilities are subject to the agreed scope.";
+
+/* ---------- FAQ (PDF page 9) ---------- */
+
+export type Faq = { q: string; a: string };
+
+export const faqs: Faq[] = [
+  {
+    q: "Can you help me start a business in Dubai if I'm not living there yet?",
+    a: "Yes. We can guide you through your options and connect you with specialists for company formation, licensing, visas, and other setup needs, even before you arrive in Dubai.",
+  },
+  {
+    q: "What if I already have a business in Dubai but I'm struggling to grow?",
+    a: "You don't need to start from scratch. We can review what's holding your business back and help you find specialists for marketing, lead generation, recruitment, CRM systems, and sales.",
+  },
+  {
+    q: "Do I need to hire you for everything, or can I choose just one service?",
+    a: "You can start with a single service or explore broader business support. We'll discuss your needs and help define the scope that makes sense for your business.",
+  },
+  {
+    q: "What makes your consultancy different from hiring multiple agencies?",
+    a: "Instead of finding and coordinating every provider yourself, you have one main point of contact. Abdullah helps you connect with specialists, coordinates agreed services, and follows up on their progress.",
+  },
+  {
+    q: "Does Abdullah personally handle every service?",
+    a: "No. Abdullah works with specialists in different fields. Each specialist handles their area of work, while Abdullah helps coordinate the process, monitor commitments, and address issues.",
+  },
+  {
+    q: "How do I know I can trust the specialists you recommend?",
+    a: "Abdullah draws on his experience working with businesses and service providers in Dubai. He considers the needs of each project when connecting clients with specialists and helps follow up on the agreed work.",
+  },
+  {
+    q: "What happens if a service provider doesn't deliver as agreed?",
+    a: "Abdullah helps review the issue, communicate with the provider, and coordinate the next steps. Each specialist remains responsible for their own work, with responsibilities clarified as part of the agreed service scope.",
+  },
+  {
+    q: "Can you guarantee visa approvals, bank accounts, or business results?",
+    a: "No consultancy can control decisions made by banks or government authorities. We help coordinate the relevant services and processes, but approvals, sales, and financial results cannot be guaranteed.",
+  },
+  {
+    q: "How much does your consultancy cost?",
+    a: "Pricing depends on your business needs, the services involved, and the scope of support. During your consultation, we'll discuss the expected budget and any additional costs from third-party specialists before you decide how to proceed.",
+  },
+  {
+    q: "How do I get started?",
+    a: "Simply book a consultation with Abdullah. Tell us about your business, your goals, and the challenges you're facing. We'll discuss your options and identify the next steps that could help you move forward.",
   },
 ];

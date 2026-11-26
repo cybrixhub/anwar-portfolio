@@ -1,20 +1,25 @@
 "use client";
 
-import { useRef } from "react";
+import Link from "next/link";
 import { useMotionValue, useSpring } from "motion/react";
 import * as m from "motion/react-m";
 
-type Props = React.AnchorHTMLAttributes<HTMLAnchorElement> & { strength?: number; children: React.ReactNode };
+type Props = {
+  href: string;
+  className?: string;
+  children: React.ReactNode;
+  strength?: number;
+  external?: boolean;
+};
 
 /** A link that leans towards a mouse pointer. Touch and keyboard users get a normal link. */
-export function MagneticLink({ strength = 0.35, children, className, ...rest }: Props) {
-  const ref = useRef<HTMLAnchorElement>(null);
+export function MagneticLink({ href, className, children, strength = 0.3, external }: Props) {
   const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
   const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
 
-  const onMove = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
+  const onMove = (e: React.PointerEvent<HTMLSpanElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
     x.set((e.clientX - (r.left + r.width / 2)) * strength);
     y.set((e.clientY - (r.top + r.height / 2)) * strength);
   };
@@ -24,8 +29,16 @@ export function MagneticLink({ strength = 0.35, children, className, ...rest }: 
   };
 
   return (
-    <m.a ref={ref} onPointerMove={onMove} onPointerLeave={reset} style={{ x, y }} className={className} {...(rest as object)}>
-      {children}
-    </m.a>
+    <m.span onPointerMove={onMove} onPointerLeave={reset} style={{ x, y }} className="inline-flex">
+      {external ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={`w-full ${className ?? ""}`}>
+          {children}
+        </a>
+      ) : (
+        <Link href={href} className={`w-full ${className ?? ""}`}>
+          {children}
+        </Link>
+      )}
+    </m.span>
   );
 }

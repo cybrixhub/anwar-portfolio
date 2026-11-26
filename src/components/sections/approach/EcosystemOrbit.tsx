@@ -95,7 +95,7 @@ export function EcosystemOrbit({ chapters, portrait }: { chapters: ServiceChapte
             </div>
             <p className="mt-6 max-w-md leading-relaxed text-ink-soft">{current.summary}</p>
             <ul className="mt-6 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-              {current.capabilities.map((c, i) => (
+              {current.items.map(({ title: c }, i) => (
                 <m.li
                   key={c}
                   initial={{ opacity: 0, x: -10 }}

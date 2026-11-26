@@ -23,11 +23,11 @@ export const site = {
   roles: ["Business & IT Consultant", "Startup Advisor", "Digital Solutions Consultant"],
   location: "Dubai, United Arab Emirates",
   locationShort: "Dubai, UAE",
-  tagline: "One Business. One Contact. Zero Chasing.",
+  tagline: "Every Business. Every Step. One Trusted Contact.",
   supportingTagline: "Your Business. The Right People. One Trusted Contact.",
-  credo: "What We Commit, We Deliver.",
+  credo: "Keep your word.",
   description:
-    "Abdullah Anwaar is a Dubai-based business and IT consultant. One trusted point of contact for company setup guidance, office setup, technology, marketing and recruitment — planned, connected to the right specialists and coordinated end to end.",
+    "Start or grow your business in Dubai without managing multiple agencies. Abdullah Anwaar is your one point of contact for company formation, office setup, marketing, recruitment and sales — connecting the right specialists and coordinating their work.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   contact: {
     email: "",
@@ -39,8 +39,8 @@ export const site = {
   copyrightYear: 2026,
 } as const;
 
-/** Where "Book a Consultation" leads: the external booking page if configured, else the on-page enquiry form. */
-export const bookingHref = site.contact.bookingUrl || "#contact";
+/** Where "Book a Consultation" leads: the external booking page if configured, else the consultation page. */
+export const bookingHref = site.contact.bookingUrl || "/contact";
 export const bookingIsExternal = Boolean(site.contact.bookingUrl);
 
 export const hasDirectContact = Boolean(site.contact.email || site.contact.whatsapp);

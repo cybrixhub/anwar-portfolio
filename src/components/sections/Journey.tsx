@@ -8,7 +8,7 @@ export function Journey() {
         steps={journey}
         intro={
           <div className="pr-4">
-            <p className="label text-copper-deep">(06) — The journey</p>
+            <p className="label text-copper-deep">(06) — The setup journey</p>
             <h2 id="journey-title" className="serif mt-6 text-[clamp(3rem,6vw,6.5rem)] text-ink">
               From idea <em className="text-copper">to revenue.</em>
             </h2>

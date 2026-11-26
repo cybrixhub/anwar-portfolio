@@ -1,14 +1,14 @@
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { MovingParts } from "@/components/sections/MovingParts";
+import { Principle } from "@/components/sections/Principle";
 import { Approach } from "@/components/sections/Approach";
-import { Services } from "@/components/sections/Services";
-import { About } from "@/components/sections/About";
+import { ServiceHighlights } from "@/components/sections/ServiceHighlights";
+import { AboutIntro } from "@/components/sections/AboutIntro";
 import { Journey } from "@/components/sections/Journey";
 import { Network } from "@/components/sections/Network";
-import { Experience } from "@/components/sections/Experience";
+import { WebinarTeaser } from "@/components/sections/WebinarTeaser";
 import { Finale } from "@/components/sections/Finale";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { services } from "@/data/services";
 import { site } from "@/lib/site";
 
@@ -23,16 +23,15 @@ const jsonLd = {
       "@id": `${site.url}/#person`,
       name: site.name,
       jobTitle: site.role,
-      description: site.description,
       image,
-      url: site.url,
+      url: `${site.url}/about`,
       address,
       ...(site.socials.length ? { sameAs: site.socials.map((s) => s.href) } : {}),
     },
     {
       "@type": "ProfessionalService",
       "@id": `${site.url}/#service`,
-      name: `${site.name} — Business & IT Consulting`,
+      name: `${site.name} — Dubai Business Consultancy`,
       url: site.url,
       image,
       description: site.description,
@@ -43,7 +42,7 @@ const jsonLd = {
       ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Business & IT consulting services",
+        name: "Business consultancy services",
         itemListElement: services.map((s) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: s.title, description: s.summary },
@@ -56,20 +55,17 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Header />
-      <main id="main">
-        <Hero />
-        <MovingParts />
-        <Approach />
-        <Services />
-        <About />
-        <Journey />
-        <Network />
-        <Experience />
-        <Finale />
-      </main>
-      <Footer />
+      <JsonLd data={jsonLd} />
+      <Hero />
+      <MovingParts />
+      <Principle />
+      <Approach />
+      <ServiceHighlights />
+      <AboutIntro />
+      <Journey />
+      <Network />
+      <WebinarTeaser />
+      <Finale />
     </>
   );
 }

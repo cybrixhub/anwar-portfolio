@@ -112,7 +112,7 @@ export function JourneyTrack({ steps, intro, outro }: { steps: JourneyStep[]; in
 
   return (
     <div ref={section} style={{ height: `${Math.round(distance + vh)}px` }} className="relative">
-      <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
+      <div className="sticky top-20 flex h-[calc(100svh-5rem)] flex-col justify-center overflow-hidden">
         <m.div style={{ x }}>{strip}</m.div>
         <div className="frame mt-10 flex items-center gap-6">
           <span className="label text-ink-soft">Idea</span>
