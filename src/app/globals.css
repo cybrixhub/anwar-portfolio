@@ -1,26 +1,214 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-limestone: #eae5db;
+  --color-limestone-deep: #ddd6c8;
+  --color-bone: #f7f5ef;
+  --color-forest: #172d29;
+  --color-forest-deep: #0f1f1c;
+  --color-forest-soft: #23403a;
+  --color-ink: #202321;
+  --color-ink-soft: #4d524e;
+  --color-copper: #a66d4f;
+  --color-copper-deep: #8a553a;
+  --color-copper-light: #cf9677;
+  --color-sage: #89988a;
+  --color-olive: #a5a18a;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --ease-film: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-light-sweep: light-sweep 16s ease-in-out infinite alternate;
+  --animate-orbit: orbit 60s linear infinite;
+  --animate-orbit-reverse: orbit 60s linear infinite reverse;
+
+  @keyframes light-sweep {
+    from {
+      transform: translateX(-30%) rotate(14deg);
+    }
+    to {
+      transform: translateX(160%) rotate(14deg);
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes line-up {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes unveil {
+    from {
+      clip-path: inset(0 0 0 100%);
+      transform: scale(1.12);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes scroll-cue {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    51% {
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 0;
+  }
+
+  ::selection {
+    background: var(--color-copper);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .frame {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .frame {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Small uppercase label used for indices and metadata */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+
+  /* Architectural facade: vertical fins drawn with a single gradient, no image request */
+  .facade {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(247 245 239 / 0.045) 0 1px,
+      transparent 1px 7.5rem
+    );
+  }
+  .facade-dark {
+    background-image: repeating-linear-gradient(90deg, rgb(32 35 33 / 0.06) 0 1px, transparent 1px 7.5rem);
+  }
+
+  /* Outlined display numerals */
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+  }
+
+  /* Hero: masked line entrance runs in CSS so it starts before hydration */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+  .line-mask > span {
+    display: block;
+    animation: line-up 1.25s var(--ease-film) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .hero-unveil {
+    animation: unveil 1.8s var(--ease-film) both;
+  }
+  .fade-up {
+    animation: fade-up 1s var(--ease-out-expo) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .scroll-cue {
+    animation: scroll-cue 2.4s var(--ease-film) infinite;
+  }
+
+  /* Ecosystem orbit pauses while the visitor explores it */
+  .orbit-stage:hover .animate-orbit,
+  .orbit-stage:hover .animate-orbit-reverse,
+  .orbit-stage:focus-within .animate-orbit,
+  .orbit-stage:focus-within .animate-orbit-reverse {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line-mask > span,
+    .hero-unveil,
+    .fade-up,
+    .scroll-cue,
+    .animate-light-sweep,
+    .animate-orbit,
+    .animate-orbit-reverse {
+      animation: none !important;
+    }
+  }
 }

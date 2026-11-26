@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abdullah Anwaar — Business & IT Consultant
 
-## Getting Started
+Single-page website built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion and Three.js.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before launch: configuration points
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All in [`src/lib/site.ts`](src/lib/site.ts). Empty values are hidden in the UI, never replaced with placeholder details.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Setting | Effect |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` (env) | Canonical URL, sitemap, robots, Open Graph, JSON-LD |
+| `contact.bookingUrl` | Every "Book a Consultation" button opens this page directly |
+| `contact.email` | The enquiry form opens the visitor's email app, pre-filled |
+| `contact.whatsapp` | Used by the form if no email is set; shown in the footer |
+| `contact.phone` | Shown in the footer and in structured data |
+| `socials` | Footer links and `sameAs` in structured data (verified profiles only) |
 
-## Learn More
+Until an email or WhatsApp number is set, submitting the letter-style enquiry tells visitors that contact details are being finalised. Nothing is sent or stored.
 
-To learn more about Next.js, take a look at the following resources:
+## Content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/data/content.ts`: navigation, the moving-parts story, the accountability loop and the About chapters
+- `src/data/services.ts`: the five service chapters, each split into what Abdullah advises on and what partners deliver
+- `src/data/journey.ts`: the 10-step "From Idea to Revenue" setup flow
+- `src/components/sections/Experience.tsx`: verified case files only. Add consultancy case studies once clients approve publication.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The 500+ figure refers to Abdullah's previous work at REM and is labelled that way everywhere it appears.
 
-## Deploy on Vercel
+## Motion and 3D
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Motion (`motion/react`) drives every scroll-linked effect: the pinned moving-parts story, the horizontal journey, image unmasking and the portrait iris. GSAP isn't needed.
+- One Three.js scene (`src/components/three/AssemblyScene.tsx`) assembles seven volumes into a building as you scroll. It loads only on screens 1024px or wider with more than four CPU cores, renders only while visible, and is disposed on unmount.
+- Everything respects `prefers-reduced-motion`.
