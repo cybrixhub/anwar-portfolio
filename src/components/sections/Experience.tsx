@@ -2,11 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import portrait from "../../../public/images/abdullah-portrait-desk.jpg";
 
-const remFacts: [string, string][] = [
-  ["Role", "Business systems implementation"],
-  ["Context", "Previous role at REM"],
+const facts: [string, string][] = [
+  ["Real estate", "More than 500 companies"],
+  ["Retail & trade", "E-commerce · Watches & perfumery · Fashion & design"],
+  ["Services", "Shipping & logistics · Healthcare & medical · Food & beverages"],
   ["Location", "Dubai, UAE"],
-  ["Scope", "More than 500 companies"],
 ];
 
 /**
@@ -30,7 +30,7 @@ export function Experience() {
         <article className="mt-20 grid gap-10 border-t border-ink pt-8 lg:grid-cols-12">
           <header className="lg:col-span-3">
             <p className="label text-copper-deep">Case file 01</p>
-            <h3 className="serif mt-4 text-4xl text-ink">Business systems with REM</h3>
+            <h3 className="serif mt-4 text-4xl text-ink">Real estate and beyond</h3>
           </header>
 
           <div className="relative lg:col-span-5">
@@ -38,11 +38,10 @@ export function Experience() {
               500+
             </p>
             <p className="mt-6 max-w-md leading-relaxed text-ink-soft">
-              Through his previous work with REM, Abdullah helped more than 500 companies set up business systems — working directly with owners, sales teams and operations staff so the systems were actually adopted in day-to-day work.
+              Abdullah has worked with more than 500 real-estate companies, along with businesses across e-commerce, shipping and logistics, healthcare and medical, food and beverages, watches and perfumery, and fashion and design — working directly with owners, sales teams and operations staff.
             </p>
             <p className="label mt-6 text-ink-soft">
-              <span className="sr-only">More than 500 companies. </span>Attribution: previous role at REM · not clients
-              of the current consultancy
+              <span className="sr-only">More than 500 companies. </span>Real-estate companies Abdullah has worked with
             </p>
           </div>
 
@@ -51,8 +50,8 @@ export function Experience() {
               <Image src={portrait} alt="Abdullah Anwaar at work" fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover object-[50%_28%]" />
             </div>
             <dl className="mt-6">
-              {remFacts.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[7rem_1fr] border-b border-ink/15 py-2.5 text-sm">
+              {facts.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[8.5rem_1fr] gap-3 border-b border-ink/15 py-3 text-sm">
                   <dt className="label self-center text-ink-soft">{k}</dt>
                   <dd className="text-ink">{v}</dd>
                 </div>

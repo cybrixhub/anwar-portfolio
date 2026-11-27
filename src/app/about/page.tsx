@@ -85,8 +85,8 @@ export default function AboutPage() {
               />
               <div className="mt-10 grid gap-6 text-lg leading-relaxed text-ink-soft md:grid-cols-2">
                 <p>
-                  Over the past three years, I&apos;ve worked in technology, business services, and real estate, with
-                  businesses in industries including real estate, e-commerce, health and fitness, shipping, and logistics.
+                  Over the past three years, I&apos;ve worked in technology, business services, and real estate — with more
+                  than 500 real-estate companies and businesses across e-commerce, shipping and logistics, healthcare and medical, food and beverages, watches and perfumery, and fashion and design.
                 </p>
                 <p>
                   Along the way, I met business owners who struggled with unreliable providers, wasted time, and broken
@@ -122,10 +122,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-sm text-ink-soft">
-            The 500+ figure refers to Abdullah&apos;s previous work with REM. These were not clients of his current
-            consultancy.
-          </p>
         </div>
       </section>
 

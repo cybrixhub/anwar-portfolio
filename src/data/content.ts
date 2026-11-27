@@ -79,12 +79,12 @@ export const aboutChapters: AboutChapter[] = [
   {
     numeral: "II",
     title: "Three years inside businesses",
-    body: "Over the past three years he has worked in technology, business services and real estate, with businesses in fields including real estate, e-commerce, health and fitness, shipping and logistics.",
+    body: "Over the past three years he has worked in technology, business services and real estate — inside owners' businesses, alongside their teams.",
   },
   {
     numeral: "III",
-    title: "Systems at scale with REM",
-    body: "Through his previous work with REM, he helped more than 500 companies set up business systems — working directly with owners and their teams.",
+    title: "500+ real-estate companies",
+    body: "He has worked with more than 500 real-estate companies and businesses across e-commerce, shipping and logistics, healthcare and medical, food and beverages, watches and perfumery, and fashion and design — directly with owners and their teams.",
   },
   {
     numeral: "IV",

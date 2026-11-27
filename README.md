@@ -45,7 +45,7 @@ Until `FORMS_WEBHOOK_URL` is set, `/api/forms` returns 503 and the forms tell vi
 - `src/data/journey.ts`: the 10-step "From Idea to Revenue" setup flow
 - `src/components/sections/Experience.tsx`: verified case files only (shown on /about). The PDF's page-10 testimonial examples are marked unverified and are intentionally not published.
 
-The 500+ figure refers to Abdullah's previous work at REM and is labelled that way everywhere it appears.
+The 500+ figure refers to real-estate companies Abdullah has worked with; his other sectors are e-commerce, shipping & logistics, healthcare & medical, food & beverages, watches & perfumery, and fashion & design. REM is intentionally not mentioned anywhere on the site.
 
 ## Motion and 3D
 
