@@ -44,7 +44,7 @@ function Part({ part, index, total, progress }: { part: MovingPart; index: numbe
           {part.friction && (
             <m.span
               style={{ opacity: frictionOpacity }}
-              className="absolute left-1/2 top-full mt-2 hidden -translate-x-1/2 whitespace-nowrap bg-ink px-2.5 py-1 text-[0.68rem] font-normal tracking-wide text-bone sm:block"
+              className="absolute left-1/2 top-full mt-2 hidden -translate-x-1/2 whitespace-nowrap bg-ink px-2.5 py-1 text-[0.72rem] font-normal tracking-wide text-bone sm:block"
             >
               {part.friction}
             </m.span>
@@ -109,7 +109,7 @@ export function MovingPartsStage({ parts, beats }: { parts: MovingPart[]; beats:
           </div>
           {/* Caption sits in its own row under the diagram, so it never covers a label */}
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-center lg:justify-between">
-            <m.p style={{ opacity: tagOpacity }} className="label whitespace-nowrap bg-forest px-3 py-1.5 text-[0.6rem] text-bone sm:px-4 sm:py-2 sm:text-[0.7rem]">
+            <m.p style={{ opacity: tagOpacity }} className="label whitespace-nowrap bg-forest px-3 py-1.5 text-[0.7rem] text-bone sm:px-4 sm:py-2 sm:text-[0.72rem]">
               One contact · Abdullah Anwaar
             </m.p>
             <div className="label hidden items-baseline gap-3 text-ink-soft lg:flex">

@@ -33,10 +33,10 @@ export function Footer() {
 
         <nav aria-label="Footer" className="lg:col-span-2">
           <p className="label text-sage">Pages</p>
-          <ul className="mt-5 space-y-3 text-sm text-bone/80">
+          <ul className="mt-3 text-sm text-bone/80">
             {[...navigation, { label: "Consultation", href: consultationLink.href }].map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="transition-colors hover:text-copper-light">
+                <Link href={n.href} className="inline-flex min-h-11 items-center transition-colors hover:text-copper-light">
                   {n.label}
                 </Link>
               </li>
@@ -46,10 +46,10 @@ export function Footer() {
 
         <div className="lg:col-span-3">
           <p className="label text-sage">Services</p>
-          <ul className="mt-5 space-y-3 text-sm text-bone/80">
+          <ul className="mt-3 text-sm text-bone/80">
             {services.map((s) => (
               <li key={s.id}>
-                <Link href={`/services#${s.id}`} className="transition-colors hover:text-copper-light">
+                <Link href={`/services#${s.id}`} className="inline-flex min-h-11 items-center transition-colors hover:text-copper-light">
                   {s.title}
                 </Link>
               </li>
@@ -59,10 +59,10 @@ export function Footer() {
 
         <div className="lg:col-span-3">
           <p className="label text-sage">Webinars</p>
-          <ul className="mt-5 space-y-3 text-sm text-bone/80">
+          <ul className="mt-3 text-sm text-bone/80">
             {webinars.map((w) => (
               <li key={w.slug}>
-                <Link href={`/webinars/${w.slug}`} className="transition-colors hover:text-copper-light">
+                <Link href={`/webinars/${w.slug}`} className="inline-flex min-h-11 items-center transition-colors hover:text-copper-light">
                   {w.title}
                 </Link>
               </li>
@@ -71,10 +71,10 @@ export function Footer() {
           {direct.length > 0 && (
             <>
               <p className="label mt-10 text-sage">Contact</p>
-              <ul className="mt-5 space-y-3 text-sm text-bone/80">
+              <ul className="mt-3 text-sm text-bone/80">
                 {direct.map((c) => (
                   <li key={c.href}>
-                    <a href={c.href} className="break-all transition-colors hover:text-copper-light">
+                    <a href={c.href} className="inline-flex min-h-11 items-center break-all transition-colors hover:text-copper-light">
                       {c.label}
                     </a>
                   </li>

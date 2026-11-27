@@ -4,9 +4,9 @@ import { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import type { ServiceChapter } from "@/data/services";
+import type { OrbitNode } from "@/data/content";
 
-const RADIUS = 42; // % of the stage
+const RADIUS = 40; // % of the stage
 
 function nodePosition(i: number, total: number) {
   const a = -Math.PI / 2 + (i / total) * Math.PI * 2;
@@ -17,14 +17,14 @@ function nodePosition(i: number, total: number) {
  * Abdullah at the centre, specialist capabilities in orbit.
  * The orbit is pure CSS (paused on hover/focus); selecting a node reveals its capabilities.
  */
-export function EcosystemOrbit({ chapters, portrait }: { chapters: ServiceChapter[]; portrait: StaticImageData }) {
+export function EcosystemOrbit({ chapters, portrait }: { chapters: OrbitNode[]; portrait: StaticImageData }) {
   const [active, setActive] = useState(0);
   const current = chapters[active];
   const nodes = chapters.map((c, i) => ({ ...c, ...nodePosition(i, chapters.length) }));
 
   return (
     <div className="grid items-center gap-12 lg:grid-cols-12">
-      <div className="orbit-stage relative mx-auto aspect-square w-[82%] max-w-[40rem] sm:w-full lg:order-2 lg:col-span-7">
+      <div className="orbit-stage relative mx-auto aspect-square w-full max-w-[40rem] lg:order-2 lg:col-span-7">
         {/* Static rings */}
         <div aria-hidden className="absolute inset-[8%] rounded-full border border-ink/10" />
         <div aria-hidden className="absolute inset-[22%] rounded-full border border-dashed border-ink/15" />
@@ -57,7 +57,7 @@ export function EcosystemOrbit({ chapters, portrait }: { chapters: ServiceChapte
                     onClick={() => setActive(i)}
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
-                    className={`group flex min-h-11 items-center gap-2 whitespace-nowrap px-3 py-2 text-xs font-medium transition-colors duration-500 sm:px-5 sm:py-3 sm:text-base ${
+                    className={`group flex min-h-9 items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 text-[0.7rem] font-medium transition-colors duration-500 sm:min-h-11 sm:gap-2 sm:px-5 sm:py-3 sm:text-base ${
                       on ? "bg-copper text-bone" : "border border-ink/15 bg-bone text-ink hover:border-copper"
                     }`}
                   >
@@ -74,7 +74,7 @@ export function EcosystemOrbit({ chapters, portrait }: { chapters: ServiceChapte
         <div className="absolute inset-[33%] overflow-hidden rounded-full border-4 border-bone shadow-[0_30px_80px_-30px_rgb(23_45_41/0.6)]">
           <Image src={portrait} alt="Abdullah Anwaar, the central point of contact" fill sizes="(min-width: 1024px) 14rem, 34vw" className="object-cover object-[50%_18%]" />
         </div>
-        <p className="label absolute left-1/2 top-[68%] hidden sm:block -translate-x-1/2 whitespace-nowrap bg-forest px-3 py-1.5 text-[0.6rem] text-bone">
+        <p className="label absolute left-1/2 top-[68%] hidden sm:block -translate-x-1/2 whitespace-nowrap bg-forest px-3 py-1.5 text-[0.68rem] text-bone">
           Your one contact
         </p>
       </div>
@@ -95,7 +95,7 @@ export function EcosystemOrbit({ chapters, portrait }: { chapters: ServiceChapte
             </div>
             <p className="mt-6 max-w-md leading-relaxed text-ink-soft">{current.summary}</p>
             <ul className="mt-6 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-              {current.items.map(({ title: c }, i) => (
+              {current.items.map((c, i) => (
                 <m.li
                   key={c}
                   initial={{ opacity: 0, x: -10 }}

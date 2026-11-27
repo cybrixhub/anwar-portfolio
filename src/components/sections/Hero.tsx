@@ -32,7 +32,7 @@ export function Hero() {
           />
         </HeroParallax>
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-forest/85 to-transparent" />
-        <figcaption className="label absolute bottom-4 left-5 text-[0.62rem] text-bone/90 lg:bottom-8 lg:left-8">
+        <figcaption className="label absolute bottom-4 left-5 text-[0.7rem] text-bone/90 lg:bottom-8 lg:left-8">
           {site.name} · {site.role}
         </figcaption>
       </figure>

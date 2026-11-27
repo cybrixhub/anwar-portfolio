@@ -91,7 +91,7 @@ export function LetterForm({ areas }: { areas: string[] }) {
         <label className="sr-only" htmlFor="lf-company">
           Company (optional)
         </label>
-        <input id="lf-company" name="company" autoComplete="organization" placeholder="your company" className={`${line("company")} w-[11ch]`} />.
+        <input id="lf-company" name="company" autoComplete="organization" placeholder="your company" className={`${line("company")} w-[13ch]`} />.
       </p>
       <p>
         My business is{" "}

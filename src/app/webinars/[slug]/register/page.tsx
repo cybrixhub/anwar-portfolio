@@ -33,7 +33,7 @@ export default async function RegisterPage({ params }: PageProps<"/webinars/[slu
       <div className="frame grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-14 lg:py-20">
         <aside className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <Link href={`/webinars/${w.slug}`} className="label text-ink-soft hover:text-ink">
+            <Link href={`/webinars/${w.slug}`} className="label inline-flex min-h-11 items-center text-ink-soft hover:text-ink">
               ← Back to webinar details
             </Link>
             <div className={`mt-6 grid grid-cols-[6.5rem_1fr] gap-5 p-5 text-bone sm:grid-cols-[8rem_1fr] sm:p-6 ${forest ? "bg-forest" : "bg-copper-deep"}`}>

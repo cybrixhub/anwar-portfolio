@@ -60,6 +60,10 @@ export const services: ServiceChapter[] = [
       { title: "Offices, Interiors & Furnishing", description: "Find suitable office space and coordinate interior design, furnishing, and fit-out services." },
       { title: "Security & Monitoring Systems", description: "Connect with providers for security cameras and monitoring systems suited to your workplace." },
       { title: "Branding & Business Materials", description: "Coordinate branding, business cards, brochures, flyers, and printed materials for your company." },
+      {
+        title: "Networking & IT Infrastructure",
+        description: "Coordinate networking, Wi-Fi, IT hardware and the equipment your team needs to work from day one.",
+      },
       { title: "Website Development", description: "Work with specialists to create a professional website tailored to your business needs." },
       { title: "CRM & Business Systems", description: "Get support selecting and implementing systems to organize customer information, leads, and sales processes." },
     ],
@@ -87,8 +91,8 @@ export const services: ServiceChapter[] = [
   {
     id: "people",
     index: "04",
-    title: "People & Sales",
-    short: "People",
+    title: "Team & Sales",
+    short: "Team",
     summary: "Build your team and improve how sales work — from the first hire to a structured sales department.",
     items: [
       { title: "Recruitment & Hiring", description: "Get assistance with job campaigns, CV screening, interviews, and selecting people for your business." },
@@ -116,6 +120,10 @@ export const services: ServiceChapter[] = [
       {
         title: "Dedicated Specialist Coordination",
         description: "Work with one main contact who helps connect providers, coordinate responsibilities, track commitments, and follow up when issues arise.",
+      },
+      {
+        title: "Complete System Handover",
+        description: "After six months, the complete business system — processes, tools and a trained team — is handed over to the CEO to run.",
       },
       {
         title: "Flexible Consultancy Support",

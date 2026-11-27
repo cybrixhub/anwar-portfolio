@@ -107,7 +107,7 @@ export function JourneyTrack({ steps, intro, outro }: { steps: JourneyStep[]; in
   );
 
   if (!desktop) {
-    return <div className="snap-x snap-mandatory overflow-x-auto pb-6 [scrollbar-width:none]">{strip}</div>;
+    return <div className="snap-x snap-mandatory scroll-px-5 overflow-x-auto pb-6 [scrollbar-width:none] md:scroll-px-12">{strip}</div>;
   }
 
   return (

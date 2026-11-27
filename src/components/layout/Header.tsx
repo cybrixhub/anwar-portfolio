@@ -38,9 +38,9 @@ export function Header() {
     <>
       <header className="sticky top-0 z-50 border-b border-ink/12 bg-bone/95 text-ink backdrop-blur-md supports-[backdrop-filter]:bg-bone/88">
         <div className="frame flex h-16 items-center justify-between gap-4 lg:h-20">
-          <Link href="/" onClick={close} className="group flex flex-col leading-none" aria-label={`${site.name}, home`}>
+          <Link href="/" onClick={close} className="group flex min-h-11 flex-col justify-center leading-none" aria-label={`${site.name}, home`}>
             <span className="serif text-[1.55rem] tracking-tight lg:text-[1.8rem]">Abdullah Anwaar</span>
-            <span className="label mt-1 hidden text-[0.58rem] text-ink-soft sm:block">Business & IT Consultant · Dubai</span>
+            <span className="label mt-1 hidden text-[0.66rem] text-ink-soft sm:block">Business & IT Consultant · Dubai</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">
@@ -80,7 +80,7 @@ export function Header() {
               aria-controls="explore-panel"
               className="flex min-h-11 items-center gap-3 rounded-full border border-ink/20 px-4 transition-colors hover:border-ink"
             >
-              <span className="label text-[0.68rem] text-ink">{open ? "Close" : "Explore"}</span>
+              <span className="label text-[0.75rem] text-ink">{open ? "Close" : "Explore"}</span>
               <span aria-hidden className="relative block h-2.5 w-5">
                 <span className={`absolute left-0 h-[1.5px] w-full bg-ink transition-all duration-500 ${open ? "top-[4px] rotate-45" : "top-0"}`} />
                 <span className={`absolute left-0 h-[1.5px] bg-ink transition-all duration-500 ${open ? "top-[4px] w-full -rotate-45" : "top-[9px] w-3/5"}`} />

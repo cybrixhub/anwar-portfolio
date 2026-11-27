@@ -60,7 +60,7 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
         <div aria-hidden className="facade absolute inset-0" />
         <div className="frame relative grid gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-12 lg:items-end lg:pb-20 lg:pt-20">
           <div className="lg:col-span-7">
-            <Link href="/webinars" className="label fade-up text-bone/75 hover:text-bone" style={d(0)}>
+            <Link href="/webinars" className="label fade-up inline-flex min-h-11 items-center text-bone/75 hover:text-bone" style={d(0)}>
               ← All webinars
             </Link>
             <p className="label fade-up mt-8 text-bone/80" style={d(80)}>
@@ -182,7 +182,7 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
               Register for this webinar
               <ArrowUpRight aria-hidden className="size-4" />
             </Link>
-            <Link href={`/webinars/${other.slug}`} className="text-center text-sm text-bone/80 underline underline-offset-4 hover:text-bone">
+            <Link href={`/webinars/${other.slug}`} className="inline-flex min-h-11 items-center justify-center text-center text-sm text-bone/80 underline underline-offset-4 hover:text-bone">
               Also see: {other.title}
             </Link>
           </div>

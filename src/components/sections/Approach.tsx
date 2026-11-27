@@ -1,6 +1,6 @@
 import { SectionTag } from "@/components/ui/SectionTag";
 import { WordsReveal } from "@/components/animations/WordsReveal";
-import { services } from "@/data/services";
+import { journeyServices } from "@/data/content";
 import portrait from "../../../public/images/abdullah-portrait-smile.jpg";
 import { EcosystemOrbit } from "./approach/EcosystemOrbit";
 
@@ -25,7 +25,7 @@ export function Approach() {
         </p>
 
         <div className="mt-20">
-          <EcosystemOrbit chapters={services} portrait={portrait} />
+          <EcosystemOrbit chapters={journeyServices} portrait={portrait} />
         </div>
       </div>
     </section>

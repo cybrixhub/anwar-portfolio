@@ -20,7 +20,7 @@ export const storyBeats: StoryBeat[] = [
   {
     kicker: "The reality",
     title: "Every business has a hundred moving parts.",
-    body: "Licensing. Office. Technology. People. Marketing. Sales. Operations. Each one needs a different specialist — and each one moves at its own pace.",
+    body: "Licensing. Office. Technology. Team. Marketing. Sales. Operations. Each one needs a different specialist — and each one moves at its own pace.",
   },
   {
     kicker: "The cost",
@@ -47,7 +47,7 @@ export type MovingPart = {
 export const movingParts: MovingPart[] = [
   { label: "Office", from: [62, 5], friction: "Lease still unsigned" },
   { label: "Technology", from: [84, 19] },
-  { label: "People", from: [84, 43], friction: "Two hires fell through" },
+  { label: "Team", from: [84, 43], friction: "Two hires fell through" },
   { label: "Marketing", from: [76, 95] },
   { label: "Sales", from: [22, 93], friction: "Leads not followed up" },
   { label: "Licensing", from: [15, 42] },
@@ -191,5 +191,77 @@ export const faqs: Faq[] = [
   {
     q: "How do I get started?",
     a: "Simply book a consultation with Abdullah. Tell us about your business, your goals, and the challenges you're facing. We'll discuss your options and identify the next steps that could help you move forward.",
+  },
+];
+
+/* ---------- Home: the coordinated journey (orbit) ---------- */
+
+export type OrbitNode = { id: string; index: string; short: string; title: string; summary: string; items: string[] };
+
+/** The eight core services shown around Abdullah in "One coordinated journey". */
+export const journeyServices: OrbitNode[] = [
+  {
+    id: "research",
+    index: "01",
+    short: "Research",
+    title: "Research & Planning",
+    summary: "Understand the market and plan the business before money is spent.",
+    items: ["Market and competitor research", "Business planning and consultancy", "Budget and priorities", "A clear roadmap for the next steps"],
+  },
+  {
+    id: "licensing",
+    index: "02",
+    short: "Licensing",
+    title: "Visa & Licensing",
+    summary: "Company formation, licensing and visas, handled by the right specialists.",
+    items: ["Company formation and licensing", "Visa applications", "PRO services and documentation", "Bank account application assistance"],
+  },
+  {
+    id: "office",
+    index: "03",
+    short: "Office",
+    title: "Office Setup",
+    summary: "A ready-to-work office, with interior and furnishing coordinated end to end.",
+    items: ["Office space search", "Interior design", "Furnishing", "Fit-out coordination"],
+  },
+  {
+    id: "it",
+    index: "04",
+    short: "IT",
+    title: "Networking & IT Infrastructure",
+    summary: "The network and equipment your team relies on every day.",
+    items: ["Networking and Wi-Fi", "IT hardware and equipment", "Security and monitoring systems", "Telephony"],
+  },
+  {
+    id: "software",
+    index: "05",
+    short: "Software",
+    title: "Software Implementation",
+    summary: "The systems that run the business — set up and connected.",
+    items: ["Website", "CRM", "Online branding setup", "Business systems"],
+  },
+  {
+    id: "marketing",
+    index: "06",
+    short: "Marketing",
+    title: "Lead Generation & Marketing",
+    summary: "Campaigns that bring in leads and route them straight to your team.",
+    items: ["Digital marketing and advertising", "Lead generation", "Landing pages and lead forms", "CRM integration"],
+  },
+  {
+    id: "team",
+    index: "07",
+    short: "Team",
+    title: "Staff Hiring & Training",
+    summary: "The right staff hired, onboarded and trained to work your way.",
+    items: ["Recruitment and hiring", "Onboarding", "Sales team training", "CRM and sales processes"],
+  },
+  {
+    id: "handover",
+    index: "08",
+    short: "Handover",
+    title: "Complete System Handover",
+    summary: "After six months, the complete system is handed over to the CEO.",
+    items: ["Processes and systems in place", "Team trained and operating", "Complete handover to the CEO"],
   },
 ];

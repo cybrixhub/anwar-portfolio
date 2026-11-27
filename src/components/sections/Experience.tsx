@@ -77,7 +77,7 @@ export function Experience() {
             <p className="text-sm leading-relaxed text-ink-soft">
               The working method behind each engagement, with five phases and a concrete deliverable at every step.
             </p>
-            <Link href="/#journey" className="label self-start border-b border-copper-deep pb-1 text-copper-deep transition-colors hover:text-ink">
+            <Link href="/#journey" className="label inline-flex min-h-11 items-center self-start text-copper-deep underline decoration-copper-deep underline-offset-[6px] transition-colors hover:text-ink">
               Travel the journey ↗
             </Link>
           </div>
