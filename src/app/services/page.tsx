@@ -63,7 +63,7 @@ export default function ServicesPage() {
           <p className="text-sm md:col-span-5 md:text-right">
             Not sure where to start?{" "}
             <Link href="/webinars" className="font-medium text-ink underline decoration-copper underline-offset-4">
-              Join a free webinar
+              Join a webinar
             </Link>{" "}
             or{" "}
             <Link href="/faq" className="font-medium text-ink underline decoration-copper underline-offset-4">
@@ -77,7 +77,7 @@ export default function ServicesPage() {
       <ConsultCta
         title={
           <>
-            Need one service, or <em className="text-copper-light">all of them?</em>
+            Need one service, or <em className="block text-copper-light">all of them?</em>
           </>
         }
         body="You can start with a single service or a broader engagement covering several stages of your business. Pricing depends on scope, and third-party costs are discussed before you decide."

@@ -7,17 +7,17 @@ import { PortraitIris } from "./finale/PortraitIris";
 /** Homepage closing scene (PDF page 11). */
 export function Finale() {
   return (
-    <section aria-labelledby="finale-title" className="relative overflow-hidden bg-forest py-20 text-bone sm:py-28 lg:py-36">
+    <section aria-labelledby="finale-title" className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20 lg:py-24">
       <div aria-hidden className="facade absolute inset-0" />
       <div className="frame relative grid gap-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <p className="label text-sage">Next steps</p>
           <WordsReveal
             id="finale-title"
-            text="Your business deserves more than another promise."
-            accent={["another", "promise"]}
+            text="Your business deserves more than another over promise."
+            accent={["another", "over", "promise"]}
             accentClassName="italic text-copper-light"
-            className="serif mt-6 text-[clamp(2.6rem,7vw,7rem)] leading-[0.95]"
+            className="serif mt-6 text-[clamp(2.6rem,6vw,6rem)] leading-[0.95]"
           />
           <p className="mt-8 max-w-lg text-lg leading-relaxed text-bone/85">
             Whether you&apos;re starting a company or growing an existing business in Dubai, Abdullah helps you find the

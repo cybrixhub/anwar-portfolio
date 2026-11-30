@@ -20,6 +20,8 @@ export function WordsReveal({ text, className, as = "h2", id, accent = [], accen
   const words = text.split(" ");
   return (
     <Tag
+      // Remount when the copy changes so every word takes part in the reveal
+      key={text}
       id={id}
       className={className}
       initial="hidden"
@@ -30,10 +32,10 @@ export function WordsReveal({ text, className, as = "h2", id, accent = [], accen
     >
       {words.map((w, i) => (
         <Fragment key={i}>
-          <span aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+          <span aria-hidden className="-mb-[0.16em] -mr-[0.08em] inline-block overflow-hidden pb-[0.24em] pr-[0.08em] align-bottom">
             <m.span
               className={`inline-block ${accent.includes(w.replace(/[.,?]/g, "")) ? accentClassName : ""}`}
-              variants={{ hidden: { y: "110%" }, shown: { y: "0%" } }}
+              variants={{ hidden: { y: "135%" }, shown: { y: "0%" } }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
               {w}

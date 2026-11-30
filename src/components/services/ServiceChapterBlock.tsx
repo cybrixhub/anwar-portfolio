@@ -129,7 +129,7 @@ export function ServiceChapterBlock({ chapter, variant }: { chapter: ServiceChap
   } else {
     body = (
       <div className="flex flex-col gap-10">
-        <ul className="grid gap-5 md:grid-cols-3">
+        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {chapter.items.map((it, i) => (
             <li key={it.title} className="flex flex-col bg-bone p-7 ring-1 ring-ink/10 transition-transform duration-500 hover:-translate-y-1">
               <span className="serif text-5xl text-copper-deep">{String(i + 1).padStart(2, "0")}</span>
@@ -149,7 +149,7 @@ export function ServiceChapterBlock({ chapter, variant }: { chapter: ServiceChap
   }
 
   return (
-    <section id={chapter.id} aria-label={chapter.title} className={`scroll-mt-32 py-16 sm:py-24 ${s.section}`}>
+    <section id={chapter.id} aria-label={chapter.title} className={`scroll-mt-32 py-12 sm:py-16 ${s.section}`}>
       <div className="frame">
         <Header chapter={chapter} v={variant} />
         <div className="mt-12">{body}</div>

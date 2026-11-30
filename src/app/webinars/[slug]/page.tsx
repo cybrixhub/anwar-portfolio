@@ -64,7 +64,7 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
               ← All webinars
             </Link>
             <p className="label fade-up mt-8 text-bone/80" style={d(80)}>
-              Webinar {w.number} · Free educational session
+              Webinar {w.number} · Educational session
             </p>
             <h1 className="serif mt-5 text-[clamp(2.8rem,8vw,7.4rem)] leading-[0.9]">
               <span className="line-mask">
@@ -100,7 +100,7 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       </section>
 
       {/* Logistics + objectives */}
-      <section aria-labelledby="learn-title" className="bg-bone py-16 sm:py-24">
+      <section aria-labelledby="learn-title" className="bg-bone py-12 sm:py-16">
         <div className="frame grid gap-14 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
@@ -129,15 +129,15 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       </section>
 
       {/* Topics */}
-      <section id="topics" aria-labelledby="topics-title" className="scroll-mt-24 bg-limestone py-16 sm:py-24">
+      <section id="topics" aria-labelledby="topics-title" className="scroll-mt-24 bg-limestone py-12 sm:py-16">
         <div className="frame">
           <SectionTag index="02" label="Key discussion topics" note={`${w.topics.length} areas`} />
           <h2 id="topics-title" className="serif mt-10 max-w-3xl text-[clamp(2.2rem,5vw,4.6rem)] leading-[0.95] text-ink">
             What the session <em className="text-copper-deep">covers.</em>
           </h2>
-          <ul className="mt-12 grid gap-px bg-ink/12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={`mt-10 grid gap-px bg-ink/12 sm:grid-cols-2 ${w.topics.length % 5 === 0 ? "xl:grid-cols-5" : "xl:grid-cols-4"}`}>
             {w.topics.map((t, i) => (
-              <li key={t.title} className="group bg-limestone p-6 transition-colors duration-500 hover:bg-bone sm:p-8">
+              <li key={t.title} className="group bg-limestone p-6 transition-colors duration-500 hover:bg-bone sm:p-8 xl:p-6">
                 <span className="label text-copper-deep">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="serif mt-4 text-2xl leading-tight text-ink sm:text-3xl">{t.title}</h3>
                 <p className="mt-3 leading-relaxed text-ink-soft">{t.body}</p>
@@ -148,7 +148,7 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       </section>
 
       {/* Audience */}
-      <section aria-labelledby="audience-title" className="bg-ink py-16 text-bone sm:py-24">
+      <section aria-labelledby="audience-title" className="bg-ink py-12 text-bone sm:py-16">
         <div className="frame grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionTag index="03" label="Who should attend" tone="dark" />
@@ -168,7 +168,7 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       </section>
 
       {/* Register band */}
-      <section className={`py-16 text-bone sm:py-24 ${heroBg}`}>
+      <section className={`py-12 text-bone sm:py-16 ${heroBg}`}>
         <div className="frame grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <h2 className="serif text-[clamp(2.4rem,6vw,5.4rem)] leading-[0.92]">Reserve your place.</h2>

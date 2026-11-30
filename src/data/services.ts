@@ -8,8 +8,6 @@ export type ServiceChapter = {
   id: ServiceKey;
   index: string;
   title: string;
-  /** Short name used in the ecosystem orbit */
-  short: string;
   summary: string;
   items: ServiceItem[];
   /** What Abdullah does personally */
@@ -23,7 +21,6 @@ export const services: ServiceChapter[] = [
     id: "setup",
     index: "01",
     title: "Business Setup",
-    short: "Setup",
     summary: "Start your business in Dubai — from the first plan to a licensed company with the essentials in place.",
     items: [
       {
@@ -54,7 +51,6 @@ export const services: ServiceChapter[] = [
     id: "office",
     index: "02",
     title: "Office & Infrastructure",
-    short: "Office",
     summary: "Build your business infrastructure — the space, the brand and the systems your team works with every day.",
     items: [
       { title: "Offices, Interiors & Furnishing", description: "Find suitable office space and coordinate interior design, furnishing, and fit-out services." },
@@ -74,7 +70,6 @@ export const services: ServiceChapter[] = [
     id: "marketing",
     index: "03",
     title: "Marketing & Growth",
-    short: "Marketing",
     summary: "Attract customers — and find out what is slowing the business down.",
     items: [
       { title: "Digital Marketing & Advertising", description: "Plan and coordinate online campaigns with specialists to help your business reach potential customers." },
@@ -92,7 +87,6 @@ export const services: ServiceChapter[] = [
     id: "people",
     index: "04",
     title: "Team & Sales",
-    short: "Team",
     summary: "Build your team and improve how sales work — from the first hire to a structured sales department.",
     items: [
       { title: "Recruitment & Hiring", description: "Get assistance with job campaigns, CV screening, interviews, and selecting people for your business." },
@@ -110,8 +104,7 @@ export const services: ServiceChapter[] = [
     id: "support",
     index: "05",
     title: "Additional Business Support",
-    short: "Support",
-    summary: "One contact, flexible support — for property needs, ongoing coordination or a single service.",
+    summary: "Real estate and property services, ongoing coordination or a single service — all through one contact.",
     items: [
       {
         title: "Real Estate & Property Services",

@@ -23,11 +23,11 @@ export const site = {
   roles: ["Business & IT Consultant", "Startup Advisor", "Digital Solutions Consultant"],
   location: "Dubai, United Arab Emirates",
   locationShort: "Dubai, UAE",
-  tagline: "Every Business. Every Step. One Trusted Contact.",
+  tagline: "UAE Business & IT Consultant",
   supportingTagline: "Your Business. The Right People. One Trusted Contact.",
   credo: "Keep your word.",
   description:
-    "Start or grow your business in Dubai without managing multiple agencies. Abdullah Anwaar is your one point of contact for company formation, office setup, marketing, recruitment and sales — connecting the right specialists and coordinating their work.",
+    "Start or grow your business in Dubai without managing multiple agencies. Abdullah Anwaar is your one point of contact for company formation, real estate services, office setup, marketing, recruitment and sales — connecting the right specialists and coordinating their work.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   contact: {
     email: "",

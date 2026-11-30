@@ -31,7 +31,7 @@ export default function AboutPage() {
       {/* Opening: name and portrait sit side by side, never on top of each other */}
       <section className="relative overflow-hidden bg-limestone">
         <div aria-hidden className="facade-dark absolute inset-0" />
-        <div className="frame relative grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-24 lg:pt-20">
+        <div className="frame relative grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-16 lg:pt-14">
           <div className="lg:col-span-7">
             <p className="label fade-up flex items-center gap-3 text-copper-deep" style={d(50)}>
               <span aria-hidden className="h-px w-8 bg-copper-deep" />
@@ -68,11 +68,11 @@ export default function AboutPage() {
       </section>
 
       {/* In his words (PDF page 7) */}
-      <section aria-labelledby="words-title" className="bg-bone py-20 sm:py-28 lg:py-36">
+      <section aria-labelledby="words-title" className="bg-bone py-14 sm:py-20 lg:py-24">
         <div className="frame">
           <SectionTag index="01" label="In his words" note="Real experience in Dubai" />
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-7">
               <h2 id="words-title" className="sr-only">
                 Abdullah in his own words
               </h2>
@@ -96,9 +96,9 @@ export default function AboutPage() {
               <p className="serif mt-10 text-3xl text-ink">Because your business deserves more than empty promises.</p>
               <p className="label mt-4 text-ink-soft">— Abdullah Anwaar</p>
             </div>
-            <figure className="relative mx-auto w-full max-w-xs lg:col-span-3 lg:col-start-10 lg:max-w-none lg:self-end">
+            <figure className="relative mx-auto w-full max-w-xs lg:col-span-4 lg:col-start-9 lg:max-w-none">
               <div className="relative aspect-[3/4] overflow-hidden">
-                <Image src={smilePortrait} alt="Abdullah Anwaar" fill sizes="(min-width: 1024px) 22vw, 70vw" className="object-cover object-top" />
+                <Image src={smilePortrait} alt="Abdullah Anwaar" fill sizes="(min-width: 1024px) 30vw, 70vw" className="object-cover object-top" />
               </div>
               <figcaption className="label mt-3 text-ink-soft">Dubai, UAE</figcaption>
             </figure>
@@ -107,7 +107,7 @@ export default function AboutPage() {
       </section>
 
       {/* Dubai journey */}
-      <section aria-labelledby="journey-title" className="bg-limestone py-20 sm:py-28">
+      <section aria-labelledby="journey-title" className="bg-limestone py-14 sm:py-20">
         <div className="frame">
           <SectionTag index="02" label="The Dubai journey" note="From technology to a consultancy" />
           <h2 id="journey-title" className="serif mt-12 max-w-4xl text-[clamp(2.4rem,5.6vw,5.4rem)] leading-[0.95] text-ink">
@@ -126,7 +126,7 @@ export default function AboutPage() {
       </section>
 
       {/* Founding principle + client relationships */}
-      <section aria-labelledby="principle-title" className="relative overflow-hidden bg-forest py-20 text-bone sm:py-28 lg:py-36">
+      <section aria-labelledby="principle-title" className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20 lg:py-24">
         <div aria-hidden className="facade absolute inset-0" />
         <div className="frame relative">
           <SectionTag index="03" label="The founding principle" note="How he works with clients" tone="dark" />

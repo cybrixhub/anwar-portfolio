@@ -11,9 +11,9 @@ const principles = [
 
 export function Network() {
   return (
-    <section id="network" aria-labelledby="network-title" className="relative overflow-hidden bg-ink py-20 text-bone sm:py-28 lg:py-36">
+    <section id="network" aria-labelledby="network-title" className="relative overflow-hidden bg-ink py-14 text-bone sm:py-20 lg:py-24">
       <div className="frame">
-        <SectionTag index="07" label="Trust & accountability" note="How the network works" tone="dark" />
+        <SectionTag index="06" label="Trust & accountability" note="How the network works" tone="dark" />
 
         <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">

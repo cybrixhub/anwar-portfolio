@@ -7,7 +7,7 @@ import { ServiceArt } from "./services/ServiceArt";
 /** Homepage overview of the five departments; the full catalogue lives on /services. */
 export function ServiceHighlights() {
   return (
-    <section aria-labelledby="highlights-title" className="relative bg-forest py-20 text-bone sm:py-28 lg:py-36">
+    <section aria-labelledby="highlights-title" className="relative bg-forest py-14 text-bone sm:py-20 lg:py-24">
       <div aria-hidden className="facade absolute inset-0" />
       <div className="frame relative">
         <SectionTag index="04" label="Services" note="From company setup to sales" tone="dark" />
@@ -16,8 +16,8 @@ export function ServiceHighlights() {
             Everything a business needs. <em className="text-copper-light">One door.</em>
           </h2>
           <p className="max-w-md leading-relaxed text-bone/80 lg:col-span-4">
-            Abdullah helps you find the right specialists and coordinates the services you need. Each specialist handles
-            their own area of work.
+            From setup to sales — and real estate and property services too. Abdullah finds the right specialists and
+            coordinates them; each handles their own area of work.
           </p>
         </div>
 

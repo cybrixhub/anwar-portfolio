@@ -1,7 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { MovingParts } from "@/components/sections/MovingParts";
 import { Principle } from "@/components/sections/Principle";
-import { Approach } from "@/components/sections/Approach";
 import { ServiceHighlights } from "@/components/sections/ServiceHighlights";
 import { AboutIntro } from "@/components/sections/AboutIntro";
 import { Journey } from "@/components/sections/Journey";
@@ -59,10 +58,9 @@ export default function Home() {
       <Hero />
       <MovingParts />
       <Principle />
-      <Approach />
+      <Journey />
       <ServiceHighlights />
       <AboutIntro />
-      <Journey />
       <Network />
       <WebinarTeaser />
       <Finale />

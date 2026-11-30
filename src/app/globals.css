@@ -22,8 +22,6 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-light-sweep: light-sweep 16s ease-in-out infinite alternate;
-  --animate-orbit: orbit 60s linear infinite;
-  --animate-orbit-reverse: orbit 60s linear infinite reverse;
 
   @keyframes light-sweep {
     from {
@@ -34,15 +32,9 @@
     }
   }
 
-  @keyframes orbit {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
   @keyframes line-up {
     from {
-      transform: translateY(105%);
+      transform: translateY(135%);
     }
     to {
       transform: translateY(0);
@@ -174,7 +166,8 @@
   .line-mask {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.06em;
+    padding-bottom: 0.22em;
+    margin-bottom: -0.16em;
   }
   .line-mask > span {
     display: block;
@@ -190,14 +183,6 @@
   }
   .scroll-cue {
     animation: scroll-cue 2.4s var(--ease-film) infinite;
-  }
-
-  /* Ecosystem orbit pauses while the visitor explores it */
-  .orbit-stage:hover .animate-orbit,
-  .orbit-stage:hover .animate-orbit-reverse,
-  .orbit-stage:focus-within .animate-orbit,
-  .orbit-stage:focus-within .animate-orbit-reverse {
-    animation-play-state: paused;
   }
 
   /* FAQ: answers ease open on supporting browsers; plain <details> everywhere else */
@@ -223,9 +208,7 @@
     .hero-unveil,
     .fade-up,
     .scroll-cue,
-    .animate-light-sweep,
-    .animate-orbit,
-    .animate-orbit-reverse {
+    .animate-light-sweep {
       animation: none !important;
     }
   }

@@ -15,11 +15,11 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-ink text-bone">
-      <div className="frame grid gap-12 pb-12 pt-20 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="frame grid gap-12 pb-8 pt-14 sm:grid-cols-2 lg:grid-cols-12">
         <div className="sm:col-span-2 lg:col-span-4">
           <p className="serif text-3xl leading-tight sm:text-4xl">{site.tagline}</p>
           <p className="mt-6 text-sm leading-relaxed text-bone/70">
-            {site.role}
+            One point of contact. The right specialists.
             <br />
             {site.location}
           </p>
@@ -85,7 +85,7 @@ export function Footer() {
         </div>
       </div>
 
-      <p aria-hidden className="serif select-none whitespace-nowrap px-3 text-[15.5vw] leading-[0.8] text-bone/[0.07]">
+      <p aria-hidden className="serif select-none whitespace-nowrap px-3 text-[17.2vw] leading-[0.8] text-bone/[0.07]">
         Abdullah Anwaar
       </p>
 

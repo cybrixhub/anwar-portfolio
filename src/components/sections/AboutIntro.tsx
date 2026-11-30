@@ -6,7 +6,7 @@ import deskPortrait from "../../../public/images/abdullah-portrait-desk.jpg";
 
 export function AboutIntro() {
   return (
-    <section aria-labelledby="about-intro-title" className="relative overflow-hidden bg-bone py-20 sm:py-28 lg:py-36">
+    <section aria-labelledby="about-intro-title" className="relative overflow-hidden bg-bone py-14 sm:py-20 lg:py-24">
       <div className="frame">
         <SectionTag index="05" label="Meet Abdullah" note="Real experience in Dubai" />
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-center">

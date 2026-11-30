@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/webinars/[slug]/r
   if (!w) return {};
   return {
     title: `Register — ${w.title}`,
-    description: `Register for the free webinar "${w.title}" presented by ${site.name}.`,
+    description: `Register for the webinar "${w.title}" presented by ${site.name}.`,
     alternates: { canonical: `/webinars/${w.slug}/register` },
   };
 }

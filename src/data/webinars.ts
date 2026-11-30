@@ -12,7 +12,7 @@ export type WebinarSchedule = {
   time: string | null; // e.g. "7:00 PM GST"
   duration: string | null; // e.g. "60 minutes"
   format: string | null; // e.g. "Online via Zoom" or a venue
-  price: string | null; // e.g. "Free"
+  price: string | null; // confirmed fee
   seats: string | null; // e.g. "Limited to 50 attendees"
   deadline: string | null; // registration deadline
 };

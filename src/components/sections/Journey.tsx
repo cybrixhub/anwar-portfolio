@@ -3,12 +3,12 @@ import { JourneyTrack } from "./journey/JourneyTrack";
 
 export function Journey() {
   return (
-    <section id="journey" aria-labelledby="journey-title" className="relative bg-limestone py-20 lg:py-0">
+    <section id="journey" aria-labelledby="journey-title" className="relative bg-limestone py-14 lg:py-0">
       <JourneyTrack
         steps={journey}
         intro={
           <div className="pr-4">
-            <p className="label text-copper-deep">(06) — The setup journey</p>
+            <p className="label text-copper-deep">(03) — The setup journey</p>
             <h2 id="journey-title" className="serif mt-6 text-[clamp(3rem,6vw,6.5rem)] text-ink">
               From idea <em className="text-copper">to revenue.</em>
             </h2>

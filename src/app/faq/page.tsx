@@ -33,7 +33,7 @@ export default function FaqPage() {
         intro="Clear answers about how the consultancy works, what Abdullah does, and what no one can promise."
       />
 
-      <section aria-label="Questions and answers" className="bg-bone py-16 sm:py-24">
+      <section aria-label="Questions and answers" className="bg-bone py-12 sm:py-16">
         <div className="frame grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-32">

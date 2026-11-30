@@ -5,9 +5,9 @@ import { webinars } from "@/data/webinars";
 
 export function WebinarTeaser() {
   return (
-    <section aria-labelledby="webinar-teaser-title" className="bg-limestone py-20 sm:py-28 lg:py-32">
+    <section aria-labelledby="webinar-teaser-title" className="bg-limestone py-14 sm:py-20 lg:py-24">
       <div className="frame">
-        <SectionTag index="08" label="Webinars" note="Free educational sessions with Abdullah" />
+        <SectionTag index="07" label="Webinars" note="Educational sessions with Abdullah" />
         <h2 id="webinar-teaser-title" className="serif mt-12 max-w-4xl text-[clamp(2.4rem,6vw,5.8rem)] leading-[0.95] text-ink">
           Learn the ground before you <em className="text-copper-deep">build on it.</em>
         </h2>

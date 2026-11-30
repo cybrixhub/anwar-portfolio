@@ -15,19 +15,19 @@ const facts: [string, string][] = [
  */
 export function Experience() {
   return (
-    <section aria-labelledby="experience-title" className="relative overflow-hidden bg-limestone py-20 sm:py-28 lg:py-36">
+    <section aria-labelledby="experience-title" className="relative overflow-hidden bg-limestone py-14 sm:py-20 lg:py-24">
       <div className="frame">
         <div className="grid gap-6 border-t border-ink/15 pt-6 lg:grid-cols-12">
           <p className="label text-copper-deep lg:col-span-3">Experience</p>
           <p className="label text-ink-soft lg:col-span-6">Case files</p>
         </div>
 
-        <h2 id="experience-title" className="serif mt-14 max-w-5xl text-[clamp(3rem,7vw,7rem)] text-ink">
+        <h2 id="experience-title" className="serif mt-10 max-w-5xl text-[clamp(3rem,7vw,7rem)] text-ink">
           Credibility earned <em className="text-copper">inside real businesses.</em>
         </h2>
 
         {/* Case file 01 */}
-        <article className="mt-20 grid gap-10 border-t border-ink pt-8 lg:grid-cols-12">
+        <article className="mt-12 grid gap-10 border-t border-ink pt-8 lg:grid-cols-12">
           <header className="lg:col-span-3">
             <p className="label text-copper-deep">Case file 01</p>
             <h3 className="serif mt-4 text-4xl text-ink">Real estate and beyond</h3>
@@ -61,7 +61,7 @@ export function Experience() {
         </article>
 
         {/* Case file 02 */}
-        <article className="mt-16 grid gap-10 border-t border-ink pt-8 lg:grid-cols-12">
+        <article className="mt-12 grid gap-10 border-t border-ink pt-8 lg:grid-cols-12">
           <header className="lg:col-span-3">
             <p className="label text-copper-deep">Case file 02</p>
             <h3 className="serif mt-4 text-4xl text-ink">The setup framework</h3>
@@ -82,7 +82,7 @@ export function Experience() {
           </div>
         </article>
 
-        <p className="mt-16 border-t border-ink/15 pt-6 text-sm text-ink-soft">
+        <p className="mt-12 border-t border-ink/15 pt-6 text-sm text-ink-soft">
           Consultancy case studies will be published here as engagements are completed and clients approve.
         </p>
       </div>

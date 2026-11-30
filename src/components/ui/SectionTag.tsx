@@ -3,7 +3,7 @@ export function SectionTag({ index, label, note, tone = "light" }: { index: stri
   const dark = tone === "dark";
   return (
     <div className={`grid gap-3 border-t pt-5 sm:gap-6 lg:grid-cols-12 ${dark ? "border-bone/20" : "border-ink/15"}`}>
-      <p className={`label lg:col-span-3 ${dark ? "text-copper-light" : "text-copper-deep"}`}>
+      <p className={`label ${note ? "lg:col-span-3" : "lg:col-span-12"} ${dark ? "text-copper-light" : "text-copper-deep"}`}>
         ({index}) — {label}
       </p>
       {note && <p className={`label lg:col-span-6 ${dark ? "text-bone/70" : "text-ink-soft"}`}>{note}</p>}

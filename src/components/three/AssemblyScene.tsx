@@ -60,7 +60,7 @@ export default function AssemblyScene({ progress, className = "" }: { progress: 
     el.appendChild(renderer.domElement);
 
     const scene = new Scene();
-    const camera = new PerspectiveCamera(32, 1, 0.1, 60);
+    const camera = new PerspectiveCamera(46, 1, 0.1, 60);
     camera.position.set(4.5, 3.2, 10);
     camera.lookAt(0, 0, 0);
 
@@ -100,6 +100,8 @@ export default function AssemblyScene({ progress, className = "" }: { progress: 
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       camera.aspect = w / h;
+      // Narrow stages (phones) step back so the building stays clear of the labels on both sides
+      camera.fov = camera.aspect < 1.1 ? 66 : 42;
       camera.updateProjectionMatrix();
     };
     resize();

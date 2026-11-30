@@ -8,38 +8,32 @@ import { LazyAssemblyScene } from "@/components/three/LazyAssemblyScene";
 
 const ASSEMBLE: [number, number] = [0.32, 0.72];
 
-function ringPosition(i: number, total: number): [number, number] {
-  const a = -Math.PI / 2 + (i / total) * Math.PI * 2;
-  return [Math.round((50 + Math.cos(a) * 34) * 10) / 10, Math.round((50 + Math.sin(a) * 40) * 10) / 10];
-}
-
-function Part({ part, index, total, progress }: { part: MovingPart; index: number; total: number; progress: MotionValue<number> }) {
-  const [tx, ty] = ringPosition(index, total);
+function Part({ part, index, progress }: { part: MovingPart; index: number; progress: MotionValue<number> }) {
+  const [tx, ty] = part.to;
   const left = useTransform(progress, ASSEMBLE, [`${part.from[0]}%`, `${tx}%`]);
   const top = useTransform(progress, ASSEMBLE, [`${part.from[1]}%`, `${ty}%`]);
   const rotate = useTransform(progress, ASSEMBLE, [index % 2 ? 6 : -5, 0]);
   const frictionOpacity = useTransform(progress, [0.12, 0.2, 0.38, 0.46], [0, 1, 1, 0]);
-  const dash = useTransform(progress, [0.62, 0.86], [1, 0]);
+  const lineOpacity = useTransform(progress, [0.64, 0.82], [0, 0.75]);
 
   return (
     <>
       <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {/* Starts outside the building so the connectors frame it instead of crossing it */}
         <m.line
-          x1="50"
-          y1="50"
+          x1={50 + (tx - 50) * 0.5}
+          y1={50 + (ty - 50) * 0.5}
           x2={tx}
           y2={ty}
           stroke="#a66d4f"
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
-          pathLength={1}
-          strokeDasharray="1"
-          style={{ strokeDashoffset: dash }}
+          style={{ opacity: lineOpacity }}
         />
       </svg>
       <m.div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left, top }}>
-        <m.div style={{ rotate }} className="relative whitespace-nowrap border border-ink/15 bg-bone px-3 py-2 text-xs font-medium text-ink shadow-[0_18px_40px_-24px_rgb(32_35_33/0.5)] sm:px-5 sm:py-3 sm:text-base">
-          <span className="mr-2 font-serif text-copper-deep">{String(index + 1).padStart(2, "0")}</span>
+        <m.div style={{ rotate }} className="part-label relative w-max max-w-[6.75rem] border border-ink/15 bg-bone px-2.5 py-1.5 text-center text-xs leading-tight font-medium text-ink shadow-[0_18px_40px_-24px_rgb(32_35_33/0.5)] sm:max-w-none sm:px-4 sm:py-3 sm:text-sm sm:whitespace-nowrap xl:px-5 xl:text-base">
+          <span className="mr-1 font-serif text-copper-deep sm:mr-2">{String(index + 1).padStart(2, "0")}</span>
           {part.label}
           {part.friction && (
             <m.span
@@ -85,7 +79,7 @@ export function MovingPartsStage({ parts, beats }: { parts: MovingPart[]; beats:
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const tagOpacity = useTransform(scrollYProgress, [0.66, 0.78], [0, 1]);
   const ringOpacity = useTransform(scrollYProgress, [0.55, 0.8], [0, 1]);
-  const counter = useTransform(scrollYProgress, [0, 0.32, 0.72, 1], [7, 7, 1, 1]);
+  const counter = useTransform(scrollYProgress, [0, 0.32, 0.72, 1], [parts.length, parts.length, 1, 1]);
   const counterText = useTransform(counter, (v) => String(Math.round(v)).padStart(2, "0"));
 
   return (
@@ -99,12 +93,12 @@ export function MovingPartsStage({ parts, beats }: { parts: MovingPart[]; beats:
         </div>
 
         {/* Stage: same composition on every screen size */}
-        <div className="relative order-1 min-h-0 flex-1 lg:order-2 lg:col-span-7 lg:my-24">
+        <div className="relative order-1 min-h-0 flex-1 lg:order-2 lg:col-span-7 lg:my-14">
           <div className="absolute inset-x-0 top-0 bottom-9 lg:bottom-12">
-            <LazyAssemblyScene progress={scrollYProgress} className="absolute inset-[24%] sm:inset-[20%] lg:inset-[17%]" />
+            <LazyAssemblyScene progress={scrollYProgress} className="absolute inset-0" />
             <m.div aria-hidden style={{ opacity: ringOpacity }} className="absolute inset-[9%] border border-dashed border-ink/20" />
             {parts.map((p, i) => (
-              <Part key={p.label} part={p} index={i} total={parts.length} progress={scrollYProgress} />
+              <Part key={p.label} part={p} index={i} progress={scrollYProgress} />
             ))}
           </div>
           {/* Caption sits in its own row under the diagram, so it never covers a label */}

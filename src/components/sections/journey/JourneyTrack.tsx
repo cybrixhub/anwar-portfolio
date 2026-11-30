@@ -34,7 +34,7 @@ const icons: Record<JourneyIcon, LucideIcon> = {
 
 // Each stop gets its own surface and composition
 const surfaces = [
-  "bg-limestone text-ink",
+  "bg-bone text-ink border border-ink/10",
   "bg-forest text-bone",
   "bg-bone text-ink border border-ink/10",
   "bg-copper text-bone",
@@ -51,7 +51,7 @@ function Stop({ step, i }: { step: JourneyStep; i: number }) {
   const flipped = i % 2 === 1;
   return (
     <article
-      className={`relative flex h-[min(68svh,36rem)] w-[82vw] shrink-0 snap-center flex-col justify-between overflow-hidden p-7 sm:w-[26rem] lg:p-10 ${surfaces[i]} ${flipped ? "lg:mt-[6svh]" : ""}`}
+      className={`relative flex min-h-[27rem] w-[82vw] shrink-0 snap-center flex-col justify-between overflow-hidden p-7 sm:w-[26rem] lg:h-[max(28.5rem,min(62svh,32rem))] lg:min-h-0 lg:p-10 ${surfaces[i]} ${flipped ? "lg:mt-[6svh]" : ""}`}
     >
       <div className={`flex items-start justify-between ${flipped ? "order-2" : ""}`}>
         <span className="serif text-[8.5rem] leading-[0.75] opacity-90">{String(step.n).padStart(2, "0")}</span>
@@ -97,17 +97,22 @@ export function JourneyTrack({ steps, intro, outro }: { steps: JourneyStep[]; in
   }, [desktop]);
 
   const strip = (
-    <div ref={track} className="flex w-max items-center gap-5 px-5 md:px-12 lg:gap-8">
-      <div className="w-[82vw] shrink-0 snap-start sm:w-[28rem] lg:w-[34rem]">{intro}</div>
+    <div ref={track} className="flex w-max items-stretch gap-5 lg:items-center px-5 md:px-12 lg:gap-8 lg:pl-[max(3rem,calc((100vw-91rem)/2+3rem))]">
+      {desktop && <div className="w-[34rem] shrink-0">{intro}</div>}
       {steps.map((s, i) => (
         <Stop key={s.n} step={s} i={i} />
       ))}
-      <div className="w-[82vw] shrink-0 snap-end sm:w-[26rem]">{outro}</div>
+      <div className="flex w-[82vw] shrink-0 snap-end items-center sm:w-[26rem]">{outro}</div>
     </div>
   );
 
   if (!desktop) {
-    return <div className="snap-x snap-mandatory scroll-px-5 overflow-x-auto pb-6 [scrollbar-width:none] md:scroll-px-12">{strip}</div>;
+    return (
+      <>
+        <div className="frame mb-8">{intro}</div>
+        <div className="snap-x snap-mandatory scroll-px-5 overflow-x-auto pb-6 [scrollbar-width:none] md:scroll-px-12">{strip}</div>
+      </>
+    );
   }
 
   return (

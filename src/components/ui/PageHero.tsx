@@ -15,7 +15,7 @@ export function PageHero({ eyebrow, title, intro, tone = "light", aside, childre
   return (
     <section className={`relative overflow-hidden ${dark ? "bg-forest text-bone" : "bg-limestone text-ink"}`}>
       <div aria-hidden className={`absolute inset-0 ${dark ? "facade" : "facade-dark"}`} />
-      <div className="frame relative grid gap-10 pb-14 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-12 lg:items-end lg:pb-24 lg:pt-24">
+      <div className="frame relative grid gap-10 pb-12 pt-10 sm:pb-14 sm:pt-12 lg:grid-cols-12 lg:items-end lg:pb-16 lg:pt-16">
         <div className={aside ? "lg:col-span-8" : "lg:col-span-11"}>
           <p className={`label fade-up flex items-center gap-3 ${dark ? "text-sage" : "text-copper-deep"}`} style={d(50)}>
             <span aria-hidden className={`h-px w-8 ${dark ? "bg-sage" : "bg-copper-deep"}`} />

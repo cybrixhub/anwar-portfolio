@@ -68,7 +68,7 @@ export function ProcessScroller({ steps }: { steps: ProcessStep[] }) {
               refs.current[i] = el;
             }}
             data-index={i}
-            className="relative pb-14 pl-14 last:pb-0 lg:flex lg:min-h-[62vh] lg:flex-col lg:justify-center lg:pb-0 lg:pl-0"
+            className="relative pb-14 pl-14 last:pb-0 lg:pb-16 lg:pl-0"
           >
             <span
               aria-hidden
@@ -78,7 +78,7 @@ export function ProcessScroller({ steps }: { steps: ProcessStep[] }) {
             >
               {s.n}
             </span>
-            <div className={`transition-opacity duration-700 lg:border-t lg:border-ink/15 lg:pt-8 ${i === active ? "lg:opacity-100" : "lg:opacity-35"}`}>
+            <div className={`transition-opacity duration-700 lg:border-t lg:border-ink/15 lg:pt-6 ${i === active ? "lg:opacity-100" : "lg:opacity-35"}`}>
               <h3 className="serif text-[clamp(2.1rem,4.4vw,4rem)] leading-[0.95] text-ink">{s.title}</h3>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">{s.body}</p>
               <p className="mt-4 max-w-xl border-l-2 border-copper pl-4 text-ink-soft">{s.detail}</p>

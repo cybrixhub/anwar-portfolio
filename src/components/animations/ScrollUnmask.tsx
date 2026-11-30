@@ -7,8 +7,8 @@ import * as m from "motion/react-m";
 /** An image window that opens from a narrow crop to full frame as it travels up the viewport. */
 export function ScrollUnmask({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const clipPath = useTransform(scrollYProgress, [0, 1], ["inset(14% 22% 14% 22%)", "inset(0% 0% 0% 0%)"], { clamp: false });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 45%"] });
+  const clipPath = useTransform(scrollYProgress, [0, 1], ["inset(10% 12% 10% 12%)", "inset(0% 0% 0% 0%)"], { clamp: false });
   const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1], { clamp: false });
 
   return (

@@ -11,14 +11,14 @@ type Props = {
 export function ConsultCta({
   title = (
     <>
-      Your business deserves more than <em className="text-copper-light">another promise.</em>
+      Your business deserves more than <em className="text-copper-light">another over promise.</em>
     </>
   ),
   body = "Whether you're starting a company or growing an existing business in Dubai, Abdullah helps you find the right specialists, coordinate the work, and keep your plans moving forward.",
   secondary,
 }: Props) {
   return (
-    <section className="relative overflow-hidden bg-forest py-20 text-bone sm:py-28">
+    <section className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20">
       <div aria-hidden className="facade absolute inset-0" />
       <div className="frame relative grid gap-10 lg:grid-cols-12 lg:items-end">
         <h2 className="serif text-[clamp(2.4rem,6vw,5.6rem)] leading-[0.95] lg:col-span-8">{title}</h2>

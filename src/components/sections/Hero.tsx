@@ -33,7 +33,8 @@ export function Hero() {
         </HeroParallax>
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-forest/85 to-transparent" />
         <figcaption className="label absolute bottom-4 left-5 text-[0.7rem] text-bone/90 lg:bottom-8 lg:left-8">
-          {site.name} · {site.role}
+          {site.name}
+          <span className="hidden sm:inline"> · {site.role}</span>
         </figcaption>
       </figure>
 
@@ -41,25 +42,22 @@ export function Hero() {
         <div className="flex flex-col justify-center py-10 sm:py-14 lg:col-span-7 lg:py-20 lg:pr-10">
           <p className="label fade-up flex items-center gap-3 text-sage" style={d(100)}>
             <span aria-hidden className="h-px w-8 bg-sage" />
-            Business consultancy · Dubai
+            Business · IT · Real estate services
           </p>
 
-          <h1 id="hero-title" className="serif mt-6 text-[clamp(2.55rem,10.6vw,7rem)] leading-[0.9] lg:text-[clamp(3.4rem,5.7vw,7rem)]">
+          <h1 id="hero-title" className="serif mt-6 text-[clamp(2.9rem,13vw,7rem)] leading-[0.92] lg:text-[clamp(4rem,7vw,8.4rem)]">
             <span className="line-mask">
-              <span style={d(150)}>Every Business.</span>
+              <span style={d(150)}>UAE Business</span>
             </span>
             <span className="line-mask">
-              <span style={d(280)}>Every Step.</span>
-            </span>
-            <span className="line-mask">
-              <span className="italic text-copper-light" style={d(410)}>
-                One Trusted Contact.
+              <span className="italic text-copper-light" style={d(300)}>
+                &amp; IT Consultant
               </span>
             </span>
           </h1>
 
           <p className="fade-up mt-7 max-w-lg text-base leading-relaxed text-bone/85 sm:text-lg" style={d(600)}>
-            From company formation and office setup to marketing, recruitment and sales — get the specialists you need,
+            From company formation and real estate to office setup, marketing, recruitment and sales — get the specialists you need,
             with one dedicated point of contact coordinating their work.
           </p>
 

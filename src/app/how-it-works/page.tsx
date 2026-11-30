@@ -35,25 +35,25 @@ export default function HowItWorksPage() {
         eyebrow="How it works"
         title={
           <>
-            Five simple steps. <em className="text-copper-light">One contact.</em>
+            Five simple steps. <em className="block text-copper-light">One contact.</em>
           </>
         }
         intro="Get the right support for your Dubai business — from the first conversation to coordinated delivery."
       />
 
-      <section aria-labelledby="steps-title" className="bg-bone py-20 sm:py-28">
+      <section aria-labelledby="steps-title" className="bg-bone py-14 sm:py-20">
         <div className="frame">
           <SectionTag index="01" label="The process" note="Scroll through each step" />
           <h2 id="steps-title" className="sr-only">
             The five steps
           </h2>
-          <div className="mt-14">
+          <div className="mt-10">
             <ProcessScroller steps={processSteps} />
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="compare-title" className="bg-limestone py-20 sm:py-28">
+      <section aria-labelledby="compare-title" className="bg-limestone py-14 sm:py-20">
         <div className="frame">
           <SectionTag index="02" label="Comparison" note="Why manage multiple providers?" />
           <h2 id="compare-title" className="serif mt-12 max-w-4xl text-[clamp(2.3rem,5.4vw,5rem)] leading-[0.95] text-ink">

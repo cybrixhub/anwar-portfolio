@@ -9,7 +9,7 @@ import { webinars } from "@/data/webinars";
 
 export const metadata: Metadata = {
   title: "Webinars",
-  description: "Free educational webinars with Abdullah Anwaar: How to Start Business in Dubai, and How to Represent Your Business Digitally.",
+  description: "Educational webinars with Abdullah Anwaar: How to Start Business in Dubai, and How to Represent Your Business Digitally.",
   alternates: { canonical: "/webinars" },
 };
 
@@ -21,7 +21,7 @@ export default function WebinarsPage() {
         eyebrow="Webinars"
         title={
           <>
-            Learn the ground <em className="text-copper-light">before you build.</em>
+            Learn the ground <em className="block text-copper-light">before you build.</em>
           </>
         }
         intro="Two practical sessions presented by Abdullah Anwaar — one on starting a business in Dubai, one on how your business shows up online."
@@ -34,15 +34,15 @@ export default function WebinarsPage() {
           <section
             key={w.slug}
             aria-labelledby={`${w.slug}-title`}
-            className={`relative overflow-hidden py-16 sm:py-24 ${forest ? "bg-limestone text-ink" : "bg-bone text-ink"}`}
+            className={`relative overflow-hidden py-12 sm:py-16 ${forest ? "bg-limestone text-ink" : "bg-bone text-ink"}`}
           >
-            <div className="frame grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="frame grid gap-10 lg:grid-cols-12 lg:items-stretch">
               <Link
                 href={`/webinars/${w.slug}`}
                 className={`group relative block overflow-hidden lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""}`}
                 aria-label={`${w.title} — details`}
               >
-                <div className="relative aspect-[4/5]">
+                <div className="relative aspect-[4/5] lg:aspect-auto lg:h-full">
                   <Image
                     src={w.portrait}
                     alt={w.portraitAlt}

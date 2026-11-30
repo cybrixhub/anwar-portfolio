@@ -45,7 +45,7 @@ export default function ContactPage() {
         }
       />
 
-      <section aria-label="Consultation request" className="bg-bone py-16 sm:py-24">
+      <section aria-label="Consultation request" className="bg-bone py-12 sm:py-16">
         <div className="frame grid gap-14 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <p className="label text-copper-deep">What to expect</p>
