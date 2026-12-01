@@ -1,7 +1,10 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { WordsReveal } from "@/components/animations/WordsReveal";
 import { SectionTag } from "@/components/ui/SectionTag";
+import { MetaWebVideo } from "./principle/MetaWebVideo";
 
-/** PDF pages 2–3: the founding principle and peace of mind. */
+/** PDF pages 2–3: the founding principle and peace of mind, plus the Meta Web introduction film. */
 export function Principle() {
   return (
     <section aria-labelledby="principle-title" className="relative overflow-hidden bg-forest-deep py-14 text-bone sm:py-20 lg:py-24">
@@ -28,6 +31,30 @@ export function Principle() {
                 less time chasing updates.
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* Meta Web introduction */}
+        <div id="meta-web" className="mt-14 grid scroll-mt-24 gap-8 border-t border-bone/20 pt-10 sm:mt-16 sm:pt-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-4">
+            <p className="label text-copper-light">Now introducing</p>
+            <h3 className="serif mt-4 text-[clamp(2.6rem,4.6vw,4.6rem)] leading-[0.95]">
+              Abdullah Anwaar introduces <em className="whitespace-nowrap text-copper-light">Meta Web.</em>
+            </h3>
+            <p className="mt-5 leading-relaxed text-bone/80 lg:text-lg">
+              Real estate, reimagined. Step inside a property in interactive 3D, check availability and find the right
+              home — all from one website.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full border border-bone/35 px-6 text-sm font-medium text-bone transition-colors hover:border-copper hover:bg-copper"
+            >
+              Ask about Meta Web
+              <ArrowUpRight aria-hidden className="size-4" />
+            </Link>
+          </div>
+          <div className="lg:col-span-8">
+            <MetaWebVideo />
           </div>
         </div>
       </div>
