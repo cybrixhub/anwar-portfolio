@@ -15,7 +15,7 @@ export function Network() {
       <div className="frame">
         <SectionTag index="06" label="Trust & accountability" note="How the network works" tone="dark" />
 
-        <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:items-center">
+        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <WordsReveal
               id="network-title"
@@ -36,7 +36,7 @@ export function Network() {
               ))}
             </ul>
           </div>
-          <div className="px-4 sm:px-16 lg:col-span-7">
+          <div className="lg:col-span-7">
             <AccountabilityLoop steps={networkLoop} />
           </div>
         </div>

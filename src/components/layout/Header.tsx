@@ -39,8 +39,8 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-ink/12 bg-bone/95 text-ink backdrop-blur-md supports-[backdrop-filter]:bg-bone/88">
         <div className="frame flex h-16 items-center justify-between gap-4 lg:h-20">
           <Link href="/" onClick={close} className="group flex min-h-11 flex-col justify-center leading-none" aria-label={`${site.name}, home`}>
-            <span className="serif text-[1.55rem] tracking-tight lg:text-[1.8rem]">Abdullah Anwaar</span>
-            <span className="label mt-1 hidden text-[0.66rem] text-ink-soft sm:block">Business & IT Consultant · Dubai</span>
+            <span className="serif whitespace-nowrap text-[clamp(1.3rem,6.6vw,1.55rem)] tracking-tight lg:text-[1.8rem]">Abdullah Anwaar</span>
+            <span className="label mt-1 hidden whitespace-nowrap text-[0.69rem] text-ink-soft sm:block">Business & IT Consultant · Dubai</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">
@@ -68,7 +68,7 @@ export function Header() {
             <Link
               href={consultationLink.href}
               onClick={close}
-              className="hidden min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-bone transition-colors hover:bg-copper-deep sm:inline-flex"
+              className="hidden min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-sm font-medium text-bone transition-colors hover:bg-copper-deep md:inline-flex"
             >
               {consultationLink.label}
               <ArrowUpRight aria-hidden className="size-4" />
@@ -78,7 +78,7 @@ export function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="explore-panel"
-              className="flex min-h-11 items-center gap-3 rounded-full border border-ink/20 px-4 transition-colors hover:border-ink"
+              className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-ink/20 px-3 min-[360px]:gap-3 min-[360px]:px-4 transition-colors hover:border-ink"
             >
               <span className="label text-[0.75rem] text-ink">{open ? "Close" : "Explore"}</span>
               <span aria-hidden className="relative block h-2.5 w-5">

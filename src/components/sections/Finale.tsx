@@ -28,7 +28,7 @@ export function Finale() {
             <MagneticLink
               href={bookingHref}
               external={bookingIsExternal}
-              className="group inline-flex min-h-16 items-center justify-center gap-4 rounded-full bg-copper px-9 text-base font-medium text-bone transition-colors hover:bg-copper-deep"
+              className="group inline-flex min-h-16 items-center justify-center gap-4 rounded-full bg-copper px-6 sm:px-9 text-base font-medium text-bone transition-colors hover:bg-copper-deep"
             >
               Book Your Consultation
               <span aria-hidden className="h-px w-8 bg-bone transition-all duration-500 group-hover:w-12" />
