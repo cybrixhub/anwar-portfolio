@@ -1,5 +1,6 @@
+import { PinDrop } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
-import { DubaiMap, Dunes } from "@/components/visuals/RealEstateVisuals";
+import { Dunes } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import portrait from "../../../public/images/abdullah-portrait-smile.jpg";
 
 export const metadata: Metadata = {
   title: "Book Your Consultation",
-  description: "Book a consultation with Abdullah Anwaar. Tell us about your business, your goals and the challenges you're facing.",
+  description: "Book a consultation with Abdullah Anwar. Tell us about your business, your goals and the challenges you're facing.",
   alternates: { canonical: "/contact" },
 };
 
@@ -29,8 +30,8 @@ export default function ContactPage() {
         tone="dark"
         eyebrow="Consultation"
         visual={
-          <InView className="absolute -right-16 top-6 w-80 text-bone/[0.2] sm:w-[28rem] lg:right-[2%] lg:top-auto lg:bottom-0 lg:w-[34rem]">
-            <DubaiMap className="h-auto w-full" />
+          <InView className="absolute -right-16 top-6 w-72 text-bone/[0.2] sm:w-96 lg:right-[3%] lg:top-auto lg:bottom-0 lg:w-[28rem]">
+            <PinDrop className="h-auto w-full" />
           </InView>
         }
         title={
@@ -42,7 +43,7 @@ export default function ContactPage() {
         aside={
           <div className="flex items-center gap-4">
             <div className="relative size-20 shrink-0 overflow-hidden rounded-full ring-2 ring-copper-light">
-              <Image src={portrait} alt="Abdullah Anwaar" fill sizes="80px" className="object-cover object-top" />
+              <Image src={portrait} alt="Abdullah Anwar" fill sizes="80px" className="object-cover object-top" />
             </div>
             <div className="text-sm">
               <p className="serif text-2xl text-bone">{site.name}</p>

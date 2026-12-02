@@ -1,5 +1,5 @@
+import { CalendarPages } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
-import { FloorPlan } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,8 +32,8 @@ export default async function RegisterPage({ params }: PageProps<"/webinars/[slu
 
   return (
     <section className="relative overflow-hidden bg-limestone">
-      <InView className="absolute -bottom-10 -left-10 w-80 text-ink/[0.22] lg:w-[30rem]">
-        <FloorPlan className="h-auto w-full" />
+      <InView className="absolute -bottom-6 -left-10 w-64 text-ink/[0.2] lg:w-[24rem]">
+        <CalendarPages className="h-auto w-full" />
       </InView>
       <div className="frame relative grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-14 lg:py-20">
         <aside className="lg:col-span-5">

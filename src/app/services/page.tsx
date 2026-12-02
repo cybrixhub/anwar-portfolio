@@ -1,3 +1,4 @@
+import { AbraBoats, Balloons } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
 import { VillaRow } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
@@ -64,7 +65,10 @@ export default function ServicesPage() {
         <ServiceChapterBlock key={s.id} chapter={s} variant={variants[i]} />
       ))}
 
-      <section className="bg-bone py-14">
+      <section className="relative isolate overflow-hidden bg-bone pb-28 pt-14 sm:pb-36">
+        <InView className="-z-10 absolute inset-x-0 bottom-0 h-24 text-ink/[0.2] sm:h-32">
+          <AbraBoats className="h-full w-full" />
+        </InView>
         <div className="frame grid gap-6 border-t border-ink/15 pt-6 md:grid-cols-12">
           <p className="text-sm text-ink-soft md:col-span-7">{catalogueNote}</p>
           <p className="text-sm md:col-span-5 md:text-right">
@@ -82,6 +86,7 @@ export default function ServicesPage() {
       </section>
 
       <ConsultCta
+        visual={<Balloons className="h-full w-full" />}
         title={
           <>
             Need one service, or <em className="block text-copper-light">all of them?</em>

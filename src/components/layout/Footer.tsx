@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { CamelCaravan } from "@/components/visuals/DubaiScenes";
 import Link from "next/link";
 import { consultationLink, navigation } from "@/data/content";
 import { services } from "@/data/services";
@@ -14,7 +16,10 @@ export function Footer() {
   ].filter(Boolean) as { label: string; href: string }[];
 
   return (
-    <footer className="relative overflow-hidden bg-ink text-bone">
+    <footer className="relative isolate overflow-hidden bg-ink text-bone">
+      <InView className="-z-10 absolute inset-x-0 bottom-0 h-32 text-bone/[0.14] sm:h-44">
+        <CamelCaravan className="h-full w-full" />
+      </InView>
       <div className="frame grid gap-12 pb-8 pt-14 sm:grid-cols-2 lg:grid-cols-12">
         <div className="sm:col-span-2 lg:col-span-4">
           <p className="serif text-3xl leading-tight sm:text-4xl">{site.tagline}</p>
@@ -86,7 +91,7 @@ export function Footer() {
       </div>
 
       <p aria-hidden className="serif select-none whitespace-nowrap px-3 text-[17.2vw] leading-[0.8] text-bone/[0.07]">
-        Abdullah Anwaar
+        Abdullah Anwar
       </p>
 
       <div className="frame flex flex-col gap-2 border-t border-bone/10 py-6 text-xs text-bone/60 sm:flex-row sm:justify-between">

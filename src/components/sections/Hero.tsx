@@ -26,7 +26,7 @@ export function Hero() {
         <HeroParallax className="absolute inset-0">
           <Image
             src={portrait}
-            alt="Abdullah Anwaar in a Dubai office"
+            alt="Abdullah Anwar in a Dubai office"
             fill
             preload
             placeholder="blur"

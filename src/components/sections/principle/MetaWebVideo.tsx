@@ -87,7 +87,7 @@ export function MetaWebVideo() {
           playsInline
           controls={watching}
           onTimeUpdate={onTime}
-          aria-label="Abdullah Anwaar introduces Meta Web: an interactive 3D way to explore real estate"
+          aria-label="Abdullah Anwar introduces Meta Web: an interactive 3D way to explore real estate"
         />
         {!watching && (
           <button type="button" onClick={watch} aria-label="Watch the Meta Web film with sound" className="group absolute inset-0 cursor-pointer">

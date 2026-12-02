@@ -16,7 +16,7 @@ export function AboutIntro() {
         <SectionTag index="05" label="Meet Abdullah" note="Real experience in Dubai" />
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-center">
           <ScrollUnmask className="aspect-[4/5] w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <Image src={deskPortrait} alt="Abdullah Anwaar at his desk" fill placeholder="blur" sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover object-[50%_30%]" />
+            <Image src={deskPortrait} alt="Abdullah Anwar at his desk" fill placeholder="blur" sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover object-[50%_30%]" />
           </ScrollUnmask>
           <div className="lg:col-span-6 lg:col-start-7">
             <h2 id="about-intro-title" className="serif text-[clamp(2.4rem,5.5vw,5rem)] leading-[0.95] text-ink">

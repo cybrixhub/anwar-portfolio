@@ -15,7 +15,7 @@ export function PortraitIris({ src }: { src: StaticImageData }) {
   return (
     <m.div ref={ref} className="relative aspect-square w-full overflow-hidden" style={{ clipPath }}>
       <m.div className="absolute inset-0" style={{ scale }}>
-        <Image src={src} alt="Abdullah Anwaar" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top" />
+        <Image src={src} alt="Abdullah Anwar" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top" />
       </m.div>
     </m.div>
   );

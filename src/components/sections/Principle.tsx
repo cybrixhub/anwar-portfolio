@@ -44,7 +44,7 @@ export function Principle() {
           <div className="lg:col-span-4">
             <p className="label text-copper-light">Now introducing</p>
             <h3 className="serif mt-4 text-[clamp(2.6rem,4.6vw,4.6rem)] leading-[0.95]">
-              Abdullah Anwaar introduces <em className="whitespace-nowrap text-copper-light">Meta Web.</em>
+              Abdullah Anwar introduces <em className="whitespace-nowrap text-copper-light">Meta Web.</em>
             </h3>
             <p className="mt-5 leading-relaxed text-bone/80 lg:text-lg">
               Real estate, reimagined. Step inside a property in interactive 3D, check availability and find the right

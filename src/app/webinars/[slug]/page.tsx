@@ -1,5 +1,5 @@
+import { MicWave, CompassRose, CayanTwist, AtlantisArch, CoffeeDallah } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
-import { DubaiFrame, DubaiMap, Mashrabiya, ArchArcade, Dunes } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -60,8 +60,8 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       {/* Hero: title column + presenter portrait, never overlapping */}
       <section className={`relative overflow-hidden text-bone ${heroBg}`}>
         <div aria-hidden className="facade absolute inset-0" />
-        <InView className="absolute bottom-0 left-[46%] hidden h-[80%] aspect-[320/380] text-bone/[0.2] lg:block">
-        <DubaiFrame className="h-full w-full" />
+        <InView className="absolute bottom-6 left-[46%] hidden h-[78%] aspect-[320/380] text-bone/[0.2] lg:block">
+        <MicWave className="h-full w-full" />
       </InView>
         <div className="frame relative grid gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-12 lg:items-end lg:pb-20 lg:pt-20">
           <div className="lg:col-span-7">
@@ -106,8 +106,8 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
 
       {/* Logistics + objectives */}
       <section aria-labelledby="learn-title" className="relative isolate overflow-hidden bg-bone py-12 sm:py-16">
-        <InView className="-z-10 absolute -right-20 top-6 w-64 text-ink/[0.18] lg:right-[2%] lg:w-[24rem]">
-          <Mashrabiya className="h-auto w-full" />
+        <InView className="-z-10 absolute -right-20 top-6 w-64 text-ink/[0.18] lg:right-[2%] lg:w-[22rem]">
+          <CompassRose className="h-auto w-full" />
         </InView>
         <div className="frame grid gap-14 lg:grid-cols-12">
           <aside className="lg:col-span-4">
@@ -138,8 +138,8 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
 
       {/* Topics */}
       <section id="topics" aria-labelledby="topics-title" className="relative isolate scroll-mt-24 overflow-hidden bg-limestone py-12 sm:py-16">
-        <InView className="-z-10 absolute inset-x-0 bottom-0 h-28 text-ink/[0.18] sm:h-40">
-          <ArchArcade className="h-full w-full" />
+        <InView className="-z-10 absolute -right-6 top-6 h-72 w-32 text-ink/[0.2] sm:h-96 sm:w-40 lg:right-[3%] lg:h-[28rem] lg:w-48">
+          <CayanTwist className="h-full w-full" />
         </InView>
         <div className="frame">
           <SectionTag index="02" label="Key discussion topics" note={`${w.topics.length} areas`} />
@@ -160,8 +160,8 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
 
       {/* Audience */}
       <section aria-labelledby="audience-title" className="relative overflow-hidden bg-ink py-12 text-bone sm:py-16">
-        <InView className="absolute -left-16 bottom-0 hidden w-[30rem] text-bone/[0.2] lg:block">
-        <DubaiMap className="h-auto w-full" />
+        <InView className="absolute inset-x-0 bottom-0 h-32 text-bone/[0.2] sm:h-44">
+        <AtlantisArch className="h-full w-full" />
       </InView>
         <div className="frame relative grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -184,7 +184,7 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       {/* Register band */}
       <section className={`relative isolate overflow-hidden py-12 text-bone sm:py-16 ${heroBg}`}>
         <InView className="-z-10 absolute inset-x-0 bottom-0 h-32 text-bone/[0.2] sm:h-44">
-          <Dunes className="h-full w-full" />
+          <CoffeeDallah className="h-full w-full" />
         </InView>
         <div className="frame grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">

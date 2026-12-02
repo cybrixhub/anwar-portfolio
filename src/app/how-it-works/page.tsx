@@ -1,5 +1,6 @@
+import { InfinityBridge, AinDubai } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
-import { MetroLine, BurjTower, ArchArcade } from "@/components/visuals/RealEstateVisuals";
+import { MetroLine, BurjTower } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import { Check, Minus } from "lucide-react";
 import { ProcessScroller } from "@/components/process/ProcessScroller";
@@ -64,8 +65,8 @@ export default function HowItWorksPage() {
       </section>
 
       <section aria-labelledby="compare-title" className="relative isolate overflow-hidden bg-limestone py-14 sm:py-20">
-        <InView className="-z-10 absolute inset-x-0 bottom-0 h-28 text-ink/[0.18] sm:h-40">
-          <ArchArcade className="h-full w-full" />
+        <InView className="-z-10 absolute inset-x-0 bottom-0 h-28 text-ink/[0.2] sm:h-40">
+          <InfinityBridge className="h-full w-full" />
         </InView>
         <div className="frame">
           <SectionTag index="02" label="Comparison" note="Why manage multiple providers?" />
@@ -125,6 +126,7 @@ export default function HowItWorksPage() {
       </section>
 
       <ConsultCta
+        visual={<AinDubai className="h-full w-full" />}
         title={
           <>
             Step one is <em className="text-copper-light">a conversation.</em>

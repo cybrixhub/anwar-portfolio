@@ -1,5 +1,5 @@
+import { ContractSign, OfficeWindows, GrowthChart, SoldSign, FountainJets } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
-import { Mashrabiya, BurjTower, ArchArcade, Dunes, TowerElevation } from "@/components/visuals/RealEstateVisuals";
 import type { ServiceChapter } from "@/data/services";
 import { ServiceArt } from "@/components/sections/services/ServiceArt";
 
@@ -9,32 +9,32 @@ function ChapterVisual({ v }: { v: Variant }) {
   switch (v) {
     case "index":
       return (
-        <InView className="-z-10 absolute -left-24 bottom-0 w-64 text-ink/[0.18] lg:-left-20 lg:w-[24rem]">
-          <Mashrabiya className="h-auto w-full" />
+        <InView className="-z-10 absolute -left-20 bottom-0 w-56 text-ink/[0.18] lg:-left-12 lg:w-[20rem]">
+          <ContractSign className="h-auto w-full" />
         </InView>
       );
     case "split":
       return (
-        <InView className="-z-10 absolute -right-4 top-4 h-56 w-28 text-bone/[0.22] lg:right-[3%] lg:h-[18rem] lg:w-36">
-          <BurjTower className="h-full w-full" />
+        <InView className="-z-10 absolute -right-4 top-4 h-56 w-32 text-bone/[0.2] lg:right-[3%] lg:h-[20rem] lg:w-44">
+          <OfficeWindows className="h-full w-full" />
         </InView>
       );
     case "feature":
       return (
-        <InView className="-z-10 absolute inset-x-0 bottom-0 h-28 text-ink/[0.18] sm:h-40">
-          <ArchArcade className="h-full w-full" />
+        <InView className="-z-10 absolute -right-16 top-6 w-56 text-ink/[0.2] lg:right-[3%] lg:w-[22rem]">
+          <GrowthChart className="h-auto w-full" />
         </InView>
       );
     case "rows":
       return (
-        <InView className="-z-10 absolute inset-x-0 bottom-0 h-32 text-bone/[0.2] sm:h-44">
-          <Dunes className="h-full w-full" />
+        <InView className="-z-10 absolute -right-6 top-6 h-56 w-40 text-bone/[0.2] lg:right-[3%] lg:h-[20rem] lg:w-56">
+          <SoldSign className="h-full w-full" />
         </InView>
       );
     case "trio":
       return (
-        <InView className="-z-10 absolute -right-6 top-8 h-60 w-40 text-ink/[0.2] sm:h-80 sm:w-52 lg:right-[3%] lg:h-[26rem] lg:w-[16rem]">
-          <TowerElevation className="h-full w-full" />
+        <InView className="-z-10 absolute inset-x-0 bottom-0 h-28 text-ink/[0.2] sm:h-40">
+          <FountainJets className="h-full w-full" />
         </InView>
       );
   }

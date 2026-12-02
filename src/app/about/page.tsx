@@ -1,5 +1,6 @@
+import { EmiratesTowers, FlightPath, PromiseLinks } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
-import { DubaiSkyline, PalmIsland, KeySwing, ArchArcade } from "@/components/visuals/RealEstateVisuals";
+import { ArchArcade } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { WordsReveal } from "@/components/animations/WordsReveal";
@@ -14,7 +15,7 @@ import smilePortrait from "../../../public/images/abdullah-portrait-smile.jpg";
 export const metadata: Metadata = {
   title: "About Abdullah",
   description:
-    "Meet Abdullah Anwaar: real experience in Dubai across technology, business services and real estate, and a consultancy built on one belief — keep your word.",
+    "Meet Abdullah Anwar: real experience in Dubai across technology, business services and real estate, and a consultancy built on one belief — keep your word.",
   alternates: { canonical: "/about" },
 };
 
@@ -33,8 +34,8 @@ export default function AboutPage() {
       {/* Opening: name and portrait sit side by side, never on top of each other */}
       <section className="relative overflow-hidden bg-limestone">
         <div aria-hidden className="facade-dark absolute inset-0" />
-        <InView className="absolute inset-x-0 bottom-0 h-28 text-ink/[0.22] sm:h-40">
-        <DubaiSkyline className="h-full w-full" />
+        <InView className="absolute inset-x-0 bottom-0 h-32 text-ink/[0.22] sm:h-44">
+        <EmiratesTowers className="h-full w-full" />
       </InView>
         <div className="frame relative grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-16 lg:pt-14">
           <div className="lg:col-span-7">
@@ -48,7 +49,7 @@ export default function AboutPage() {
               </span>
               <span className="line-mask">
                 <span className="italic text-copper-deep" style={d(260)}>
-                  Anwaar
+                  Anwar
                 </span>
               </span>
             </h1>
@@ -60,7 +61,7 @@ export default function AboutPage() {
             <div className="hero-unveil relative aspect-[4/5] w-full overflow-hidden">
               <Image
                 src={deskPortrait}
-                alt="Abdullah Anwaar at his desk in Dubai"
+                alt="Abdullah Anwar at his desk in Dubai"
                 fill
                 preload
                 placeholder="blur"
@@ -102,11 +103,11 @@ export default function AboutPage() {
                 </p>
               </div>
               <p className="serif mt-10 text-3xl text-ink">Because your business deserves more than empty promises.</p>
-              <p className="label mt-4 text-ink-soft">— Abdullah Anwaar</p>
+              <p className="label mt-4 text-ink-soft">— Abdullah Anwar</p>
             </div>
             <figure className="relative mx-auto w-full max-w-xs lg:col-span-4 lg:col-start-9 lg:max-w-none">
               <div className="relative aspect-[3/4] overflow-hidden">
-                <Image src={smilePortrait} alt="Abdullah Anwaar" fill sizes="(min-width: 1024px) 30vw, 70vw" className="object-cover object-top" />
+                <Image src={smilePortrait} alt="Abdullah Anwar" fill sizes="(min-width: 1024px) 30vw, 70vw" className="object-cover object-top" />
               </div>
               <figcaption className="label mt-3 text-ink-soft">Dubai, UAE</figcaption>
             </figure>
@@ -116,8 +117,8 @@ export default function AboutPage() {
 
       {/* Dubai journey */}
       <section aria-labelledby="journey-title" className="relative overflow-hidden bg-limestone py-14 sm:py-20">
-        <InView className="absolute -right-10 top-4 w-56 text-ink/[0.22] sm:w-72 lg:right-[3%] lg:w-80">
-        <PalmIsland className="h-auto w-full" />
+        <InView className="absolute -right-10 top-4 w-60 text-ink/[0.24] sm:w-72 lg:right-[3%] lg:w-[24rem]">
+        <FlightPath className="h-auto w-full" />
       </InView>
         <div className="frame relative">
           <SectionTag index="02" label="The Dubai journey" note="From technology to a consultancy" />
@@ -139,8 +140,8 @@ export default function AboutPage() {
       {/* Founding principle + client relationships */}
       <section aria-labelledby="principle-title" className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20 lg:py-24">
         <div aria-hidden className="facade absolute inset-0" />
-        <InView className="absolute right-[3%] top-14 hidden h-[24rem] w-[14rem] text-bone/[0.2] md:block">
-        <KeySwing className="h-full w-full" />
+        <InView className="absolute right-[3%] top-14 hidden h-[24rem] w-[17rem] text-bone/[0.2] md:block">
+        <PromiseLinks className="h-full w-full" />
       </InView>
         <div className="frame relative">
           <SectionTag index="03" label="The founding principle" note="How he works with clients" tone="dark" />

@@ -1,5 +1,5 @@
+import { QnABubbles, Oasis, Falcon } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
-import { KeySwing, Mashrabiya } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus } from "lucide-react";
@@ -10,7 +10,7 @@ import { faqs } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Straight answers about starting or growing a business in Dubai with Abdullah Anwaar's coordinated consultancy.",
+  description: "Straight answers about starting or growing a business in Dubai with Abdullah Anwar's coordinated consultancy.",
   alternates: { canonical: "/faq" },
 };
 
@@ -28,8 +28,8 @@ export default function FaqPage() {
       <PageHero
         eyebrow="Frequently asked questions"
         visual={
-          <InView className="absolute -right-4 top-4 h-56 w-32 text-ink/[0.22] sm:h-72 sm:w-40 lg:right-[5%] lg:top-6 lg:h-[88%] lg:w-auto lg:aspect-[260/460]">
-            <KeySwing className="h-full w-full" />
+          <InView className="absolute -right-4 top-4 h-56 w-44 text-ink/[0.22] sm:h-72 sm:w-52 lg:right-[5%] lg:top-6 lg:h-[88%] lg:w-auto lg:aspect-[300/400]">
+            <QnABubbles className="h-full w-full" />
           </InView>
         }
         title={
@@ -41,8 +41,8 @@ export default function FaqPage() {
       />
 
       <section aria-label="Questions and answers" className="relative isolate overflow-hidden bg-bone py-12 sm:py-16">
-        <InView className="-z-10 absolute -left-24 bottom-6 w-72 text-ink/[0.18] lg:-left-16 lg:bottom-10 lg:w-[26rem]">
-          <Mashrabiya className="h-auto w-full" />
+        <InView className="-z-10 absolute inset-x-0 bottom-0 h-28 text-ink/[0.2] sm:h-40">
+          <Oasis className="h-full w-full" />
         </InView>
         <div className="frame grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-3">
@@ -79,7 +79,8 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <ConsultCta secondary={{ label: "Browse services", href: "/services" }} />
+      <ConsultCta
+        visual={<Falcon className="h-full w-full" />} secondary={{ label: "Browse services", href: "/services" }} />
     </>
   );
 }

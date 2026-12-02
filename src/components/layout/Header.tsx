@@ -1,5 +1,8 @@
 "use client";
 
+import { InView } from "@/components/visuals/InView";
+import { NetworkNodes } from "@/components/visuals/DubaiScenes";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,7 +42,7 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-ink/12 bg-bone/95 text-ink backdrop-blur-md supports-[backdrop-filter]:bg-bone/88">
         <div className="frame flex h-16 items-center justify-between gap-4 lg:h-20">
           <Link href="/" onClick={close} className="group flex min-h-11 flex-col justify-center leading-none" aria-label={`${site.name}, home`}>
-            <span className="serif whitespace-nowrap text-[clamp(1.3rem,6.6vw,1.55rem)] tracking-tight lg:text-[1.8rem]">Abdullah Anwaar</span>
+            <span className="serif whitespace-nowrap text-[clamp(1.3rem,6.6vw,1.55rem)] tracking-tight lg:text-[1.8rem]">Abdullah Anwar</span>
             <span className="label mt-1 hidden whitespace-nowrap text-[0.69rem] text-ink-soft sm:block">Business & IT Consultant · Dubai</span>
           </Link>
 
@@ -104,6 +107,9 @@ export function Header() {
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           >
             <div aria-hidden className="facade absolute inset-0" />
+            <InView className="absolute -right-16 bottom-6 w-72 text-bone/[0.16] sm:w-96 lg:bottom-auto lg:right-[4%] lg:top-16 lg:w-[28rem]">
+              <NetworkNodes className="h-auto w-full" />
+            </InView>
             <div className="frame relative grid gap-10 py-10 lg:grid-cols-12 lg:py-16">
               <nav aria-label="Site" className="lg:col-span-8">
                 <ol>

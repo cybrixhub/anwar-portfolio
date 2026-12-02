@@ -1,4 +1,4 @@
-# Abdullah Anwaar — Business & IT Consultant
+# Abdullah Anwar — Business & IT Consultant
 
 Multi-page website built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion and Three.js.
 

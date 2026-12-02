@@ -1,5 +1,5 @@
+import { CodeScreen } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
-import { TowerElevation } from "@/components/visuals/RealEstateVisuals";
 import Link from "next/link";
 import Image from "next/image";
 import portrait from "../../../public/images/abdullah-portrait-desk.jpg";
@@ -18,8 +18,8 @@ const facts: [string, string][] = [
 export function Experience() {
   return (
     <section aria-labelledby="experience-title" className="relative overflow-hidden bg-limestone py-14 sm:py-20 lg:py-24">
-      <InView className="absolute -right-8 top-8 h-60 w-40 text-ink/[0.22] sm:h-80 sm:w-52 lg:right-[3%] lg:h-[26rem] lg:w-[16rem]">
-        <TowerElevation className="h-full w-full" />
+      <InView className="absolute -right-10 top-8 w-56 text-ink/[0.22] sm:w-72 lg:right-[3%] lg:w-[24rem]">
+        <CodeScreen className="h-auto w-full" />
       </InView>
       <div className="frame relative">
         <div className="grid gap-6 border-t border-ink/15 pt-6 lg:grid-cols-12">
@@ -52,7 +52,7 @@ export function Experience() {
 
           <div className="lg:col-span-4">
             <div className="relative aspect-[4/3] overflow-hidden grayscale-[35%] transition-[filter] duration-700 hover:grayscale-0">
-              <Image src={portrait} alt="Abdullah Anwaar at work" fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover object-[50%_28%]" />
+              <Image src={portrait} alt="Abdullah Anwar at work" fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover object-[50%_28%]" />
             </div>
             <dl className="mt-6">
               {facts.map(([k, v]) => (

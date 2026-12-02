@@ -18,7 +18,7 @@ export type SocialLink = { label: string; href: string };
 type ContactConfig = { email: string; phone: string; whatsapp: string; bookingUrl: string };
 
 export const site = {
-  name: "Abdullah Anwaar",
+  name: "Abdullah Anwar",
   role: "Business & IT Consultant",
   roles: ["Business & IT Consultant", "Startup Advisor", "Digital Solutions Consultant"],
   location: "Dubai, United Arab Emirates",
@@ -27,8 +27,8 @@ export const site = {
   supportingTagline: "Your Business. The Right People. One Trusted Contact.",
   credo: "Keep your word.",
   description:
-    "Start or grow your business in Dubai without managing multiple agencies. Abdullah Anwaar is your one point of contact for company formation, real estate services, office setup, marketing, recruitment and sales — connecting the right specialists and coordinating their work.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+    "Start or grow your business in Dubai without managing multiple agencies. Abdullah Anwar is your one point of contact for company formation, real estate services, office setup, marketing, recruitment and sales — connecting the right specialists and coordinating their work.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.abdullahanwar.com").replace(/\/$/, ""),
   contact: {
     email: "",
     phone: "",

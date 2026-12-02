@@ -29,7 +29,7 @@ export function WebinarTeaser() {
                   <span className={`label ${w.theme === "forest" ? "text-sage" : "text-copper-deep"}`}>Webinar {w.number}</span>
                   <span className="serif mt-4 text-3xl leading-tight sm:text-4xl">{w.title}</span>
                   <span className={`mt-auto pt-8 text-sm ${w.theme === "forest" ? "text-bone/75" : "text-ink-soft"}`}>
-                    Presented by Abdullah Anwaar · <span className="underline underline-offset-4">View details</span>
+                    Presented by Abdullah Anwar · <span className="underline underline-offset-4">View details</span>
                   </span>
                 </div>
                 <div className="relative aspect-[3/4] overflow-hidden">

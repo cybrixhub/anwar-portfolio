@@ -43,7 +43,7 @@ export const webinars: Webinar[] = [
     shortTitle: "Start a Business in Dubai",
     theme: "forest",
     portrait: officePortrait,
-    portraitAlt: "Abdullah Anwaar, presenter of How to Start Business in Dubai",
+    portraitAlt: "Abdullah Anwar, presenter of How to Start Business in Dubai",
     intro:
       "An informative session for anyone planning a company in Dubai. Abdullah walks through the journey from understanding your requirements to preparing your team for sales — and where specialists fit in along the way.",
     objectives: [
@@ -82,7 +82,7 @@ export const webinars: Webinar[] = [
     shortTitle: "Represent Your Business Digitally",
     theme: "copper",
     portrait: smilePortrait,
-    portraitAlt: "Abdullah Anwaar, presenter of How to Represent Your Business Digitally",
+    portraitAlt: "Abdullah Anwar, presenter of How to Represent Your Business Digitally",
     intro:
       "A practical session on how your business shows up online — from the website and brand to social media, campaigns and the way you follow up with customers.",
     objectives: [

@@ -1,5 +1,6 @@
+import { WindTowers, BrowserBuild, Lanterns } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
-import { DubaiFrame, Mashrabiya, BurjTower } from "@/components/visuals/RealEstateVisuals";
+import { DubaiFrame } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import { webinars } from "@/data/webinars";
 
 export const metadata: Metadata = {
   title: "Webinars",
-  description: "Educational webinars with Abdullah Anwaar: How to Start Business in Dubai, and How to Represent Your Business Digitally.",
+  description: "Educational webinars with Abdullah Anwar: How to Start Business in Dubai, and How to Represent Your Business Digitally.",
   alternates: { canonical: "/webinars" },
 };
 
@@ -31,7 +32,7 @@ export default function WebinarsPage() {
             Learn the ground <em className="block text-copper-light">before you build.</em>
           </>
         }
-        intro="Two practical sessions presented by Abdullah Anwaar — one on starting a business in Dubai, one on how your business shows up online."
+        intro="Two practical sessions presented by Abdullah Anwar — one on starting a business in Dubai, one on how your business shows up online."
       />
 
       {webinars.map((w, i) => {
@@ -44,12 +45,12 @@ export default function WebinarsPage() {
             className={`relative isolate overflow-hidden py-12 sm:py-16 ${forest ? "bg-limestone text-ink" : "bg-bone text-ink"}`}
           >
             {i % 2 === 0 ? (
-              <InView className="-z-10 absolute -right-20 bottom-4 w-64 text-ink/[0.18] lg:right-[2%] lg:w-[22rem]">
-                <Mashrabiya className="h-auto w-full" />
+              <InView className="-z-10 absolute -right-16 bottom-4 w-64 text-ink/[0.2] lg:right-[2%] lg:w-[24rem]">
+                <WindTowers className="h-auto w-full" />
               </InView>
             ) : (
-              <InView className="-z-10 absolute -left-4 bottom-0 h-80 w-36 text-ink/[0.2] lg:left-[3%] lg:h-[28rem] lg:w-48">
-                <BurjTower className="h-full w-full" />
+              <InView className="-z-10 absolute -left-16 bottom-4 w-64 text-ink/[0.2] lg:left-[2%] lg:w-[22rem]">
+                <BrowserBuild className="h-auto w-full" />
               </InView>
             )}
             <div className="frame grid gap-10 lg:grid-cols-12 lg:items-stretch">
@@ -71,7 +72,7 @@ export default function WebinarsPage() {
               </Link>
 
               <div className={`lg:col-span-6 ${flip ? "lg:order-1" : "lg:col-start-7"}`}>
-                <p className={`label ${forest ? "text-forest" : "text-copper-deep"}`}>Presented by Abdullah Anwaar</p>
+                <p className={`label ${forest ? "text-forest" : "text-copper-deep"}`}>Presented by Abdullah Anwar</p>
                 <h2 id={`${w.slug}-title`} className="serif mt-5 text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.92]">
                   {w.title}
                 </h2>
@@ -111,6 +112,7 @@ export default function WebinarsPage() {
       })}
 
       <ConsultCta
+        visual={<Lanterns className="h-full w-full" />}
         title={
           <>
             Prefer to talk about <em className="text-copper-light">your own business?</em>

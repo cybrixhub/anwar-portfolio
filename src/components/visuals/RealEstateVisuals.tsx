@@ -485,7 +485,7 @@ export function ArchArcade({ className = "" }: { className?: string }) {
   const S = 120;
   const arches = Array.from({ length: 9 }, (_, i) => 20 + i * 130);
   return (
-    <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden className={className}>
+    <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax meet" aria-hidden className={className}>
       <g fill="none" stroke="currentColor" strokeLinejoin="round">
         {arches.map((x, i) => (
           <g key={x}>

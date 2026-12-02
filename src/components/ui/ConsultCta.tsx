@@ -1,5 +1,5 @@
 import { InView } from "@/components/visuals/InView";
-import { SunsetSail } from "@/components/visuals/RealEstateVisuals";
+import { DesertNight } from "@/components/visuals/DubaiScenes";
 import Link from "next/link";
 import { MagneticLink } from "@/components/animations/MagneticLink";
 
@@ -7,6 +7,8 @@ type Props = {
   title?: React.ReactNode;
   body?: string;
   secondary?: { label: string; href: string };
+  /** Line-art scene for this page's closing band (each page uses a different one) */
+  visual?: React.ReactNode;
 };
 
 /** Closing band shared by inner pages, always leading to the consultation page. */
@@ -18,12 +20,13 @@ export function ConsultCta({
   ),
   body = "Whether you're starting a company or growing an existing business in Dubai, Abdullah helps you find the right specialists, coordinate the work, and keep your plans moving forward.",
   secondary,
+  visual,
 }: Props) {
   return (
     <section className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20">
       <div aria-hidden className="facade absolute inset-0" />
       <InView className="absolute inset-x-0 bottom-0 h-40 text-bone/[0.2] sm:h-56">
-        <SunsetSail className="h-full w-full" />
+        {visual ?? <DesertNight className="h-full w-full" />}
       </InView>
       <div className="frame relative grid gap-10 lg:grid-cols-12 lg:items-end">
         <h2 className="serif text-[clamp(2.4rem,6vw,5.6rem)] leading-[0.95] lg:col-span-8">{title}</h2>

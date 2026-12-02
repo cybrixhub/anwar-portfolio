@@ -104,7 +104,7 @@ export function MovingPartsStage({ parts, beats }: { parts: MovingPart[]; beats:
           {/* Caption sits in its own row under the diagram, so it never covers a label */}
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-center lg:justify-between">
             <m.p style={{ opacity: tagOpacity }} className="label whitespace-nowrap bg-forest px-3 py-1.5 text-[0.7rem] text-bone sm:px-4 sm:py-2 sm:text-[0.72rem]">
-              One contact · Abdullah Anwaar
+              One contact · Abdullah Anwar
             </m.p>
             <div className="label hidden items-baseline gap-3 text-ink-soft lg:flex">
               Points of contact
