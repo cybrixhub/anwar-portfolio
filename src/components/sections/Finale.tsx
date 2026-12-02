@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { SunsetSail } from "@/components/visuals/RealEstateVisuals";
 import { MagneticLink } from "@/components/animations/MagneticLink";
 import { WordsReveal } from "@/components/animations/WordsReveal";
 import { bookingHref, bookingIsExternal } from "@/lib/site";
@@ -9,6 +11,9 @@ export function Finale() {
   return (
     <section aria-labelledby="finale-title" className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20 lg:py-24">
       <div aria-hidden className="facade absolute inset-0" />
+      <InView className="absolute inset-x-0 bottom-0 h-44 text-bone/[0.2] sm:h-64">
+        <SunsetSail className="h-full w-full" />
+      </InView>
       <div className="frame relative grid gap-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <p className="label text-sage">Next steps</p>

@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { KeySwing } from "@/components/visuals/RealEstateVisuals";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { WordsReveal } from "@/components/animations/WordsReveal";
@@ -8,7 +10,10 @@ import { MetaWebVideo } from "./principle/MetaWebVideo";
 export function Principle() {
   return (
     <section aria-labelledby="principle-title" className="relative overflow-hidden bg-forest-deep py-14 text-bone sm:py-20 lg:py-24">
-      <div className="frame">
+      <InView className="absolute right-[2%] top-16 hidden h-[24rem] w-[14rem] text-bone/[0.2] md:block lg:right-[4%]">
+        <KeySwing className="h-full w-full" />
+      </InView>
+      <div className="frame relative">
         <SectionTag index="02" label="The founding principle" note="A consultancy built on one simple belief" tone="dark" />
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           <WordsReveal

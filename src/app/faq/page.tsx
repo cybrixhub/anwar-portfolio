@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { KeySwing, Mashrabiya } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus } from "lucide-react";
@@ -25,6 +27,11 @@ export default function FaqPage() {
       <JsonLd data={jsonLd} />
       <PageHero
         eyebrow="Frequently asked questions"
+        visual={
+          <InView className="absolute -right-4 top-4 h-56 w-32 text-ink/[0.22] sm:h-72 sm:w-40 lg:right-[5%] lg:top-6 lg:h-[88%] lg:w-auto lg:aspect-[260/460]">
+            <KeySwing className="h-full w-full" />
+          </InView>
+        }
         title={
           <>
             Have questions about doing business <em className="text-copper-deep">in Dubai?</em>
@@ -33,7 +40,10 @@ export default function FaqPage() {
         intro="Clear answers about how the consultancy works, what Abdullah does, and what no one can promise."
       />
 
-      <section aria-label="Questions and answers" className="bg-bone py-12 sm:py-16">
+      <section aria-label="Questions and answers" className="relative isolate overflow-hidden bg-bone py-12 sm:py-16">
+        <InView className="-z-10 absolute -left-24 bottom-6 w-72 text-ink/[0.18] lg:-left-16 lg:bottom-10 lg:w-[26rem]">
+          <Mashrabiya className="h-auto w-full" />
+        </InView>
         <div className="frame grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-32">

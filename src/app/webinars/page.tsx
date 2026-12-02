@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { DubaiFrame, Mashrabiya, BurjTower } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,6 +21,11 @@ export default function WebinarsPage() {
       <PageHero
         tone="dark"
         eyebrow="Webinars"
+        visual={
+          <InView className="absolute -right-6 bottom-0 h-52 w-44 text-bone/[0.2] sm:h-72 sm:w-60 lg:right-[5%] lg:h-[88%] lg:w-auto lg:aspect-[320/380]">
+            <DubaiFrame className="h-full w-full" />
+          </InView>
+        }
         title={
           <>
             Learn the ground <em className="block text-copper-light">before you build.</em>
@@ -34,8 +41,17 @@ export default function WebinarsPage() {
           <section
             key={w.slug}
             aria-labelledby={`${w.slug}-title`}
-            className={`relative overflow-hidden py-12 sm:py-16 ${forest ? "bg-limestone text-ink" : "bg-bone text-ink"}`}
+            className={`relative isolate overflow-hidden py-12 sm:py-16 ${forest ? "bg-limestone text-ink" : "bg-bone text-ink"}`}
           >
+            {i % 2 === 0 ? (
+              <InView className="-z-10 absolute -right-20 bottom-4 w-64 text-ink/[0.18] lg:right-[2%] lg:w-[22rem]">
+                <Mashrabiya className="h-auto w-full" />
+              </InView>
+            ) : (
+              <InView className="-z-10 absolute -left-4 bottom-0 h-80 w-36 text-ink/[0.2] lg:left-[3%] lg:h-[28rem] lg:w-48">
+                <BurjTower className="h-full w-full" />
+              </InView>
+            )}
             <div className="frame grid gap-10 lg:grid-cols-12 lg:items-stretch">
               <Link
                 href={`/webinars/${w.slug}`}

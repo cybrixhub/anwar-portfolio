@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { DubaiFrame, DubaiMap, Mashrabiya, ArchArcade, Dunes } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,6 +60,9 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       {/* Hero: title column + presenter portrait, never overlapping */}
       <section className={`relative overflow-hidden text-bone ${heroBg}`}>
         <div aria-hidden className="facade absolute inset-0" />
+        <InView className="absolute bottom-0 left-[46%] hidden h-[80%] aspect-[320/380] text-bone/[0.2] lg:block">
+        <DubaiFrame className="h-full w-full" />
+      </InView>
         <div className="frame relative grid gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-12 lg:items-end lg:pb-20 lg:pt-20">
           <div className="lg:col-span-7">
             <Link href="/webinars" className="label fade-up inline-flex min-h-11 items-center text-bone/75 hover:text-bone" style={d(0)}>
@@ -100,7 +105,10 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       </section>
 
       {/* Logistics + objectives */}
-      <section aria-labelledby="learn-title" className="bg-bone py-12 sm:py-16">
+      <section aria-labelledby="learn-title" className="relative isolate overflow-hidden bg-bone py-12 sm:py-16">
+        <InView className="-z-10 absolute -right-20 top-6 w-64 text-ink/[0.18] lg:right-[2%] lg:w-[24rem]">
+          <Mashrabiya className="h-auto w-full" />
+        </InView>
         <div className="frame grid gap-14 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
@@ -129,7 +137,10 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       </section>
 
       {/* Topics */}
-      <section id="topics" aria-labelledby="topics-title" className="scroll-mt-24 bg-limestone py-12 sm:py-16">
+      <section id="topics" aria-labelledby="topics-title" className="relative isolate scroll-mt-24 overflow-hidden bg-limestone py-12 sm:py-16">
+        <InView className="-z-10 absolute inset-x-0 bottom-0 h-28 text-ink/[0.18] sm:h-40">
+          <ArchArcade className="h-full w-full" />
+        </InView>
         <div className="frame">
           <SectionTag index="02" label="Key discussion topics" note={`${w.topics.length} areas`} />
           <h2 id="topics-title" className="serif mt-10 max-w-3xl text-[clamp(2.2rem,5vw,4.6rem)] leading-[0.95] text-ink">
@@ -148,8 +159,11 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       </section>
 
       {/* Audience */}
-      <section aria-labelledby="audience-title" className="bg-ink py-12 text-bone sm:py-16">
-        <div className="frame grid gap-12 lg:grid-cols-12">
+      <section aria-labelledby="audience-title" className="relative overflow-hidden bg-ink py-12 text-bone sm:py-16">
+        <InView className="absolute -left-16 bottom-0 hidden w-[30rem] text-bone/[0.2] lg:block">
+        <DubaiMap className="h-auto w-full" />
+      </InView>
+        <div className="frame relative grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionTag index="03" label="Who should attend" tone="dark" />
             <h2 id="audience-title" className="serif mt-10 text-[clamp(2.2rem,5vw,4.4rem)] leading-[0.95]">
@@ -168,7 +182,10 @@ export default async function WebinarPage({ params }: PageProps<"/webinars/[slug
       </section>
 
       {/* Register band */}
-      <section className={`py-12 text-bone sm:py-16 ${heroBg}`}>
+      <section className={`relative isolate overflow-hidden py-12 text-bone sm:py-16 ${heroBg}`}>
+        <InView className="-z-10 absolute inset-x-0 bottom-0 h-32 text-bone/[0.2] sm:h-44">
+          <Dunes className="h-full w-full" />
+        </InView>
         <div className="frame grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <h2 className="serif text-[clamp(2.4rem,6vw,5.4rem)] leading-[0.92]">Reserve your place.</h2>

@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { MuseumRing } from "@/components/visuals/RealEstateVisuals";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionTag } from "@/components/ui/SectionTag";
@@ -5,8 +7,11 @@ import { webinars } from "@/data/webinars";
 
 export function WebinarTeaser() {
   return (
-    <section aria-labelledby="webinar-teaser-title" className="bg-limestone py-14 sm:py-20 lg:py-24">
-      <div className="frame">
+    <section aria-labelledby="webinar-teaser-title" className="relative overflow-hidden bg-limestone py-14 sm:py-20 lg:py-24">
+      <InView className="absolute -right-12 top-4 w-60 text-ink/[0.22] sm:w-80 lg:right-[3%] lg:top-8 lg:w-[26rem]">
+        <MuseumRing className="h-auto w-full" />
+      </InView>
+      <div className="frame relative">
         <SectionTag index="07" label="Webinars" note="Educational sessions with Abdullah" />
         <h2 id="webinar-teaser-title" className="serif mt-12 max-w-4xl text-[clamp(2.4rem,6vw,5.8rem)] leading-[0.95] text-ink">
           Learn the ground before you <em className="text-copper-deep">build on it.</em>

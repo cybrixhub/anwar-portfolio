@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { SunsetSail } from "@/components/visuals/RealEstateVisuals";
 import Link from "next/link";
 import { MagneticLink } from "@/components/animations/MagneticLink";
 
@@ -20,6 +22,9 @@ export function ConsultCta({
   return (
     <section className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20">
       <div aria-hidden className="facade absolute inset-0" />
+      <InView className="absolute inset-x-0 bottom-0 h-40 text-bone/[0.2] sm:h-56">
+        <SunsetSail className="h-full w-full" />
+      </InView>
       <div className="frame relative grid gap-10 lg:grid-cols-12 lg:items-end">
         <h2 className="serif text-[clamp(2.4rem,6vw,5.6rem)] leading-[0.95] lg:col-span-8">{title}</h2>
         <div className="lg:col-span-4">

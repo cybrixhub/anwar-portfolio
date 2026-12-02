@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { VillaRow } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ServiceChapterBlock } from "@/components/services/ServiceChapterBlock";
@@ -19,6 +21,11 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
+        visual={
+          <InView className="absolute inset-x-0 bottom-0 h-32 text-ink/[0.22] sm:h-44">
+            <VillaRow className="h-full w-full" />
+          </InView>
+        }
         title={
           <>
             From company setup <em className="text-copper-deep">to sales.</em>

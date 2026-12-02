@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { DubaiMap } from "@/components/visuals/RealEstateVisuals";
 import { SectionTag } from "@/components/ui/SectionTag";
 import { WordsReveal } from "@/components/animations/WordsReveal";
 import { networkLoop } from "@/data/content";
@@ -12,7 +14,10 @@ const principles = [
 export function Network() {
   return (
     <section id="network" aria-labelledby="network-title" className="relative overflow-hidden bg-ink py-14 text-bone sm:py-20 lg:py-24">
-      <div className="frame">
+      <InView className="absolute -right-20 top-6 w-80 text-bone/[0.2] sm:w-[28rem] lg:-left-10 lg:right-auto lg:top-auto lg:bottom-2 lg:w-[36rem]">
+        <DubaiMap className="h-auto w-full" />
+      </InView>
+      <div className="frame relative">
         <SectionTag index="06" label="Trust & accountability" note="How the network works" tone="dark" />
 
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:items-center">

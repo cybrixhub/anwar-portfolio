@@ -1,9 +1,15 @@
+import { InView } from "@/components/visuals/InView";
+import { PalmIsland } from "@/components/visuals/RealEstateVisuals";
 import { journey, journeyNote } from "@/data/journey";
 import { JourneyTrack } from "./journey/JourneyTrack";
 
 export function Journey() {
   return (
-    <section id="journey" aria-labelledby="journey-title" className="relative bg-limestone py-14 lg:py-0">
+    <section id="journey" aria-labelledby="journey-title" className="relative overflow-x-clip bg-limestone py-14 lg:py-0">
+      <InView className="absolute -right-10 top-6 w-56 text-ink/[0.22] sm:w-72 lg:right-6 lg:top-24 lg:w-80">
+        <PalmIsland className="h-auto w-full" />
+      </InView>
+
       <JourneyTrack
         steps={journey}
         intro={

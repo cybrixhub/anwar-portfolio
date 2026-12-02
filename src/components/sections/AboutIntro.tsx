@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { FloorPlan } from "@/components/visuals/RealEstateVisuals";
 import Image from "next/image";
 import Link from "next/link";
 import { ScrollUnmask } from "@/components/animations/ScrollUnmask";
@@ -7,7 +9,10 @@ import deskPortrait from "../../../public/images/abdullah-portrait-desk.jpg";
 export function AboutIntro() {
   return (
     <section aria-labelledby="about-intro-title" className="relative overflow-hidden bg-bone py-14 sm:py-20 lg:py-24">
-      <div className="frame">
+      <InView className="absolute -right-10 bottom-4 w-72 text-ink/[0.22] sm:w-96 lg:-right-6 lg:bottom-6 lg:w-[30rem]">
+        <FloorPlan className="h-auto w-full" />
+      </InView>
+      <div className="frame relative">
         <SectionTag index="05" label="Meet Abdullah" note="Real experience in Dubai" />
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-center">
           <ScrollUnmask className="aspect-[4/5] w-full max-w-md lg:col-span-5 lg:max-w-none">

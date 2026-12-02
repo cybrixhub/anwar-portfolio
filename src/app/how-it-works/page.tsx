@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { MetroLine, BurjTower, ArchArcade } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import { Check, Minus } from "lucide-react";
 import { ProcessScroller } from "@/components/process/ProcessScroller";
@@ -33,6 +35,11 @@ export default function HowItWorksPage() {
       <PageHero
         tone="dark"
         eyebrow="How it works"
+        visual={
+          <InView className="absolute inset-x-0 bottom-2 h-28 text-bone/[0.2] sm:h-40">
+            <MetroLine className="h-full w-full" />
+          </InView>
+        }
         title={
           <>
             Five simple steps. <em className="block text-copper-light">One contact.</em>
@@ -41,7 +48,10 @@ export default function HowItWorksPage() {
         intro="Get the right support for your Dubai business — from the first conversation to coordinated delivery."
       />
 
-      <section aria-labelledby="steps-title" className="bg-bone py-14 sm:py-20">
+      <section aria-labelledby="steps-title" className="relative isolate overflow-hidden bg-bone py-14 sm:py-20">
+        <InView className="-z-10 absolute -right-6 top-8 h-72 w-32 text-ink/[0.22] sm:h-96 sm:w-44 lg:right-[3%] lg:h-[30rem] lg:w-52">
+          <BurjTower className="h-full w-full" />
+        </InView>
         <div className="frame">
           <SectionTag index="01" label="The process" note="Scroll through each step" />
           <h2 id="steps-title" className="sr-only">
@@ -53,7 +63,10 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <section aria-labelledby="compare-title" className="bg-limestone py-14 sm:py-20">
+      <section aria-labelledby="compare-title" className="relative isolate overflow-hidden bg-limestone py-14 sm:py-20">
+        <InView className="-z-10 absolute inset-x-0 bottom-0 h-28 text-ink/[0.18] sm:h-40">
+          <ArchArcade className="h-full w-full" />
+        </InView>
         <div className="frame">
           <SectionTag index="02" label="Comparison" note="Why manage multiple providers?" />
           <h2 id="compare-title" className="serif mt-12 max-w-4xl text-[clamp(2.3rem,5.4vw,5rem)] leading-[0.95] text-ink">

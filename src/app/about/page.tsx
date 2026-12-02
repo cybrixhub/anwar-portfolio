@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { DubaiSkyline, PalmIsland, KeySwing, ArchArcade } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { WordsReveal } from "@/components/animations/WordsReveal";
@@ -31,6 +33,9 @@ export default function AboutPage() {
       {/* Opening: name and portrait sit side by side, never on top of each other */}
       <section className="relative overflow-hidden bg-limestone">
         <div aria-hidden className="facade-dark absolute inset-0" />
+        <InView className="absolute inset-x-0 bottom-0 h-28 text-ink/[0.22] sm:h-40">
+        <DubaiSkyline className="h-full w-full" />
+      </InView>
         <div className="frame relative grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-16 lg:pt-14">
           <div className="lg:col-span-7">
             <p className="label fade-up flex items-center gap-3 text-copper-deep" style={d(50)}>
@@ -68,7 +73,10 @@ export default function AboutPage() {
       </section>
 
       {/* In his words (PDF page 7) */}
-      <section aria-labelledby="words-title" className="bg-bone py-14 sm:py-20 lg:py-24">
+      <section aria-labelledby="words-title" className="relative isolate overflow-hidden bg-bone py-14 sm:py-20 lg:py-24">
+        <InView className="-z-10 absolute inset-x-0 bottom-0 h-28 text-ink/[0.2] sm:h-40">
+          <ArchArcade className="h-full w-full" />
+        </InView>
         <div className="frame">
           <SectionTag index="01" label="In his words" note="Real experience in Dubai" />
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
@@ -107,8 +115,11 @@ export default function AboutPage() {
       </section>
 
       {/* Dubai journey */}
-      <section aria-labelledby="journey-title" className="bg-limestone py-14 sm:py-20">
-        <div className="frame">
+      <section aria-labelledby="journey-title" className="relative overflow-hidden bg-limestone py-14 sm:py-20">
+        <InView className="absolute -right-10 top-4 w-56 text-ink/[0.22] sm:w-72 lg:right-[3%] lg:w-80">
+        <PalmIsland className="h-auto w-full" />
+      </InView>
+        <div className="frame relative">
           <SectionTag index="02" label="The Dubai journey" note="From technology to a consultancy" />
           <h2 id="journey-title" className="serif mt-12 max-w-4xl text-[clamp(2.4rem,5.6vw,5.4rem)] leading-[0.95] text-ink">
             Problems beyond his role became <em className="text-copper-deep">the reason for his work.</em>
@@ -128,6 +139,9 @@ export default function AboutPage() {
       {/* Founding principle + client relationships */}
       <section aria-labelledby="principle-title" className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20 lg:py-24">
         <div aria-hidden className="facade absolute inset-0" />
+        <InView className="absolute right-[3%] top-14 hidden h-[24rem] w-[14rem] text-bone/[0.2] md:block">
+        <KeySwing className="h-full w-full" />
+      </InView>
         <div className="frame relative">
           <SectionTag index="03" label="The founding principle" note="How he works with clients" tone="dark" />
           <div className="mt-12 grid gap-14 lg:grid-cols-12">

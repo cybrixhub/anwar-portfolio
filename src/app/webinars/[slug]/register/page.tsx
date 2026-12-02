@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { FloorPlan } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,8 +31,11 @@ export default async function RegisterPage({ params }: PageProps<"/webinars/[slu
   const forest = w.theme === "forest";
 
   return (
-    <section className="bg-limestone">
-      <div className="frame grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-14 lg:py-20">
+    <section className="relative overflow-hidden bg-limestone">
+      <InView className="absolute -bottom-10 -left-10 w-80 text-ink/[0.22] lg:w-[30rem]">
+        <FloorPlan className="h-auto w-full" />
+      </InView>
+      <div className="frame relative grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-14 lg:py-20">
         <aside className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <Link href={`/webinars/${w.slug}`} className="label inline-flex min-h-11 items-center text-ink-soft hover:text-ink">

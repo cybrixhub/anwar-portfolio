@@ -1,3 +1,4 @@
+import { DubaiSkyline } from "@/components/visuals/RealEstateVisuals";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
@@ -17,6 +18,8 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-forest text-bone">
       <div aria-hidden className="facade absolute inset-0 -z-10" />
       <div aria-hidden className="pointer-events-none absolute -top-1/4 left-0 -z-10 h-[150%] w-[28vw] animate-light-sweep bg-bone/[0.05] blur-3xl" />
+      {/* The Dubai skyline draws itself behind the headline */}
+      <DubaiSkyline draw className="pointer-events-none absolute bottom-0 left-0 -z-10 h-[34vw] w-full text-bone/[0.2] lg:h-[60%] lg:w-[58%]" />
 
       {/* Portrait panel */}
       <figure className="hero-unveil relative aspect-[6/5] w-full overflow-hidden sm:aspect-[16/11] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[42%]">

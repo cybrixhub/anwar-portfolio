@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { DubaiMap, Dunes } from "@/components/visuals/RealEstateVisuals";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,6 +28,11 @@ export default function ContactPage() {
       <PageHero
         tone="dark"
         eyebrow="Consultation"
+        visual={
+          <InView className="absolute -right-16 top-6 w-80 text-bone/[0.2] sm:w-[28rem] lg:right-[2%] lg:top-auto lg:bottom-0 lg:w-[34rem]">
+            <DubaiMap className="h-auto w-full" />
+          </InView>
+        }
         title={
           <>
             Book your <em className="text-copper-light">consultation.</em>
@@ -45,7 +52,10 @@ export default function ContactPage() {
         }
       />
 
-      <section aria-label="Consultation request" className="bg-bone py-12 sm:py-16">
+      <section aria-label="Consultation request" className="relative isolate overflow-hidden bg-bone py-12 sm:py-16">
+        <InView className="-z-10 absolute inset-x-0 bottom-0 h-32 text-ink/[0.2] sm:h-44">
+          <Dunes className="h-full w-full" />
+        </InView>
         <div className="frame grid gap-14 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <p className="label text-copper-deep">What to expect</p>

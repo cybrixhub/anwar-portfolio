@@ -1,3 +1,5 @@
+import { InView } from "@/components/visuals/InView";
+import { TowerElevation } from "@/components/visuals/RealEstateVisuals";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionTag } from "@/components/ui/SectionTag";
@@ -7,8 +9,11 @@ import { ServiceArt } from "./services/ServiceArt";
 /** Homepage overview of the five departments; the full catalogue lives on /services. */
 export function ServiceHighlights() {
   return (
-    <section aria-labelledby="highlights-title" className="relative bg-forest py-14 text-bone sm:py-20 lg:py-24">
+    <section aria-labelledby="highlights-title" className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20 lg:py-24">
       <div aria-hidden className="facade absolute inset-0" />
+      <InView className="absolute -right-6 top-8 h-60 w-40 text-bone/[0.2] sm:h-80 sm:w-52 lg:right-[3%] lg:top-10 lg:h-[26rem] lg:w-[16rem]">
+        <TowerElevation className="h-full w-full" />
+      </InView>
       <div className="frame relative">
         <SectionTag index="04" label="Services" note="From company setup to sales" tone="dark" />
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-end">
