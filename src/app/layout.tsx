@@ -20,7 +20,7 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const title = `${site.name} — Business Consultant in Dubai`;
+const title = `${site.name} — Real Estate Business Consultant in Dubai`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -29,7 +29,8 @@ export const metadata: Metadata = {
   keywords: [
     "business consultant Dubai",
     "business setup Dubai",
-    "IT consultant Dubai",
+    "real estate business consultant Dubai",
+    "real estate consultant Dubai",
     "startup advisor UAE",
     "company formation guidance Dubai",
     "CRM implementation Dubai",

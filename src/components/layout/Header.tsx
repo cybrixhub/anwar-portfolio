@@ -43,7 +43,7 @@ export function Header() {
         <div className="frame flex h-16 items-center justify-between gap-4 lg:h-20">
           <Link href="/" onClick={close} className="group flex min-h-11 flex-col justify-center leading-none" aria-label={`${site.name}, home`}>
             <span className="serif whitespace-nowrap text-[clamp(1.3rem,6.6vw,1.55rem)] tracking-tight lg:text-[1.8rem]">Abdullah Anwar</span>
-            <span className="label mt-1 hidden whitespace-nowrap text-[0.69rem] text-ink-soft sm:block">Business & IT Consultant · Dubai</span>
+            <span className="label mt-1 hidden whitespace-nowrap text-[0.69rem] text-ink-soft sm:block">Real Estate Business Consultant · Dubai</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">

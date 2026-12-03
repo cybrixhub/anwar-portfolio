@@ -45,22 +45,22 @@ export function Hero() {
         <div className="flex flex-col justify-center py-10 sm:py-14 lg:col-span-7 lg:py-20 lg:pr-10">
           <p className="label fade-up flex items-center gap-3 text-sage" style={d(100)}>
             <span aria-hidden className="h-px w-8 bg-sage" />
-            Business · IT · Real estate services
+            Real estate · Business setup · Dubai
           </p>
 
-          <h1 id="hero-title" className="serif mt-6 text-[clamp(2.9rem,13vw,7rem)] leading-[0.92] lg:text-[clamp(4rem,7vw,8.4rem)]">
+          <h1 id="hero-title" className="serif mt-6 text-[clamp(2.9rem,11.5vw,7rem)] leading-[0.92] lg:text-[clamp(4rem,7vw,6.6rem)]">
             <span className="line-mask">
-              <span style={d(150)}>UAE Business</span>
+              <span style={d(150)}>Real Estate</span>
             </span>
             <span className="line-mask">
               <span className="italic text-copper-light" style={d(300)}>
-                &amp; IT Consultant
+                Business Consultant
               </span>
             </span>
           </h1>
 
           <p className="fade-up mt-7 max-w-lg text-base leading-relaxed text-bone/85 sm:text-lg" style={d(600)}>
-            From company formation and real estate to office setup, marketing, recruitment and sales — get the specialists you need,
+            From real estate and company formation to office setup, marketing, recruitment and sales — get the specialists you need,
             with one dedicated point of contact coordinating their work.
           </p>
 

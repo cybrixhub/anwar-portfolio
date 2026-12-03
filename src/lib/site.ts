@@ -19,15 +19,15 @@ type ContactConfig = { email: string; phone: string; whatsapp: string; bookingUr
 
 export const site = {
   name: "Abdullah Anwar",
-  role: "Business & IT Consultant",
-  roles: ["Business & IT Consultant", "Startup Advisor", "Digital Solutions Consultant"],
+  role: "Real Estate Business Consultant",
+  roles: ["Real Estate Business Consultant", "Startup Advisor", "Digital Solutions Consultant"],
   location: "Dubai, United Arab Emirates",
   locationShort: "Dubai, UAE",
-  tagline: "UAE Business & IT Consultant",
+  tagline: "Real Estate Business Consultant",
   supportingTagline: "Your Business. The Right People. One Trusted Contact.",
   credo: "Keep your word.",
   description:
-    "Start or grow your business in Dubai without managing multiple agencies. Abdullah Anwar is your one point of contact for company formation, real estate services, office setup, marketing, recruitment and sales — connecting the right specialists and coordinating their work.",
+    "Start or grow your business in Dubai without managing multiple agencies. Abdullah Anwar is your one point of contact for real estate services, company formation, office setup, marketing, recruitment and sales — connecting the right specialists and coordinating their work.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.abdullahanwar.com").replace(/\/$/, ""),
   contact: {
     email: "",
