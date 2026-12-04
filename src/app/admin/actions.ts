@@ -17,6 +17,7 @@ import {
   type Job,
   type SubmissionStatus,
 } from "@/lib/server/data";
+import { StorageNotConfiguredError } from "@/lib/server/store";
 
 export type ActionState = { ok?: boolean; message?: string; errors?: Record<string, string> } | undefined;
 
@@ -26,6 +27,17 @@ const lines = (v: string) =>
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
+
+/** Runs a save; returns an error state instead of crashing the page when storage is unavailable. */
+async function persist(save: () => Promise<unknown>): Promise<ActionState | null> {
+  try {
+    await save();
+    return null;
+  } catch (e) {
+    console.error("[admin] save failed:", e);
+    return { ok: false, message: e instanceof StorageNotConfiguredError ? e.message : "Could not save right now. Please try again." };
+  }
+}
 
 /* ---------- Auth ---------- */
 
@@ -75,7 +87,7 @@ export async function saveJob(_: ActionState, fd: FormData): Promise<ActionState
 
   const existingId = str(fd, "id");
   let savedId = existingId;
-  await saveJobs((jobs) => {
+  const failed = await persist(() => saveJobs((jobs) => {
     const job: Job = {
       id: existingId || "",
       title,
@@ -101,7 +113,8 @@ export async function saveJob(_: ActionState, fd: FormData): Promise<ActionState
     for (let n = 2; jobs.some((j) => j.id === id); n++) id = `${slugify(title)}-${n}`;
     job.id = savedId = id;
     return [job, ...jobs];
-  });
+  }));
+  if (failed) return failed;
   updateTag("jobs");
   if (!existingId) redirect(`/admin/jobs/${savedId}?saved=1`);
   return { ok: true, message: "Role saved. The careers page is updated." };
@@ -158,13 +171,14 @@ export async function saveSiteContent(_: ActionState, fd: FormData): Promise<Act
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "Enter a valid email or leave empty.";
   if (bookingUrl && !/^https:\/\/\S+\.\S+/.test(bookingUrl)) errors.bookingUrl = "Use a full https:// link or leave empty.";
   if (Object.keys(errors).length) return { ok: false, errors, message: "Please fix the highlighted fields." };
-  await saveContent({
+  const failed = await persist(() => saveContent({
     ...current,
     tagline: str(fd, "tagline"),
     hero: { eyebrow: str(fd, "eyebrow"), line1: str(fd, "line1"), line2: str(fd, "line2"), intro: str(fd, "intro") },
     careersIntro: str(fd, "careersIntro"),
     contact: { email, phone: str(fd, "phone"), whatsapp, bookingUrl },
-  });
+  }));
+  if (failed) return failed;
   updateTag("content");
   return { ok: true, message: "Content saved. The site is updated." };
 }
@@ -188,7 +202,8 @@ export async function saveFaqs(_: ActionState, fd: FormData): Promise<ActionStat
   const faqs = parseFaqs(str(fd, "faqs"));
   const careerFaqs = parseFaqs(str(fd, "careerFaqs"));
   if (!faqs.length || !careerFaqs.length) return { ok: false, message: "Each list needs at least one question with an answer." };
-  await saveContent({ ...current, faqs, careerFaqs });
+  const failed = await persist(() => saveContent({ ...current, faqs, careerFaqs }));
+  if (failed) return failed;
   updateTag("content");
   return { ok: true, message: "FAQs saved." };
 }
@@ -206,7 +221,8 @@ export async function saveOptions(_: ActionState, fd: FormData): Promise<ActionS
     next[k] = list;
   }
   if (Object.keys(errors).length) return { ok: false, errors, message: "Every list needs at least one option." };
-  await saveFormOptions(next);
+  const failed = await persist(() => saveFormOptions(next));
+  if (failed) return failed;
   updateTag("form-options");
   return { ok: true, message: "Form options saved." };
 }

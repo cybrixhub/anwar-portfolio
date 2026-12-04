@@ -4,7 +4,7 @@ import { careerFaqs, brokerJobs, brnStatuses, dubaiAreas, experienceLevels, hiri
 import { faqs } from "@/data/content";
 import { businessStages } from "@/data/webinarOptions";
 import { site } from "@/lib/site";
-import { readJson, updateJson } from "./store";
+import { deleteRecords, putRecords, readCollection, readJson, updateJson } from "./store";
 
 /* ---------- Types ---------- */
 
@@ -92,7 +92,9 @@ export async function readFormOptions(): Promise<FormOptions> {
 }
 
 export const readJobs = () => readJson<Job[]>("jobs", seedJobs);
-export const readSubmissions = () => readJson<Submission[]>("submissions", () => []);
+/** Newest first */
+export const readSubmissions = async () =>
+  (await readCollection<Submission>("submissions")).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
 /* ---------- Cached reads for public pages (refreshed by updateTag from admin actions) ---------- */
 
@@ -120,9 +122,21 @@ export const saveContent = (next: SiteContent) => updateJson<SiteContent>("conte
 export const saveFormOptions = (next: FormOptions) => updateJson<FormOptions>("form-options", defaultFormOptions, () => next);
 export const saveJobs = (change: (jobs: Job[]) => Job[]) => updateJson<Job[]>("jobs", seedJobs, change);
 
-export function addSubmission(type: SubmissionType, data: Record<string, unknown>) {
+export async function addSubmission(type: SubmissionType, data: Record<string, unknown>) {
   const record: Submission = { id: randomUUID(), type, data, status: "new", note: "", createdAt: new Date().toISOString() };
-  return updateJson<Submission[]>("submissions", () => [], (all) => [record, ...all]).then(() => record);
+  await putRecords("submissions", [record]);
+  return record;
 }
 
-export const updateSubmissions = (change: (all: Submission[]) => Submission[]) => updateJson<Submission[]>("submissions", () => [], change);
+/** Apply a change to the list; only the records that changed (or were removed) are written. */
+export async function updateSubmissions(change: (all: Submission[]) => Submission[]) {
+  const before = await readSubmissions();
+  const after = change(before);
+  const old = new Map(before.map((s) => [s.id, JSON.stringify(s)]));
+  const keep = new Set(after.map((s) => s.id));
+  await putRecords("submissions", after.filter((s) => old.get(s.id) !== JSON.stringify(s)));
+  await deleteRecords(
+    "submissions",
+    before.filter((s) => !keep.has(s.id)).map((s) => s.id),
+  );
+}

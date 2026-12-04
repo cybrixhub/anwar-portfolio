@@ -1,15 +1,13 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { promises as fs } from "node:fs";
-import path from "node:path";
-import { dataDir } from "@/lib/server/store";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 /**
  * Admin sign-in.
  *
  * Credentials come from ADMIN_EMAIL / ADMIN_PASSWORD. The fallbacks below are the ones requested for this
  * project — set your own in the server environment before going live.
- * Sessions are HMAC-signed cookies (httpOnly, 7 days). The signing key is ADMIN_SESSION_SECRET, or a random
- * key generated once and kept in the data folder.
+ * Sessions are HMAC-signed cookies (httpOnly, 7 days). The signing key is ADMIN_SESSION_SECRET. Without it the
+ * key is derived from the admin credentials, so it is the same on every server instance (serverless included)
+ * and changing the password signs everyone out. Nothing is written to disk.
  */
 
 export const SESSION_COOKIE = "aa_admin";
@@ -18,19 +16,10 @@ const SESSION_DAYS = 7;
 const adminEmail = () => (process.env.ADMIN_EMAIL || "admin@gmail.com").trim().toLowerCase();
 const adminPassword = () => process.env.ADMIN_PASSWORD || "admin12345";
 
-let cachedSecret: string | null = null;
-async function secret(): Promise<string> {
-  if (process.env.ADMIN_SESSION_SECRET) return process.env.ADMIN_SESSION_SECRET;
-  if (cachedSecret) return cachedSecret;
-  const file = path.join(dataDir(), ".session-secret");
-  try {
-    cachedSecret = (await fs.readFile(file, "utf8")).trim();
-  } catch {
-    cachedSecret = randomBytes(32).toString("hex");
-    await fs.mkdir(dataDir(), { recursive: true });
-    await fs.writeFile(file, cachedSecret, { encoding: "utf8", mode: 0o600 });
-  }
-  return cachedSecret;
+function secret(): string {
+  const configured = process.env.ADMIN_SESSION_SECRET?.trim();
+  if (configured) return configured;
+  return createHash("sha256").update(`aa-admin-session|${adminEmail()}|${adminPassword()}`).digest("hex");
 }
 
 const sign = (payload: string, key: string) => createHmac("sha256", key).update(payload).digest("base64url");
@@ -50,13 +39,13 @@ export function checkCredentials(email: string, password: string) {
 
 export async function createSessionToken() {
   const payload = Buffer.from(JSON.stringify({ sub: adminEmail(), exp: Date.now() + SESSION_DAYS * 864e5 })).toString("base64url");
-  return `${payload}.${sign(payload, await secret())}`;
+  return `${payload}.${sign(payload, secret())}`;
 }
 
 export async function verifySessionToken(token: string | undefined): Promise<boolean> {
   if (!token) return false;
   const [payload, sig] = token.split(".");
-  if (!payload || !sig || !safeEqual(sig, sign(payload, await secret()))) return false;
+  if (!payload || !sig || !safeEqual(sig, sign(payload, secret()))) return false;
   try {
     const { sub, exp } = JSON.parse(Buffer.from(payload, "base64url").toString()) as { sub: string; exp: number };
     return sub === adminEmail() && typeof exp === "number" && exp > Date.now();
