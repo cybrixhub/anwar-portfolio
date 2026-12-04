@@ -1,7 +1,6 @@
 /** Shared form rules — the same checks run in the browser and again on the server. */
 
-import { businessStages, webinarOptions } from "@/data/webinarOptions";
-import { brnStatuses, brokerJobs, experienceLevels, hiringSizes, visaStatuses } from "@/data/brokerJobs";
+import { businessStages as defaultStages, webinarOptions } from "@/data/webinarOptions";
 
 export type FieldErrors = Record<string, string>;
 
@@ -34,7 +33,7 @@ export function readWebinarRegistration(input: Record<string, unknown>): Webinar
   };
 }
 
-export function validateWebinarRegistration(d: WebinarRegistration): FieldErrors {
+export function validateWebinarRegistration(d: WebinarRegistration, businessStages: readonly string[] = defaultStages): FieldErrors {
   const e: FieldErrors = {};
   if (d.fullName.length < 2) e.fullName = "Please enter your full name.";
   else if (d.fullName.length > 100) e.fullName = "Please keep your name under 100 characters.";
@@ -111,16 +110,19 @@ export function readJobApplication(input: Record<string, unknown>): JobApplicati
   };
 }
 
-export function validateJobApplication(d: JobApplication): FieldErrors {
+/** Options the careers form offers; the server passes the saved ones, the browser the ones it rendered */
+export type CareerOptions = { jobIds: string[]; experienceLevels: string[]; brnStatuses: string[]; visaStatuses: string[] };
+
+export function validateJobApplication(d: JobApplication, o: CareerOptions): FieldErrors {
   const e: FieldErrors = {};
-  if (d.role !== "talent-pool" && !brokerJobs.some((j) => j.id === d.role)) e.role = "Please choose a role.";
+  if (d.role !== "talent-pool" && !o.jobIds.includes(d.role)) e.role = "Please choose a role.";
   if (d.fullName.length < 2) e.fullName = "Please enter your full name.";
   else if (d.fullName.length > 100) e.fullName = "Please keep your name under 100 characters.";
   if (!EMAIL.test(d.email)) e.email = "Please enter a valid email address.";
   if (!PHONE.test(d.phone) || d.phone.replace(/\D/g, "").length < 7) e.phone = "Please enter a valid phone number, including country code.";
-  if (!(experienceLevels as readonly string[]).includes(d.experience)) e.experience = "Please choose your experience.";
-  if (!(brnStatuses as readonly string[]).includes(d.brn)) e.brn = "Please choose your BRN status.";
-  if (!(visaStatuses as readonly string[]).includes(d.visa)) e.visa = "Please choose your visa status.";
+  if (!o.experienceLevels.includes(d.experience)) e.experience = "Please choose your experience.";
+  if (!o.brnStatuses.includes(d.brn)) e.brn = "Please choose your BRN status.";
+  if (!o.visaStatuses.includes(d.visa)) e.visa = "Please choose your visa status.";
   if (d.areas.length > 200) e.areas = "Please keep this under 200 characters.";
   if (d.languages.length > 120) e.languages = "Please keep this under 120 characters.";
   if (d.profileUrl && !URL_RE.test(d.profileUrl)) e.profileUrl = "Please enter a full link starting with https://";
@@ -155,7 +157,7 @@ export function readEmployerRequest(input: Record<string, unknown>): EmployerReq
   };
 }
 
-export function validateEmployerRequest(d: EmployerRequest): FieldErrors {
+export function validateEmployerRequest(d: EmployerRequest, hiringSizes: string[]): FieldErrors {
   const e: FieldErrors = {};
   if (d.company.length < 2) e.company = "Please enter your brokerage's name.";
   if (d.contactName.length < 2) e.contactName = "Please enter your name.";
@@ -164,7 +166,7 @@ export function validateEmployerRequest(d: EmployerRequest): FieldErrors {
   if (d.orn.length > 20) e.orn = "Please enter a valid ORN.";
   if (d.roles.length < 3) e.roles = "Please tell us which roles you're hiring for.";
   else if (d.roles.length > 300) e.roles = "Please keep this under 300 characters.";
-  if (!(hiringSizes as readonly string[]).includes(d.size)) e.size = "Please choose how many brokers you need.";
+  if (!hiringSizes.includes(d.size)) e.size = "Please choose how many brokers you need.";
   if (d.message.length > 1500) e.message = "Please keep your message under 1,500 characters.";
   if (!d.consent) e.consent = "Please confirm you agree to be contacted.";
   return e;

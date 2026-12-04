@@ -1,3 +1,4 @@
+import { getContent } from "@/lib/server/data";
 import { Hero } from "@/components/sections/Hero";
 import { MovingParts } from "@/components/sections/MovingParts";
 import { Principle } from "@/components/sections/Principle";
@@ -14,7 +15,7 @@ import { site } from "@/lib/site";
 const image = `${site.url}/images/abdullah-portrait-office.jpg`;
 const address = { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" };
 
-const jsonLd = {
+const buildJsonLd = (contact: { email: string; phone: string }) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -37,8 +38,8 @@ const jsonLd = {
       founder: { "@id": `${site.url}/#person` },
       areaServed: { "@type": "City", name: "Dubai" },
       address,
-      ...(site.contact.email ? { email: site.contact.email } : {}),
-      ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
+      ...(contact.email ? { email: contact.email } : {}),
+      ...(contact.phone ? { telephone: contact.phone } : {}),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Business consultancy services",
@@ -49,9 +50,10 @@ const jsonLd = {
       },
     },
   ],
-};
+});
 
-export default function Home() {
+export default async function Home() {
+  const jsonLd = buildJsonLd((await getContent()).contact);
   return (
     <>
       <JsonLd data={jsonLd} />

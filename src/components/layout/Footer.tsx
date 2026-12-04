@@ -6,8 +6,10 @@ import { services } from "@/data/services";
 import { webinars } from "@/data/webinars";
 import { site } from "@/lib/site";
 
-export function Footer() {
-  const { email, phone, whatsapp } = site.contact;
+type Contact = { email: string; phone: string; whatsapp: string };
+
+export function Footer({ tagline = site.tagline, contact = site.contact }: { tagline?: string; contact?: Contact }) {
+  const { email, phone, whatsapp } = contact;
   const direct = [
     email && { label: email, href: `mailto:${email}` },
     phone && { label: phone, href: `tel:${phone.replace(/\s/g, "")}` },
@@ -22,7 +24,7 @@ export function Footer() {
       </InView>
       <div className="frame grid gap-12 pb-8 pt-14 sm:grid-cols-2 lg:grid-cols-12">
         <div className="sm:col-span-2 lg:col-span-4">
-          <p className="serif text-3xl leading-tight sm:text-4xl">{site.tagline}</p>
+          <p className="serif text-3xl leading-tight sm:text-4xl">{tagline}</p>
           <p className="mt-6 text-sm leading-relaxed text-bone/70">
             One point of contact. The right specialists.
             <br />

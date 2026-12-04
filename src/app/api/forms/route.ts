@@ -2,24 +2,25 @@ import {
   readConsultation,
   readEmployerRequest,
   readJobApplication,
-  validateEmployerRequest,
-  validateJobApplication,
   readWebinarRegistration,
   validateConsultation,
+  validateEmployerRequest,
+  validateJobApplication,
   validateWebinarRegistration,
   type FieldErrors,
 } from "@/lib/validation";
+import { addSubmission, readFormOptions, readJobs, type SubmissionType } from "@/lib/server/data";
 
 /**
- * Integration-ready submission layer for the webinar registration, consultation and broker careers forms.
+ * Submission layer for every form on the site (webinar registration, consultation, broker applications,
+ * brokerage hiring requests).
  *
- * CONFIGURATION (server environment variables):
- *   FORMS_WEBHOOK_URL     required — an HTTPS endpoint that stores submissions, e.g. a Google Apps Script
- *                         web app writing to a Sheet, a Make/Zapier webhook, or your CRM's intake URL.
- *   FORMS_WEBHOOK_SECRET  optional — sent as "Authorization: Bearer <secret>" so the receiver can reject others.
+ * Each valid submission is saved to the site's own store (see src/lib/server/store.ts) and appears in the
+ * admin panel at /admin. The visitor only sees success once it has been written.
  *
- * The visitor only sees success when the webhook answers with a 2xx status, i.e. the data was accepted.
- * Without FORMS_WEBHOOK_URL every submission returns 503 "not_configured" and nothing is claimed as saved.
+ * Optional forwarding (server environment variables):
+ *   FORMS_WEBHOOK_URL     an HTTPS endpoint that also receives each saved submission (Google Sheet, Zapier, CRM …)
+ *   FORMS_WEBHOOK_SECRET  sent as "Authorization: Bearer <secret>"
  */
 
 type Body = { type?: unknown; data?: unknown; website?: unknown };
@@ -40,47 +41,66 @@ export async function POST(request: Request) {
   }
 
   const input = (body.data && typeof body.data === "object" ? body.data : {}) as Record<string, unknown>;
-  let data: object;
+  let data: Record<string, unknown>;
   let errors: FieldErrors;
+  const type = body.type as SubmissionType;
 
-  if (body.type === "webinar_registration") {
-    const d = readWebinarRegistration(input);
-    errors = validateWebinarRegistration(d);
-    data = d;
-  } else if (body.type === "consultation") {
-    const d = readConsultation(input);
-    errors = validateConsultation(d);
-    data = d;
-  } else if (body.type === "job_application") {
-    const d = readJobApplication(input);
-    errors = validateJobApplication(d);
-    data = d;
-  } else if (body.type === "broker_hiring") {
-    const d = readEmployerRequest(input);
-    errors = validateEmployerRequest(d);
-    data = d;
-  } else {
-    return json(400, { ok: false, code: "bad_request" });
+  try {
+    const options = await readFormOptions();
+    if (type === "webinar_registration") {
+      const d = readWebinarRegistration(input);
+      errors = validateWebinarRegistration(d, options.businessStages);
+      data = d;
+    } else if (type === "consultation") {
+      const d = readConsultation(input);
+      errors = validateConsultation(d);
+      data = d;
+    } else if (type === "job_application") {
+      const d = readJobApplication(input);
+      const jobs = await readJobs();
+      errors = validateJobApplication(d, {
+        jobIds: jobs.filter((j) => j.status === "open").map((j) => j.id),
+        experienceLevels: options.experienceLevels,
+        brnStatuses: options.brnStatuses,
+        visaStatuses: options.visaStatuses,
+      });
+      data = { ...d, roleTitle: d.role === "talent-pool" ? "Talent pool" : (jobs.find((j) => j.id === d.role)?.title ?? d.role) };
+    } else if (type === "broker_hiring") {
+      const d = readEmployerRequest(input);
+      errors = validateEmployerRequest(d, options.hiringSizes);
+      data = d;
+    } else {
+      return json(400, { ok: false, code: "bad_request" });
+    }
+  } catch {
+    return json(502, { ok: false, code: "delivery_failed" });
   }
 
   if (Object.keys(errors).length) return json(422, { ok: false, code: "invalid", errors });
 
-  const url = process.env.FORMS_WEBHOOK_URL;
-  if (!url) return json(503, { ok: false, code: "not_configured" });
-
+  let saved;
   try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(process.env.FORMS_WEBHOOK_SECRET ? { Authorization: `Bearer ${process.env.FORMS_WEBHOOK_SECRET}` } : {}),
-      },
-      body: JSON.stringify({ type: body.type, submittedAt: new Date().toISOString(), data }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!res.ok) return json(502, { ok: false, code: "delivery_failed" });
+    saved = await addSubmission(type, data);
   } catch {
     return json(502, { ok: false, code: "delivery_failed" });
+  }
+
+  // Best-effort copy to an external tool; the submission is already stored either way
+  const url = process.env.FORMS_WEBHOOK_URL;
+  if (url) {
+    try {
+      await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(process.env.FORMS_WEBHOOK_SECRET ? { Authorization: `Bearer ${process.env.FORMS_WEBHOOK_SECRET}` } : {}),
+        },
+        body: JSON.stringify({ id: saved.id, type, submittedAt: saved.createdAt, data }),
+        signal: AbortSignal.timeout(10_000),
+      });
+    } catch {
+      /* stored locally; forwarding can be retried from the admin export */
+    }
   }
 
   return json(200, { ok: true });

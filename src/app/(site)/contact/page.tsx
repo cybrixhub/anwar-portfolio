@@ -7,8 +7,9 @@ import Link from "next/link";
 import { LetterForm } from "@/components/sections/finale/LetterForm";
 import { PageHero } from "@/components/ui/PageHero";
 import { services } from "@/data/services";
-import { bookingIsExternal, site } from "@/lib/site";
-import portrait from "../../../public/images/abdullah-portrait-smile.jpg";
+import { site } from "@/lib/site";
+import { getContent, getFormOptions } from "@/lib/server/data";
+import portrait from "../../../../public/images/abdullah-portrait-smile.jpg";
 
 export const metadata: Metadata = {
   title: "Book Your Consultation",
@@ -22,8 +23,10 @@ const expect = [
   "Talk through the expected budget and any third-party costs before you decide.",
 ];
 
-export default function ContactPage() {
-  const { email, phone, whatsapp, bookingUrl } = site.contact;
+export default async function ContactPage() {
+  const [{ contact }, options] = await Promise.all([getContent(), getFormOptions()]);
+  const { email, phone, whatsapp, bookingUrl } = contact;
+  const bookingIsExternal = Boolean(bookingUrl);
   return (
     <>
       <PageHero
@@ -105,7 +108,7 @@ export default function ContactPage() {
           </aside>
           <div className="lg:col-span-8">
             <p className="label mb-8 text-copper-deep">Write to Abdullah</p>
-            <LetterForm areas={services.map((s) => s.title)} />
+            <LetterForm areas={services.map((s) => s.title)} stages={options.consultationStages} />
           </div>
         </div>
       </section>

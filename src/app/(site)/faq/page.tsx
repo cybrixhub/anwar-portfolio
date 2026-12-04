@@ -6,7 +6,7 @@ import { Plus } from "lucide-react";
 import { ConsultCta } from "@/components/ui/ConsultCta";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
-import { faqs } from "@/data/content";
+import { getContent } from "@/lib/server/data";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -14,14 +14,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
-
 /** Native <details> accordions: accessible, keyboard-friendly and zero JavaScript. */
-export default function FaqPage() {
+export default async function FaqPage() {
+  const { faqs } = await getContent();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
   return (
     <>
       <JsonLd data={jsonLd} />

@@ -21,8 +21,11 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { brokerJobs, dubaiAreas, experienceLevels, jobCategories, type BrokerJob } from "@/data/brokerJobs";
-import { ApplyForm } from "./ApplyForm";
+import { jobCategories } from "@/data/brokerJobs";
+import type { Job } from "@/lib/server/data";
+import { ApplyForm, type ApplyOptions } from "./ApplyForm";
+
+type BrokerJob = Job;
 
 const icons: Record<string, React.ComponentType<{ className?: string }>> = {
   offplan: Building2,
@@ -49,7 +52,8 @@ function readSaved(): string[] {
 }
 
 /** Searchable, filterable board of broker roles with a detail drawer and an application form per role. */
-export function JobBoard() {
+export function JobBoard({ jobs: brokerJobs, areas, options }: { jobs: Job[]; areas: string[]; options: ApplyOptions }) {
+  const { experienceLevels } = options;
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [area, setArea] = useState("");
@@ -70,6 +74,7 @@ export function JobBoard() {
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read once on mount
   }, []);
 
   const toggleSave = (id: string) =>
@@ -83,7 +88,7 @@ export function JobBoard() {
       return next;
     });
 
-  const counts = useMemo(() => Object.fromEntries(jobCategories.map((c) => [c.id, brokerJobs.filter((j) => j.category === c.id).length])), []);
+  const counts = useMemo(() => Object.fromEntries(jobCategories.map((c) => [c.id, brokerJobs.filter((j) => j.category === c.id).length])), [brokerJobs]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -96,7 +101,7 @@ export function JobBoard() {
       if (!q) return true;
       return [j.title, j.summary, catLabel(j.category), ...j.areas, ...j.languages].join(" ").toLowerCase().includes(q);
     });
-  }, [query, category, area, experience, brn, savedOnly, saved]);
+  }, [brokerJobs, query, category, area, experience, brn, savedOnly, saved]);
 
   const filtered = Boolean(query || category || area || experience || brn || savedOnly);
   const reset = () => {
@@ -178,11 +183,9 @@ export function JobBoard() {
               <span className="sr-only">Community</span>
               <select value={area} onChange={(e) => setArea(e.target.value)} className={selectCls}>
                 <option value="">All communities</option>
-                {dubaiAreas
-                  .filter((a) => a !== "Dubai-wide")
-                  .map((a) => (
-                    <option key={a}>{a}</option>
-                  ))}
+                {areas.map((a) => (
+                  <option key={a}>{a}</option>
+                ))}
               </select>
             </label>
             <label>
@@ -259,7 +262,7 @@ export function JobBoard() {
         </div>
       )}
 
-      <JobDrawer job={brokerJobs.find((j) => j.id === openId) ?? null} saved={openId ? saved.includes(openId) : false} onSave={() => openId && toggleSave(openId)} onClose={close} />
+      <JobDrawer options={options} job={brokerJobs.find((j) => j.id === openId) ?? null} saved={openId ? saved.includes(openId) : false} onSave={() => openId && toggleSave(openId)} onClose={close} />
     </div>
   );
 }
@@ -299,6 +302,7 @@ function JobCard({ job, saved, onSave, onOpen }: { job: BrokerJob; saved: boolea
       </p>
       <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-ink-soft">{job.summary}</p>
       <div className="mt-6 flex flex-wrap gap-2">
+        {job.openings ? <Chip accent>{job.openings === 1 ? "1 opening" : `${job.openings} openings`}</Chip> : null}
         <Chip>{job.experience}</Chip>
         <Chip>{job.package}</Chip>
         <Chip accent>{job.brn}</Chip>
@@ -312,7 +316,19 @@ function JobCard({ job, saved, onSave, onOpen }: { job: BrokerJob; saved: boolea
   );
 }
 
-function JobDrawer({ job, saved, onSave, onClose }: { job: BrokerJob | null; saved: boolean; onSave: () => void; onClose: () => void }) {
+function JobDrawer({
+  job,
+  saved,
+  onSave,
+  onClose,
+  options,
+}: {
+  job: BrokerJob | null;
+  saved: boolean;
+  onSave: () => void;
+  onClose: () => void;
+  options: ApplyOptions;
+}) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
@@ -414,6 +430,7 @@ function JobDrawer({ job, saved, onSave, onClose }: { job: BrokerJob | null; sav
                     ["Package", job.package],
                     ["Licence", job.brn],
                     ["Type", job.type],
+                    ...(job.openings ? [["Openings", String(job.openings)]] : []),
                   ].map(([k, v]) => (
                     <div key={k} className="bg-bone p-4">
                       <dt className="label text-ink-soft">{k}</dt>
@@ -459,7 +476,7 @@ function JobDrawer({ job, saved, onSave, onClose }: { job: BrokerJob | null; sav
                   <h3 className="serif text-3xl text-ink sm:text-4xl">Apply for this role</h3>
                   <p className="mt-2 text-sm text-ink-soft">Takes about two minutes. All fields are required unless marked optional.</p>
                   <div className="mt-8">
-                    <ApplyForm key={job.id} role={job.id} onDone={onClose} />
+                    <ApplyForm key={job.id} role={job.id} onDone={onClose} options={options} />
                   </div>
                 </div>
               </m.div>

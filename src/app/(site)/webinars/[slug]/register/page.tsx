@@ -1,3 +1,4 @@
+import { getFormOptions } from "@/lib/server/data";
 import { CalendarPages } from "@/components/visuals/DubaiScenes";
 import { InView } from "@/components/visuals/InView";
 import type { Metadata } from "next";
@@ -58,7 +59,7 @@ export default async function RegisterPage({ params }: PageProps<"/webinars/[slu
           </div>
         </aside>
         <div className="lg:col-span-7">
-          <RegistrationForm defaultWebinar={w.slug} />
+          <RegistrationForm defaultWebinar={w.slug} businessStages={(await getFormOptions()).businessStages} />
         </div>
       </div>
     </section>

@@ -9,8 +9,8 @@ import { ConsultCta } from "@/components/ui/ConsultCta";
 import { SectionTag } from "@/components/ui/SectionTag";
 import { aboutChapters } from "@/data/content";
 import { site } from "@/lib/site";
-import deskPortrait from "../../../public/images/abdullah-portrait-desk.jpg";
-import smilePortrait from "../../../public/images/abdullah-portrait-smile.jpg";
+import deskPortrait from "../../../../public/images/abdullah-portrait-desk.jpg";
+import smilePortrait from "../../../../public/images/abdullah-portrait-smile.jpg";
 
 export const metadata: Metadata = {
   title: "About Abdullah",

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check, Loader2 } from "lucide-react";
-import { businessStages, webinarOptions } from "@/data/webinarOptions";
+import { webinarOptions } from "@/data/webinarOptions";
 import { submitForm } from "@/lib/submitForm";
 import { readWebinarRegistration, validateWebinarRegistration, type FieldErrors } from "@/lib/validation";
 
@@ -49,7 +49,7 @@ function Field({
   );
 }
 
-export function RegistrationForm({ defaultWebinar }: { defaultWebinar: string }) {
+export function RegistrationForm({ defaultWebinar, businessStages }: { defaultWebinar: string; businessStages: string[] }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [registered, setRegistered] = useState<{ email: string; title: string } | null>(null);
@@ -61,7 +61,7 @@ export function RegistrationForm({ defaultWebinar }: { defaultWebinar: string })
   const aria = (name: string) => (errors[name] ? { "aria-invalid": true, "aria-describedby": `${name}-error` } : {});
 
   const validateField = (form: HTMLFormElement, name: string) => {
-    const all = validateWebinarRegistration(readWebinarRegistration(Object.fromEntries(new FormData(form))));
+    const all = validateWebinarRegistration(readWebinarRegistration(Object.fromEntries(new FormData(form))), businessStages);
     setErrors((prev) => {
       const next = { ...prev };
       if (all[name]) next[name] = all[name];
@@ -80,7 +80,7 @@ export function RegistrationForm({ defaultWebinar }: { defaultWebinar: string })
     const form = e.currentTarget;
     const raw = Object.fromEntries(new FormData(form));
     const data = readWebinarRegistration(raw);
-    const found = validateWebinarRegistration(data);
+    const found = validateWebinarRegistration(data, businessStages);
     setErrors(found);
     if (Object.keys(found).length) {
       form.querySelector<HTMLElement>(`[name="${Object.keys(found)[0]}"]`)?.focus();

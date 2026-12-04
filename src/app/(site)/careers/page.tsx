@@ -8,7 +8,8 @@ import { WordsReveal } from "@/components/animations/WordsReveal";
 import { SectionTag } from "@/components/ui/SectionTag";
 import { BrnCard, HiringSkyline, OfferEnvelope, OpenDoor, TalentOrbit } from "@/components/visuals/CareerScenes";
 import { InView } from "@/components/visuals/InView";
-import { brokerJobs, brokerPath, careerFaqs, dubaiAreas, jobCategories } from "@/data/brokerJobs";
+import { brokerPath, jobCategories } from "@/data/brokerJobs";
+import { getContent, getFormOptions, getOpenJobs } from "@/lib/server/data";
 
 export const metadata: Metadata = {
   title: "Real Estate Broker Jobs in Dubai",
@@ -18,11 +19,19 @@ export const metadata: Metadata = {
 };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
-const communities = dubaiAreas.filter((a) => a !== "Dubai-wide");
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const [jobs, options, content] = await Promise.all([getOpenJobs(), getFormOptions(), getContent()]);
+  const communities = options.areas;
+  const careerFaqs = content.careerFaqs;
+  const applyOptions = {
+    roles: jobs.map((j) => ({ id: j.id, title: j.title })),
+    experienceLevels: options.experienceLevels,
+    brnStatuses: options.brnStatuses,
+    visaStatuses: options.visaStatuses,
+  };
   const stats = [
-    [String(brokerJobs.length), "Role profiles"],
+    [String(jobs.length), "Open roles"],
     [String(jobCategories.length), "Specialities"],
     [String(communities.length), "Communities"],
   ];
@@ -52,9 +61,7 @@ export default function CareersPage() {
               </span>
             </h1>
             <p className="fade-up mt-8 max-w-2xl text-base leading-relaxed text-bone/85 sm:text-lg" style={d(450)}>
-              Off-plan, secondary, leasing, commercial and prime roles with RERA-registered brokerages — matched through
-              Abdullah&apos;s network of more than 500 real estate companies. Browse the roles, check your BRN path and apply in
-              minutes.
+              {content.careersIntro}
             </p>
             <div className="fade-up mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style={d(600)}>
               <a
@@ -112,7 +119,7 @@ export default function CareersPage() {
             </p>
           </div>
           <div className="mt-12">
-            <JobBoard />
+            <JobBoard jobs={jobs} areas={communities} options={applyOptions} />
           </div>
         </div>
       </section>
@@ -173,7 +180,7 @@ export default function CareersPage() {
           </div>
           <div className="lg:col-span-7">
             <div className="border border-bone/15 bg-forest/70 p-6 backdrop-blur sm:p-10">
-              <ApplyForm tone="dark" />
+              <ApplyForm tone="dark" options={applyOptions} />
             </div>
           </div>
         </div>
@@ -194,7 +201,7 @@ export default function CareersPage() {
             </p>
           </div>
           <div className="lg:col-span-7">
-            <EmployerForm />
+            <EmployerForm hiringSizes={options.hiringSizes} />
           </div>
         </div>
       </section>

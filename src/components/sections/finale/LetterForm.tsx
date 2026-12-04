@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import { submitForm } from "@/lib/submitForm";
 import { readConsultation, validateConsultation, type FieldErrors } from "@/lib/validation";
 
-const stages = ["planning to start", "recently launched", "operating and ready to grow", "exploring Dubai from abroad"];
+const defaultStages = ["planning to start", "recently launched", "operating and ready to grow", "exploring Dubai from abroad"];
 
 type Status = "idle" | "loading" | "sent" | "handoff" | "unconfigured" | "failed";
 
@@ -15,7 +15,7 @@ type Status = "idle" | "loading" | "sent" | "handoff" | "unconfigured" | "failed
  * It is saved through /api/forms when FORMS_WEBHOOK_URL is configured. If not, it hands over to the visitor's
  * email or WhatsApp when those are set in src/lib/site.ts — and otherwise says plainly that nothing was sent.
  */
-export function LetterForm({ areas }: { areas: string[] }) {
+export function LetterForm({ areas, stages = defaultStages }: { areas: string[]; stages?: string[] }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
 

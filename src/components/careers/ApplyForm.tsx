@@ -2,7 +2,6 @@
 
 import { useId, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
-import { brnStatuses, brokerJobs, experienceLevels, visaStatuses } from "@/data/brokerJobs";
 import { submitForm } from "@/lib/submitForm";
 import { readJobApplication, validateJobApplication, type FieldErrors } from "@/lib/validation";
 import { Field, Honeypot, failureCopy, useFieldStyles, type Tone } from "./fields";
@@ -13,21 +12,34 @@ type Status = "idle" | "loading" | "sent" | "not_configured" | "failed";
  * Broker application. Used inside a role's detail drawer (role fixed) and as the talent-pool form.
  * Success is shown only when /api/forms confirms the submission was stored.
  */
-export function ApplyForm({ role = "talent-pool", tone = "light", onDone }: { role?: string; tone?: Tone; onDone?: () => void }) {
+export type ApplyOptions = { roles: { id: string; title: string }[]; experienceLevels: string[]; brnStatuses: string[]; visaStatuses: string[] };
+
+export function ApplyForm({
+  role = "talent-pool",
+  tone = "light",
+  onDone,
+  options,
+}: {
+  role?: string;
+  tone?: Tone;
+  onDone?: () => void;
+  options: ApplyOptions;
+}) {
+  const { roles, experienceLevels, brnStatuses, visaStatuses } = options;
   const uid = useId().replace(/:/g, "");
   const p = `apply-${uid}-`;
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const { control, aria } = useFieldStyles(errors, tone, p);
   const dark = tone === "dark";
-  const job = brokerJobs.find((j) => j.id === role);
+  const job = roles.find((j) => j.id === role);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const raw = Object.fromEntries(new FormData(form));
     const data = readJobApplication(raw);
-    const found = validateJobApplication(data);
+    const found = validateJobApplication(data, { jobIds: roles.map((r) => r.id), experienceLevels, brnStatuses, visaStatuses });
     setErrors(found);
     if (Object.keys(found).length) {
       form.querySelector<HTMLElement>(`[name="${Object.keys(found)[0]}"]`)?.focus();
@@ -71,7 +83,7 @@ export function ApplyForm({ role = "talent-pool", tone = "light", onDone }: { ro
         <Field id={`${p}role`} label="Role" error={errors.role} tone={tone} className="sm:col-span-2">
           <select id={`${p}role`} name="role" defaultValue={role} className={select("role")} {...aria("role")}>
             <option value="talent-pool">Any suitable role (talent pool)</option>
-            {brokerJobs.map((j) => (
+            {roles.map((j) => (
               <option key={j.id} value={j.id}>
                 {j.title}
               </option>

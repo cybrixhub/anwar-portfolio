@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
-import { hiringSizes } from "@/data/brokerJobs";
 import { submitForm } from "@/lib/submitForm";
 import { readEmployerRequest, validateEmployerRequest, type FieldErrors } from "@/lib/validation";
 import { Field, Honeypot, failureCopy, useFieldStyles } from "./fields";
@@ -10,7 +9,7 @@ import { Field, Honeypot, failureCopy, useFieldStyles } from "./fields";
 type Status = "idle" | "loading" | "sent" | "not_configured" | "failed";
 
 /** Brokerages tell us which brokers they need. Success only when /api/forms confirms it was stored. */
-export function EmployerForm() {
+export function EmployerForm({ hiringSizes }: { hiringSizes: string[] }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const { control, aria } = useFieldStyles(errors, "light", "emp-");
@@ -20,7 +19,7 @@ export function EmployerForm() {
     const form = e.currentTarget;
     const raw = Object.fromEntries(new FormData(form));
     const data = readEmployerRequest(raw);
-    const found = validateEmployerRequest(data);
+    const found = validateEmployerRequest(data, hiringSizes);
     setErrors(found);
     if (Object.keys(found).length) {
       form.querySelector<HTMLElement>(`[name="${Object.keys(found)[0]}"]`)?.focus();

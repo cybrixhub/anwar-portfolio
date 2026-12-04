@@ -1,3 +1,4 @@
+import { getContent } from "@/lib/server/data";
 import { DubaiSkyline } from "@/components/visuals/RealEstateVisuals";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,7 +14,8 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
  * Text and photograph occupy separate zones on every breakpoint, so nothing ever sits on Abdullah's face.
  * Desktop: editorial column left, full-height portrait panel right. Mobile: portrait first, then the message.
  */
-export function Hero() {
+export async function Hero() {
+  const { hero } = await getContent();
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-forest text-bone">
       <div aria-hidden className="facade absolute inset-0 -z-10" />
@@ -45,23 +47,22 @@ export function Hero() {
         <div className="flex flex-col justify-center py-10 sm:py-14 lg:col-span-7 lg:py-20 lg:pr-10">
           <p className="label fade-up flex items-center gap-3 text-sage" style={d(100)}>
             <span aria-hidden className="h-px w-8 bg-sage" />
-            Real estate · Business setup · Dubai
+            {hero.eyebrow}
           </p>
 
           <h1 id="hero-title" className="serif mt-6 text-[clamp(2.9rem,11.5vw,7rem)] leading-[0.92] lg:text-[clamp(4rem,7vw,6.6rem)]">
             <span className="line-mask">
-              <span style={d(150)}>Real Estate</span>
+              <span style={d(150)}>{hero.line1}</span>
             </span>
             <span className="line-mask">
               <span className="italic text-copper-light" style={d(300)}>
-                Business Consultant
+                {hero.line2}
               </span>
             </span>
           </h1>
 
           <p className="fade-up mt-7 max-w-lg text-base leading-relaxed text-bone/85 sm:text-lg" style={d(600)}>
-            From real estate and company formation to office setup, marketing, recruitment and sales — get the specialists you need,
-            with one dedicated point of contact coordinating their work.
+            {hero.intro}
           </p>
 
           <div className="fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6" style={d(750)}>

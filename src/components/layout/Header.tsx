@@ -20,7 +20,7 @@ function isActive(pathname: string, href: string) {
  * Opaque ivory bar that sits above the page (never over photography), with page links,
  * a consultation CTA and an EXPLORE index that opens full screen.
  */
-export function Header() {
+export function Header({ tagline = site.tagline }: { tagline?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -43,7 +43,7 @@ export function Header() {
         <div className="frame flex h-16 items-center justify-between gap-4 lg:h-20">
           <Link href="/" onClick={close} className="group flex min-h-11 flex-col justify-center leading-none" aria-label={`${site.name}, home`}>
             <span className="serif whitespace-nowrap text-[clamp(1.3rem,6.6vw,1.55rem)] tracking-tight lg:text-[1.8rem]">Abdullah Anwar</span>
-            <span className="label mt-1 hidden whitespace-nowrap text-[0.69rem] text-ink-soft sm:block">Real Estate Business Consultant · Dubai</span>
+            <span className="label mt-1 hidden whitespace-nowrap text-[0.69rem] text-ink-soft sm:block">{tagline} · Dubai</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">
@@ -152,7 +152,7 @@ export function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                <p className="serif text-3xl leading-tight sm:text-4xl">{site.tagline}</p>
+                <p className="serif text-3xl leading-tight sm:text-4xl">{tagline}</p>
                 <p className="text-sm leading-relaxed text-bone/70">
                   One point of contact. The right specialists. Coordinated delivery.
                   <br />

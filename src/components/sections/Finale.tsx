@@ -2,12 +2,15 @@ import { InView } from "@/components/visuals/InView";
 import { SunsetSail } from "@/components/visuals/RealEstateVisuals";
 import { MagneticLink } from "@/components/animations/MagneticLink";
 import { WordsReveal } from "@/components/animations/WordsReveal";
-import { bookingHref, bookingIsExternal } from "@/lib/site";
+import { getContent } from "@/lib/server/data";
 import portrait from "../../../public/images/abdullah-portrait-smile.jpg";
 import { PortraitIris } from "./finale/PortraitIris";
 
 /** Homepage closing scene (PDF page 11). */
-export function Finale() {
+export async function Finale() {
+  const { bookingUrl } = (await getContent()).contact;
+  const bookingHref = bookingUrl || "/contact";
+  const bookingIsExternal = Boolean(bookingUrl);
   return (
     <section aria-labelledby="finale-title" className="relative overflow-hidden bg-forest py-14 text-bone sm:py-20 lg:py-24">
       <div aria-hidden className="facade absolute inset-0" />
