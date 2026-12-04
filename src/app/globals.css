@@ -200,6 +200,19 @@
     interpolate-size: allow-keywords;
   }
 
+  /* Careers: communities ticker */
+  .marquee {
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   /* Dubai line art (see components/visuals) */
   .sky-draw {
     stroke-dasharray: 1;
@@ -575,6 +588,7 @@
     .hero-unveil,
     .fade-up,
     .scroll-cue,
+    .marquee,
     .animate-light-sweep {
       animation: none !important;
     }

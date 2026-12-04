@@ -1,5 +1,9 @@
 import {
   readConsultation,
+  readEmployerRequest,
+  readJobApplication,
+  validateEmployerRequest,
+  validateJobApplication,
   readWebinarRegistration,
   validateConsultation,
   validateWebinarRegistration,
@@ -7,7 +11,7 @@ import {
 } from "@/lib/validation";
 
 /**
- * Integration-ready submission layer for the webinar registration and consultation forms.
+ * Integration-ready submission layer for the webinar registration, consultation and broker careers forms.
  *
  * CONFIGURATION (server environment variables):
  *   FORMS_WEBHOOK_URL     required — an HTTPS endpoint that stores submissions, e.g. a Google Apps Script
@@ -46,6 +50,14 @@ export async function POST(request: Request) {
   } else if (body.type === "consultation") {
     const d = readConsultation(input);
     errors = validateConsultation(d);
+    data = d;
+  } else if (body.type === "job_application") {
+    const d = readJobApplication(input);
+    errors = validateJobApplication(d);
+    data = d;
+  } else if (body.type === "broker_hiring") {
+    const d = readEmployerRequest(input);
+    errors = validateEmployerRequest(d);
     data = d;
   } else {
     return json(400, { ok: false, code: "bad_request" });

@@ -7,6 +7,7 @@ export const navigation: NavItem[] = [
   { label: "Services", href: "/services", note: "The full service catalogue" },
   { label: "How It Works", href: "/how-it-works", note: "Five simple steps" },
   { label: "Webinars", href: "/webinars", note: "Educational sessions" },
+  { label: "Careers", href: "/careers", note: "Broker jobs in Dubai" },
   { label: "FAQ", href: "/faq", note: "Straight answers" },
 ];
 

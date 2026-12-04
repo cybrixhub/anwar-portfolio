@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = "2026-11-26";
-  const pages = ["", "/about", "/services", "/how-it-works", "/webinars", "/faq", "/contact"];
+  const pages = ["", "/about", "/services", "/how-it-works", "/webinars", "/faq", "/careers", "/contact"];
   return [
     ...pages.map((p) => ({
       url: `${site.url}${p}`,

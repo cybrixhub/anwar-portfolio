@@ -6,7 +6,7 @@ export type SubmitResult =
   | { ok: false; code: "not_configured" | "delivery_failed" | "bad_request" | "network" };
 
 /** Client helper for /api/forms. Never reports success unless the server confirmed the submission was stored. */
-export async function submitForm(type: "webinar_registration" | "consultation", data: object, website = ""): Promise<SubmitResult> {
+export async function submitForm(type: "webinar_registration" | "consultation" | "job_application" | "broker_hiring", data: object, website = ""): Promise<SubmitResult> {
   try {
     const res = await fetch("/api/forms", {
       method: "POST",
