@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
 import { AdminNav } from "@/components/admin/AdminNav";
+import { AutoRefresh } from "@/components/admin/AutoRefresh";
 import { requireAdmin } from "@/lib/admin/auth";
 import { readSubmissions } from "@/lib/server/data";
 import { storageWritable } from "@/lib/server/store";
@@ -20,6 +21,7 @@ async function Panel({ children }: { children: React.ReactNode }) {
   };
   return (
     <>
+      <AutoRefresh />
       <AdminNav counts={counts} />
       <div className="lg:pl-72">
         <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
