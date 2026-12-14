@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { AutoRefresh } from "@/components/admin/AutoRefresh";
+import { attention } from "@/lib/club/overview";
 import { requireAdmin } from "@/lib/admin/auth";
 import { readSubmissions } from "@/lib/server/data";
 import { storageWritable } from "@/lib/server/store";
@@ -11,13 +12,14 @@ export const instant = false;
 
 async function Panel({ children }: { children: React.ReactNode }) {
   await requireAdmin();
-  const subs = await readSubmissions();
+  const [subs, club] = await Promise.all([readSubmissions(), attention()]);
   const fresh = (t: string) => subs.filter((s) => s.type === t && s.status === "new").length;
   const counts = {
     applications: fresh("job_application"),
     employers: fresh("broker_hiring"),
     consultations: fresh("consultation"),
     webinars: fresh("webinar_registration"),
+    ...club,
   };
   return (
     <>

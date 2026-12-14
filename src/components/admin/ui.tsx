@@ -3,7 +3,7 @@
 import { startTransition, useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
-import type { ActionState } from "@/app/admin/actions";
+import type { ActionState } from "@/lib/club/types";
 
 export const inputCls =
   "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-[15px] text-ink outline-none transition focus:border-copper focus:ring-2 focus:ring-copper/25 aria-[invalid=true]:border-[#a33a2b]";

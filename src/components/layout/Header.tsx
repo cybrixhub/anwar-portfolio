@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { ArrowUpRight } from "lucide-react";
-import { consultationLink, navigation } from "@/data/content";
+import { joinLink, navigation } from "@/data/content";
 import { site } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
@@ -18,9 +18,9 @@ function isActive(pathname: string, href: string) {
 
 /**
  * Opaque ivory bar that sits above the page (never over photography), with page links,
- * a consultation CTA and an EXPLORE index that opens full screen.
+ * sign-in, the membership CTA and an EXPLORE index that opens full screen.
  */
-export function Header({ tagline = site.tagline }: { tagline?: string }) {
+export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -41,13 +41,13 @@ export function Header({ tagline = site.tagline }: { tagline?: string }) {
     <>
       <header className="sticky top-0 z-50 border-b border-ink/12 bg-bone/95 text-ink backdrop-blur-md supports-[backdrop-filter]:bg-bone/88">
         <div className="frame flex h-16 items-center justify-between gap-4 lg:h-20">
-          <Link href="/" onClick={close} className="group flex min-h-11 flex-col justify-center leading-none" aria-label={`${site.name}, home`}>
-            <span className="serif whitespace-nowrap text-[clamp(1.3rem,6.6vw,1.55rem)] tracking-tight lg:text-[1.8rem]">Abdullah Anwar</span>
-            <span className="label mt-1 hidden whitespace-nowrap text-[0.69rem] text-ink-soft sm:block">{tagline} · Dubai</span>
+          <Link href="/" onClick={close} className="group flex min-h-11 flex-col justify-center leading-none" aria-label="The Brokers Club, home">
+            <span className="serif whitespace-nowrap text-[clamp(1.3rem,6.6vw,1.55rem)] tracking-tight lg:text-[1.8rem]">The Brokers Club</span>
+            <span className="mt-1 hidden whitespace-nowrap text-xs text-ink-soft sm:block">by {site.name}</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-6">
               {navigation.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -67,21 +67,23 @@ export function Header({ tagline = site.tagline }: { tagline?: string }) {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link href="/login" onClick={close} className="inline-flex min-h-11 items-center whitespace-nowrap px-1 min-[400px]:px-2 text-sm text-ink-soft hover:text-ink max-[359px]:hidden">
+              Sign in
+            </Link>
             <Link
-              href={consultationLink.href}
+              href={joinLink.href}
               onClick={close}
               className="hidden min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-sm font-medium text-bone transition-colors hover:bg-copper-deep md:inline-flex"
             >
-              {consultationLink.label}
-              <ArrowUpRight aria-hidden className="size-4" />
+              {joinLink.label}
             </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="explore-panel"
-              className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-ink/20 px-3 min-[360px]:gap-3 min-[360px]:px-4 transition-colors hover:border-ink"
+              className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-ink/20 px-3 min-[400px]:gap-3 min-[400px]:px-4 transition-colors hover:border-ink"
             >
               <span className="label text-[0.75rem] text-ink">{open ? "Close" : "Explore"}</span>
               <span aria-hidden className="relative block h-2.5 w-5">
@@ -152,19 +154,20 @@ export function Header({ tagline = site.tagline }: { tagline?: string }) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                <p className="serif text-3xl leading-tight sm:text-4xl">{tagline}</p>
+                <p className="serif text-3xl leading-tight sm:text-4xl">A private, verified club for UAE real estate brokers.</p>
                 <p className="text-sm leading-relaxed text-bone/70">
-                  One point of contact. The right specialists. Coordinated delivery.
-                  <br />
-                  {site.location}
+                  Founded by {site.name}. {site.location}.
                 </p>
                 <Link
-                  href={consultationLink.href}
+                  href={joinLink.href}
                   onClick={close}
                   className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-copper px-6 text-sm font-medium text-bone transition-colors hover:bg-copper-deep"
                 >
-                  {consultationLink.label}
+                  {joinLink.label}
                   <ArrowUpRight aria-hidden className="size-4" />
+                </Link>
+                <Link href="/login" onClick={close} className="inline-flex min-h-11 items-center self-start text-sm underline underline-offset-4">
+                  Sign in
                 </Link>
               </m.aside>
             </div>

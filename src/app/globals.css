@@ -594,3 +594,14 @@
     }
   }
 }
+
+/* Membership card: deep green stock with a copper edge and a soft sheen */
+.club-card {
+  container-type: inline-size;
+  background:
+    linear-gradient(115deg, rgb(207 150 119 / 0.16), transparent 34%),
+    linear-gradient(160deg, var(--color-forest-soft), var(--color-forest-deep) 70%);
+  box-shadow:
+    inset 0 0 0 1px rgb(207 150 119 / 0.45),
+    0 30px 60px -28px rgb(0 0 0 / 0.65);
+}

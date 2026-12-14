@@ -1,8 +1,7 @@
 import { InView } from "@/components/visuals/InView";
 import { CamelCaravan } from "@/components/visuals/DubaiScenes";
 import Link from "next/link";
-import { consultationLink, navigation } from "@/data/content";
-import { services } from "@/data/services";
+import { consultationLink, consultingPages, joinLink, navigation } from "@/data/content";
 import { webinars } from "@/data/webinars";
 import { site } from "@/lib/site";
 
@@ -24,24 +23,24 @@ export function Footer({ tagline = site.tagline, contact = site.contact }: { tag
       </InView>
       <div className="frame grid gap-12 pb-8 pt-14 sm:grid-cols-2 lg:grid-cols-12">
         <div className="sm:col-span-2 lg:col-span-4">
-          <p className="serif text-3xl leading-tight sm:text-4xl">{tagline}</p>
+          <p className="serif text-3xl leading-tight sm:text-4xl">The Brokers Club</p>
           <p className="mt-6 text-sm leading-relaxed text-bone/70">
-            One point of contact. The right specialists.
+            A private, verified professional club for UAE real estate brokers. Founded by {site.name}, {tagline.toLowerCase()}.
             <br />
             {site.location}
           </p>
           <Link
-            href={consultationLink.href}
+            href={joinLink.href}
             className="mt-8 inline-flex min-h-12 items-center rounded-full bg-copper px-6 text-sm font-medium text-bone transition-colors hover:bg-copper-deep"
           >
-            {consultationLink.label}
+            {joinLink.label}
           </Link>
         </div>
 
         <nav aria-label="Footer" className="lg:col-span-2">
-          <p className="label text-sage">Pages</p>
+          <p className="label text-sage">The club</p>
           <ul className="mt-3 text-sm text-bone/80">
-            {[...navigation, { label: "Consultation", href: consultationLink.href }].map((n) => (
+            {[...navigation.filter((n) => n.href !== "/consulting"), { label: "Privacy", href: "/privacy" }].map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="inline-flex min-h-11 items-center transition-colors hover:text-copper-light">
                   {n.label}
@@ -52,12 +51,26 @@ export function Footer({ tagline = site.tagline, contact = site.contact }: { tag
         </nav>
 
         <div className="lg:col-span-3">
-          <p className="label text-sage">Services</p>
+          <p className="label text-sage">Your account</p>
           <ul className="mt-3 text-sm text-bone/80">
-            {services.map((s) => (
-              <li key={s.id}>
-                <Link href={`/services#${s.id}`} className="inline-flex min-h-11 items-center transition-colors hover:text-copper-light">
-                  {s.title}
+            {[
+              { label: "Sign in", href: "/login" },
+              { label: "Become a member", href: "/join" },
+              { label: "Register a company", href: "/companies/join" },
+            ].map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="inline-flex min-h-11 items-center transition-colors hover:text-copper-light">
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="label mt-10 text-sage">Consulting</p>
+          <ul className="mt-3 text-sm text-bone/80">
+            {[...consultingPages, { label: consultationLink.label, href: consultationLink.href }].map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="inline-flex min-h-11 items-center transition-colors hover:text-copper-light">
+                  {n.label}
                 </Link>
               </li>
             ))}
@@ -93,14 +106,14 @@ export function Footer({ tagline = site.tagline, contact = site.contact }: { tag
       </div>
 
       <p aria-hidden className="serif select-none whitespace-nowrap px-3 text-[17.2vw] leading-[0.8] text-bone/[0.07]">
-        Abdullah Anwar
+        The Brokers Club
       </p>
 
       <div className="frame flex flex-col gap-2 border-t border-bone/10 py-6 text-xs text-bone/60 sm:flex-row sm:justify-between">
         <p>
           © {site.copyrightYear} {site.name}. All rights reserved.
         </p>
-        <p>Specialist services are delivered by independent providers and coordinated by {site.name}.</p>
+        <p>The club is independent and not part of DLD or RERA. Consulting services are delivered by independent providers.</p>
       </div>
     </footer>
   );

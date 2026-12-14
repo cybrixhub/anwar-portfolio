@@ -1,6 +1,8 @@
-# Abdullah Anwar — Real Estate Business Consultant
+# The Brokers Club by Abdullah Anwar
 
-Multi-page website built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion and Three.js.
+A private, verified club for UAE real estate brokers with hiring built in, plus Abdullah Anwar's consulting site. Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion and Three.js.
+
+Architecture, data model, access rules and deployment: [docs/BROKERS_CLUB.md](docs/BROKERS_CLUB.md).
 
 ## Run
 
@@ -12,18 +14,15 @@ npm run build && npm run start
 
 ## Pages
 
-`/` Home · `/about` · `/services` · `/how-it-works` · `/webinars` · `/webinars/[slug]` · `/webinars/[slug]/register` · `/faq` · `/contact` (consultation)
+- Club: `/` · `/membership` · `/for-companies` · `/careers` (Opportunities) · `/join` · `/companies/join` · `/login` · `/members/[slug]` · `/privacy`
+- Signed in: `/club` (members) · `/company` (companies) · `/admin` (club team)
+- Consulting: `/consulting` · `/about` · `/services` · `/how-it-works` · `/webinars` · `/faq` · `/contact`
 
 ## Before launch: configuration points
 
-**Form submissions (webinar registration + consultation)** — server environment variables, set in Vercel → Project → Settings → Environment Variables:
+**Server settings**: see `.env.example`. On Vercel, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` and a connected Upstash Redis are needed.
 
-| Variable | Effect |
-| --- | --- |
-| `FORMS_WEBHOOK_URL` | Required. HTTPS endpoint that stores submissions (Google Apps Script → Sheet, Make/Zapier webhook, CRM intake). Receives `{ type, submittedAt, data }` as JSON. |
-| `FORMS_WEBHOOK_SECRET` | Optional. Sent as `Authorization: Bearer <secret>` so the receiver can reject other callers. |
-
-Until `FORMS_WEBHOOK_URL` is set, `/api/forms` returns 503 and the forms tell visitors nothing was saved. Success is only shown when the webhook answers 2xx.
+**Guest forms** (webinar, consultation, broker application, brokerage request) are saved in the site's own store and appear in `/admin`. `FORMS_WEBHOOK_URL` is optional and receives a copy.
 
 **Webinar logistics** — `src/data/webinars.ts` → each webinar's `schedule` (date, time, duration, format, fee, seats, deadline). `null` shows "To be announced". Event structured data is emitted only once a date is set.
 
@@ -33,13 +32,13 @@ Until `FORMS_WEBHOOK_URL` is set, `/api/forms` returns 503 and the forms tell vi
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` (env) | Canonical URL, sitemap, robots, Open Graph, JSON-LD |
 | `contact.bookingUrl` | "Book Your Consultation" on the home finale opens this external booking page |
-| `contact.email` / `contact.whatsapp` | Footer and consultation page; also the hand-off route for the consultation letter if no webhook is configured |
+| `contact.email` / `contact.whatsapp` | Footer and consultation page |
 | `contact.phone` | Footer, consultation page, structured data |
 | `socials` | Footer and `sameAs` (verified profiles only) |
 
 ## Content
 
-- `src/data/content.ts`: navigation, home story, process steps, comparison table, FAQ (PDF pages 5, 6, 9), About chapters
+- `src/data/content.ts`: navigation, consulting story, process steps, comparison table, FAQ (PDF pages 5, 6, 9), About chapters
 - `src/data/services.ts`: the full PDF service catalogue in five departments, each with Abdullah's role vs specialists' role
 - `src/data/webinars.ts`: both webinars, their topics, audiences and configurable schedules
 - `src/data/journey.ts`: the 10-step "From Idea to Revenue" setup flow

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { cacheTag } from "next/cache";
 import { careerFaqs, brokerJobs, brnStatuses, dubaiAreas, experienceLevels, hiringSizes, visaStatuses, type BrokerJob } from "@/data/brokerJobs";
+import { clubFaqs } from "@/data/club";
 import { faqs } from "@/data/content";
 import { businessStages } from "@/data/webinarOptions";
 import { site } from "@/lib/site";
@@ -13,10 +14,14 @@ export type Faq = { q: string; a: string };
 export type SiteContent = {
   tagline: string;
   contact: { email: string; phone: string; whatsapp: string; bookingUrl: string };
+  /** Consulting page hero */
   hero: { eyebrow: string; line1: string; line2: string; intro: string };
+  /** Home page hero */
+  club: { line1: string; line2: string; intro: string };
   careersIntro: string;
   faqs: Faq[];
   careerFaqs: Faq[];
+  clubFaqs: Faq[];
 };
 
 export type FormOptions = {
@@ -60,10 +65,17 @@ export const defaultContent = (): SiteContent => ({
     intro:
       "From real estate and company formation to office setup, marketing, recruitment and sales — get the specialists you need, with one dedicated point of contact coordinating their work.",
   },
+  club: {
+    line1: "A private club for",
+    line2: "verified UAE brokers.",
+    intro:
+      "Every broker registration is checked by a person. Roles come from approved companies. With Discreet Mode, you can hear about your next move without your current employer knowing.",
+  },
   careersIntro:
     "Off-plan, secondary, leasing, commercial and prime roles with RERA-registered brokerages — matched through Abdullah's network of more than 500 real estate companies. Browse the roles, check your BRN path and apply in minutes.",
   faqs: faqs.map((f) => ({ q: f.q, a: f.a })),
   careerFaqs: careerFaqs.map((f) => ({ ...f })),
+  clubFaqs: clubFaqs.map((f) => ({ ...f })),
 });
 
 export const defaultFormOptions = (): FormOptions => ({
@@ -84,7 +96,7 @@ const seedJobs = (): Job[] =>
 export async function readContent(): Promise<SiteContent> {
   const d = defaultContent();
   const s = await readJson<Partial<SiteContent>>("content", () => ({}));
-  return { ...d, ...s, contact: { ...d.contact, ...s.contact }, hero: { ...d.hero, ...s.hero } };
+  return { ...d, ...s, contact: { ...d.contact, ...s.contact }, hero: { ...d.hero, ...s.hero }, club: { ...d.club, ...s.club } };
 }
 
 export async function readFormOptions(): Promise<FormOptions> {
@@ -108,12 +120,6 @@ export async function getFormOptions() {
   "use cache";
   cacheTag("form-options");
   return readFormOptions();
-}
-
-export async function getOpenJobs() {
-  "use cache";
-  cacheTag("jobs");
-  return (await readJobs()).filter((j) => j.status === "open");
 }
 
 /* ---------- Writes ---------- */

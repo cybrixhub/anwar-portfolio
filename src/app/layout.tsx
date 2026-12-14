@@ -18,13 +18,20 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const title = `${site.name} — Real Estate Business Consultant in Dubai`;
+const brand = "The Brokers Club";
+const title = `${brand}: private, verified network for UAE real estate brokers`;
+const description =
+  "A private professional club for verified real estate brokers in the UAE. Join as a founding member, use Discreet Mode and receive private offers from approved companies.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: `%s · ${site.name}` },
-  description: site.description,
+  title: { default: title, template: `%s · ${brand}` },
+  description,
   keywords: [
+    "real estate brokers club Dubai",
+    "verified real estate brokers UAE",
+    "hire real estate brokers Dubai",
+    "private broker jobs Dubai",
     "business consultant Dubai",
     "business setup Dubai",
     "real estate business consultant Dubai",
@@ -39,15 +46,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_AE",
     url: "/",
-    siteName: site.name,
+    siteName: brand,
     title,
-    description: site.description,
-    images: [{ url: "/images/abdullah-portrait-office.jpg", width: 1254, height: 1254, alt: `${site.name}, ${site.role} in Dubai` }],
+    description,
+    images: [{ url: "/images/abdullah-portrait-office.jpg", width: 1254, height: 1254, alt: `${site.name}, founder of The Brokers Club` }],
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: site.description,
+    description,
     images: ["/images/abdullah-portrait-office.jpg"],
   },
   robots: { index: true, follow: true },

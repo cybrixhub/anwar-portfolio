@@ -13,7 +13,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       >
         Skip to content
       </a>
-      <Header tagline={content.tagline} />
+      <Header />
       <main id="main">{children}</main>
       <Footer tagline={content.tagline} contact={content.contact} />
     </>

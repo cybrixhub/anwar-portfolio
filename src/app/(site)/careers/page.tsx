@@ -9,23 +9,25 @@ import { SectionTag } from "@/components/ui/SectionTag";
 import { BrnCard, HiringSkyline, OfferEnvelope, OpenDoor, TalentOrbit } from "@/components/visuals/CareerScenes";
 import { InView } from "@/components/visuals/InView";
 import { brokerPath, jobCategories } from "@/data/brokerJobs";
-import { getContent, getFormOptions, getOpenJobs } from "@/lib/server/data";
+import { getPublicOpportunities } from "@/lib/club/db";
+import { getContent, getFormOptions } from "@/lib/server/data";
 
 export const metadata: Metadata = {
-  title: "Real Estate Broker Jobs in Dubai",
+  title: "Opportunities for Real Estate Brokers in Dubai",
   description:
-    "Broker careers in Dubai: off-plan, secondary, leasing, commercial and prime roles with RERA-registered brokerages. Browse roles, check your BRN path and apply in minutes.",
+    "Open roles for real estate brokers in Dubai, from approved companies and The Brokers Club: off-plan, secondary, leasing, commercial and prime.",
   alternates: { canonical: "/careers" },
 };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default async function CareersPage() {
-  const [jobs, options, content] = await Promise.all([getOpenJobs(), getFormOptions(), getContent()]);
+  const [jobs, options, content] = await Promise.all([getPublicOpportunities(), getFormOptions(), getContent()]);
   const communities = options.areas;
   const careerFaqs = content.careerFaqs;
   const applyOptions = {
-    roles: jobs.map((j) => ({ id: j.id, title: j.title })),
+    // Company posts take applications from signed-in members, so the public form lists only the club's own roles
+    roles: jobs.filter((j) => !j.companyId).map((j) => ({ id: j.id, title: j.title })),
     experienceLevels: options.experienceLevels,
     brnStatuses: options.brnStatuses,
     visaStatuses: options.visaStatuses,
@@ -48,15 +50,15 @@ export default async function CareersPage() {
           <div className="lg:col-span-8">
             <p className="label fade-up flex items-center gap-3 text-sage" style={d(50)}>
               <span aria-hidden className="h-px w-8 bg-sage" />
-              Broker careers · Dubai
+              Opportunities · Dubai
             </p>
             <h1 id="careers-title" className="serif mt-6 text-[clamp(2.9rem,10vw,8rem)] leading-[0.9]">
               <span className="line-mask">
-                <span style={d(120)}>Real estate broker</span>
+                <span style={d(120)}>Opportunities for</span>
               </span>
               <span className="line-mask">
                 <span style={d(260)}>
-                  jobs in <em className="text-copper-light">Dubai.</em>
+                  brokers in <em className="text-copper-light">Dubai.</em>
                 </span>
               </span>
             </h1>

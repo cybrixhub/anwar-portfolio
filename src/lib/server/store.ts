@@ -136,3 +136,108 @@ export function deleteRecords(name: string, ids: string[]): Promise<void> {
     await writeFile(name, all.filter((r) => !ids.includes(r.id)));
   });
 }
+
+/** One record by id. */
+export async function getRecord<T extends Rec>(name: string, id: string): Promise<T | undefined> {
+  if (!id) return undefined;
+  if (redisEnabled()) {
+    const raw = await redis<string | null>(["HGET", KEY_PREFIX + name, id]);
+    return raw == null ? undefined : (JSON.parse(raw) as T);
+  }
+  return ((await readFile<T[]>(name)) ?? []).find((r) => r.id === id);
+}
+
+/** Insert only when the id is free. Atomic, so two requests can never both claim it. */
+export async function insertRecord<T extends Rec>(name: string, record: T): Promise<boolean> {
+  if (!storageWritable()) throw new StorageNotConfiguredError();
+  if (redisEnabled()) return (await redis<number>(["HSETNX", KEY_PREFIX + name, record.id, JSON.stringify(record)])) === 1;
+  return queued(name, async () => {
+    const all = (await readFile<T[]>(name)) ?? [];
+    if (all.some((r) => r.id === record.id)) return false;
+    await writeFile(name, [record, ...all]);
+    return true;
+  });
+}
+
+/* ---------- Values that expire (sessions, one-time links, rate limits) ---------- */
+
+type Temp = Record<string, { v: string; exp: number }>;
+const TEMP = "temp";
+const tempKey = (key: string) => `${KEY_PREFIX}t:${key}`;
+
+const changeTemp = <R>(change: (all: Temp) => R): Promise<R> =>
+  queued(TEMP, async () => {
+    const now = Date.now();
+    const all = Object.fromEntries(Object.entries((await readFile<Temp>(TEMP)) ?? {}).filter(([, x]) => x.exp > now));
+    const out = change(all);
+    await writeFile(TEMP, all);
+    return out;
+  });
+
+export async function setTemp(key: string, value: string, seconds: number): Promise<void> {
+  if (!storageWritable()) throw new StorageNotConfiguredError();
+  if (redisEnabled()) await redis(["SET", tempKey(key), value, "EX", seconds]);
+  else await changeTemp((all) => void (all[key] = { v: value, exp: Date.now() + seconds * 1000 }));
+}
+
+export async function getTemp(key: string): Promise<string | null> {
+  if (redisEnabled()) return redis<string | null>(["GET", tempKey(key)]);
+  const x = ((await readFile<Temp>(TEMP)) ?? {})[key];
+  return x && x.exp > Date.now() ? x.v : null;
+}
+
+/** Reads and removes in one step, so a one-time link works once. */
+export async function takeTemp(key: string): Promise<string | null> {
+  if (redisEnabled()) return redis<string | null>(["GETDEL", tempKey(key)]);
+  return changeTemp((all) => {
+    const v = all[key]?.v ?? null;
+    delete all[key];
+    return v;
+  });
+}
+
+/** Counts a hit and reports whether the limit for the window is exceeded. Shared by every server instance. */
+export async function overLimit(key: string, max: number, seconds: number): Promise<boolean> {
+  if (redisEnabled()) {
+    // The window is set before counting, so a counter is never left without an expiry
+    await redis(["SET", tempKey(`rl:${key}`), 0, "EX", seconds, "NX"]);
+    return (await redis<number>(["INCR", tempKey(`rl:${key}`)])) > max;
+  }
+  if (!storageWritable()) return false;
+  return changeTemp((all) => {
+    const k = `rl:${key}`;
+    const n = Number(all[k]?.v ?? 0) + 1;
+    all[k] = { v: String(n), exp: all[k]?.exp ?? Date.now() + seconds * 1000 };
+    return n > max;
+  });
+}
+
+export async function clearLimit(key: string): Promise<void> {
+  if (redisEnabled()) await redis(["DEL", tempKey(`rl:${key}`)]);
+  else if (storageWritable()) await changeTemp((all) => void delete all[`rl:${key}`]);
+}
+
+/* ---------- Append-only log, newest first ---------- */
+
+const LOG_MAX = 5000;
+
+export async function appendLog(name: string, entry: unknown): Promise<void> {
+  if (redisEnabled()) {
+    await redis(["LPUSH", KEY_PREFIX + name, JSON.stringify(entry)]);
+    await redis(["LTRIM", KEY_PREFIX + name, 0, LOG_MAX - 1]);
+    return;
+  }
+  await queued(name, async () => writeFile(name, [entry, ...((await readFile<unknown[]>(name)) ?? [])].slice(0, LOG_MAX)));
+}
+
+export async function readLog<T>(name: string, start: number, count: number): Promise<{ items: T[]; total: number }> {
+  if (redisEnabled()) {
+    const [rows, total] = await Promise.all([
+      redis<string[]>(["LRANGE", KEY_PREFIX + name, start, start + count - 1]),
+      redis<number>(["LLEN", KEY_PREFIX + name]),
+    ]);
+    return { items: rows.map((r) => JSON.parse(r) as T), total };
+  }
+  const all = (await readFile<T[]>(name)) ?? [];
+  return { items: all.slice(start, start + count), total: all.length };
+}

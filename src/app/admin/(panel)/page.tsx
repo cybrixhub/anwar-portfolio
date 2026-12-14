@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, FileText, HelpCircle, ListChecks, Plus } from "lucide-react";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { attention } from "@/lib/club/overview";
 import { requireAdmin } from "@/lib/admin/auth";
 import { inboxes, type InboxKey } from "@/lib/admin/inboxes";
 import { readJobs, readSubmissions } from "@/lib/server/data";
@@ -12,7 +13,7 @@ const fmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "
 
 export default async function Dashboard() {
   await requireAdmin();
-  const [subs, jobs] = await Promise.all([readSubmissions(), readJobs()]);
+  const [subs, jobs, club] = await Promise.all([readSubmissions(), readJobs(), attention()]);
   const open = jobs.filter((j) => j.status === "open");
   const openings = open.reduce((n, j) => n + (j.openings ?? 0), 0);
   const keys = Object.keys(inboxes) as InboxKey[];
@@ -24,15 +25,31 @@ export default async function Dashboard() {
       <PageHeader
         eyebrow="Overview"
         title="Dashboard"
-        description="New form queries, open roles and quick links to edit the website."
+        description="What needs a decision, new form queries and quick links to edit the website."
         action={
           <Link href="/admin/jobs/new" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-copper px-6 text-sm text-bone hover:bg-copper-deep">
-            <Plus aria-hidden className="size-4" /> Post a job
+            <Plus aria-hidden className="size-4" /> Add a curated role
           </Link>
         }
       />
 
-      <section aria-label="Form queries" className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <section aria-label="Waiting for a decision" className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {(
+          [
+            ["Members to review", club.members, "/admin/members?show=review"],
+            ["Companies to review", club.companies, "/admin/companies?status=pending"],
+            ["Posts to review", club.posts, "/admin/posts?review=pending"],
+            ["Package requests", club.packages, "/admin/packages?status=requested"],
+          ] as const
+        ).map(([label, n, href]) => (
+          <Link key={href} href={href} className={`rounded-3xl p-5 ring-1 ring-ink/10 transition hover:ring-copper sm:p-6 ${n ? "bg-forest text-bone" : "bg-bone"}`}>
+            <p className="serif text-5xl leading-none">{n}</p>
+            <p className={`mt-3 text-sm ${n ? "text-bone/80" : "text-ink-soft"}`}>{label}</p>
+          </Link>
+        ))}
+      </section>
+
+      <section aria-label="Form queries" className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {keys.map((k) => {
           const mine = subs.filter((s) => s.type === inboxes[k].type);
           const fresh = mine.filter((s) => s.status === "new").length;
@@ -80,7 +97,7 @@ export default async function Dashboard() {
 
         <section className="rounded-3xl bg-forest p-6 text-bone sm:p-8">
           <BriefcaseBusiness aria-hidden className="size-7 text-copper-light" />
-          <h2 className="serif mt-4 text-3xl">Careers</h2>
+          <h2 className="serif mt-4 text-3xl">Curated roles</h2>
           <dl className="mt-5 grid grid-cols-2 gap-4">
             <div>
               <dt className="text-xs uppercase tracking-[0.16em] text-bone/60">Open roles</dt>
@@ -92,7 +109,7 @@ export default async function Dashboard() {
             </div>
           </dl>
           <Link href="/admin/jobs" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-bone px-5 text-sm text-forest hover:bg-copper-light">
-            Manage jobs <ArrowRight aria-hidden className="size-4" />
+            Manage roles <ArrowRight aria-hidden className="size-4" />
           </Link>
         </section>
       </div>

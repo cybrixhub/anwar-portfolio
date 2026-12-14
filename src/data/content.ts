@@ -2,14 +2,23 @@
 export type NavItem = { label: string; href: string; note: string };
 
 export const navigation: NavItem[] = [
-  { label: "Home", href: "/", note: "Start here" },
-  { label: "About", href: "/about", note: "Meet Abdullah" },
-  { label: "Services", href: "/services", note: "The full service catalogue" },
-  { label: "How It Works", href: "/how-it-works", note: "Five simple steps" },
+  { label: "Membership", href: "/membership", note: "For verified brokers" },
+  { label: "Opportunities", href: "/careers", note: "Open broker roles" },
+  { label: "For Companies", href: "/for-companies", note: "Hire verified brokers" },
   { label: "Webinars", href: "/webinars", note: "Educational sessions" },
-  { label: "Careers", href: "/careers", note: "Broker jobs in Dubai" },
+  { label: "Consulting", href: "/consulting", note: "Business support in Dubai" },
+  { label: "About", href: "/about", note: "Meet Abdullah" },
   { label: "FAQ", href: "/faq", note: "Straight answers" },
 ];
+
+/** Consultancy pages, reached from /consulting and the footer */
+export const consultingPages: NavItem[] = [
+  { label: "Consulting", href: "/consulting", note: "Overview" },
+  { label: "Services", href: "/services", note: "The full service catalogue" },
+  { label: "How It Works", href: "/how-it-works", note: "Five simple steps" },
+];
+
+export const joinLink = { label: "Become a Founding Member", href: "/join" };
 
 export const consultationLink = { label: "Book a Consultation", href: "/contact" };
 
