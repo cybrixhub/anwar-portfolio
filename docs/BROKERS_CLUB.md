@@ -32,7 +32,9 @@ No consultancy route changed. The main navigation gained one item, "The Brokers 
 
 ## Data model
 
-Stored in the existing Upstash Redis database. Every key has the existing `aa:` prefix. Collections are Redis hashes: record id to JSON.
+Stored in the existing Upstash Redis database (Vercel Marketplace, connected to Production and Preview). The club does not use a second database: the site's forms, content and the club share it, and every club key starts with `aa:club-` so the club's data stays apart from the site's. Collections are Redis hashes: record id to JSON.
+
+**Why Redis, and what it does not do.** Redis was kept because it is the site's existing, persistent store (eviction off) and needs no new service. It is a key-value store: there are no SQL tables, foreign keys or database-level permissions. Records point to each other by id (`memberId`, `companyId`, `postId`), and `db.ts` keeps them consistent, for example deleting a member removes their applications and offers. The server holds one access token, so every permission rule is enforced in server code (see "Rules the server enforces"), never in the browser and never by hiding links.
 
 | Key | Record | Main fields |
 | --- | --- | --- |
@@ -83,10 +85,11 @@ Stored in the existing Upstash Redis database. Every key has the existing `aa:` 
 
 ## Deploying
 
-1. In Vercel, check that Redis is connected and set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` for Production.
-2. Merge to `main`. Vercel builds and deploys it.
-3. Sign in to `/admin`, open Club settings, and check registration, prices and the WhatsApp link.
-4. Register one labelled test member and one test company, run them through approval, then delete them in admin.
+1. In Vercel, check that Redis is connected and set `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` for Production. Until `ADMIN_PASSWORD` is set, `/admin` uses the fallback in the source code and the club stays closed.
+2. Preview deployments use the same Redis as Production. A pushed branch therefore reads and writes live data. To keep previews away from it, set the database's Allowed Environments to "Production environment only" in Vercel (previews then have no storage).
+3. Merge to `main`. Vercel builds and deploys it.
+4. Sign in to `/admin`, open Club settings, and check registration, prices and the WhatsApp link.
+5. Check persistence: register one labelled TEST member and one TEST company, run them through approval, and confirm the `aa:club-*` keys in the Upstash data browser. Redeploy, sign in again and confirm the records are still there. Then delete only the TEST records in admin.
 
 To go back, promote the previous deployment in Vercel. The old version ignores the new keys, so no data is lost.
 
