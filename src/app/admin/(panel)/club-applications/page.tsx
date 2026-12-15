@@ -19,7 +19,7 @@ export default async function AdminClubApplicationsPage({ searchParams }: PagePr
   const found = byNewest(all).filter((a) => (!status || a.status === status) && has(one(sp, "q"), a.title, a.companyName, byId.get(a.memberId)?.fullName ?? ""));
   const { items, page, pages } = paginate(found, sp);
   return (
-    <AdminPage title="Member applications" description="Sent by members after signing in. Applications from the public website form are under Guest applications.">
+    <AdminPage title="Member applications" description="Sent by members after signing in. Applications from the careers page form are under Job applications.">
       {() => (
         <>
           <Filters sp={sp} placeholder="Member, role or company" filters={[{ name: "status", label: "Status", all: "Any status", options: Object.entries(applicationLabels).map(([value, label]) => ({ value, label })) }]} />

@@ -11,24 +11,8 @@ export function ContentForm({ content }: { content: SiteContent }) {
   return (
     <form method="post" onSubmit={onSubmit} noValidate className="mt-8 space-y-6">
       <section className="rounded-3xl bg-bone p-5 ring-1 ring-ink/10 sm:p-8">
-        <h2 className="serif text-2xl">Home page</h2>
-        <p className="mt-1 text-sm text-ink-soft">The first thing visitors read about The Brokers Club.</p>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
-          <AdminField name="clubLine1" label="Title, line 1" error={e.clubLine1}>
-            <input id="f-clubLine1" name="clubLine1" defaultValue={content.club.line1} className={inputCls} {...inv("clubLine1")} />
-          </AdminField>
-          <AdminField name="clubLine2" label="Title, line 2 (italic)">
-            <input id="f-clubLine2" name="clubLine2" defaultValue={content.club.line2} className={inputCls} />
-          </AdminField>
-          <AdminField name="clubIntro" label="Intro paragraph" className="sm:col-span-2">
-            <textarea id="f-clubIntro" name="clubIntro" rows={3} defaultValue={content.club.intro} className={`${inputCls} resize-y`} />
-          </AdminField>
-        </div>
-      </section>
-
-      <section className="rounded-3xl bg-bone p-5 ring-1 ring-ink/10 sm:p-8">
-        <h2 className="serif text-2xl">Consulting page</h2>
-        <p className="mt-1 text-sm text-ink-soft">The opening of the consulting page.</p>
+        <h2 className="serif text-2xl">Home page hero</h2>
+        <p className="mt-1 text-sm text-ink-soft">The first thing visitors read on the home page.</p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <AdminField name="eyebrow" label="Small line above the title" className="sm:col-span-2">
             <input id="f-eyebrow" name="eyebrow" defaultValue={content.hero.eyebrow} className={inputCls} />
@@ -46,12 +30,28 @@ export function ContentForm({ content }: { content: SiteContent }) {
       </section>
 
       <section className="rounded-3xl bg-bone p-5 ring-1 ring-ink/10 sm:p-8">
-        <h2 className="serif text-2xl">Tagline and opportunities</h2>
+        <h2 className="serif text-2xl">The Brokers Club page</h2>
+        <p className="mt-1 text-sm text-ink-soft">The opening of /brokers-club.</p>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          <AdminField name="clubLine1" label="Title, line 1" error={e.clubLine1}>
+            <input id="f-clubLine1" name="clubLine1" defaultValue={content.club.line1} className={inputCls} {...inv("clubLine1")} />
+          </AdminField>
+          <AdminField name="clubLine2" label="Title, line 2 (italic)">
+            <input id="f-clubLine2" name="clubLine2" defaultValue={content.club.line2} className={inputCls} />
+          </AdminField>
+          <AdminField name="clubIntro" label="Intro paragraph" className="sm:col-span-2">
+            <textarea id="f-clubIntro" name="clubIntro" rows={3} defaultValue={content.club.intro} className={`${inputCls} resize-y`} />
+          </AdminField>
+        </div>
+      </section>
+
+      <section className="rounded-3xl bg-bone p-5 ring-1 ring-ink/10 sm:p-8">
+        <h2 className="serif text-2xl">Brand & careers</h2>
         <div className="mt-6 grid gap-5">
-          <AdminField name="tagline" label="Tagline" hint="Describes Abdullah in the footer." error={e.tagline}>
+          <AdminField name="tagline" label="Tagline" hint="Shown under the name in the header and footer." error={e.tagline}>
             <input id="f-tagline" name="tagline" defaultValue={content.tagline} className={inputCls} {...inv("tagline")} />
           </AdminField>
-          <AdminField name="careersIntro" label="Opportunities page intro">
+          <AdminField name="careersIntro" label="Careers page intro">
             <textarea id="f-careersIntro" name="careersIntro" rows={3} defaultValue={content.careersIntro} className={`${inputCls} resize-y`} />
           </AdminField>
         </div>

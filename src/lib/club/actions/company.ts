@@ -70,7 +70,7 @@ export async function savePost(_: ActionState, fd: FormData): Promise<ActionStat
     await posts.put(post);
     await audit(who(c), "post.created", data.title);
     updateTag("jobs");
-    redirect(`/company/posts/${post.id}?saved=1`);
+    redirect(`/brokers-club/company/posts/${post.id}?saved=1`);
   });
 }
 

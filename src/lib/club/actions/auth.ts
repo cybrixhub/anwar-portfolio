@@ -76,7 +76,7 @@ export async function registerMember(_: ActionState, fd: FormData): Promise<Acti
     await accounts.put(account);
     await audit(`Member ${fullName}`, "member.registered", `Member ${fullName}`);
     await startSession(account);
-    redirect("/club");
+    redirect("/brokers-club/dashboard");
   });
 }
 
@@ -126,7 +126,7 @@ export async function registerCompany(_: ActionState, fd: FormData): Promise<Act
     await accounts.put(account);
     await audit(`Company ${name}`, "company.registered", `Company ${name}`);
     await startSession(account);
-    redirect("/company");
+    redirect("/brokers-club/company");
   });
 }
 
@@ -149,13 +149,13 @@ export async function signIn(_: ActionState, fd: FormData): Promise<ActionState>
 
 export async function signOut() {
   await endSession();
-  redirect("/login");
+  redirect("/brokers-club/login");
 }
 
 export async function changePassword(_: ActionState, fd: FormData): Promise<ActionState> {
   return attempt(async () => {
     const account = await currentAccount();
-    if (!account) redirect("/login");
+    if (!account) redirect("/brokers-club/login");
     if (await overLimit(`pw:${account.id}`, 6, 900)) return problem(WAIT);
     const errors: Errors = {};
     if (!(await verifyPassword(String(fd.get("current") ?? "").slice(0, 200), account.passwordHash))) errors.current = "This isn't your current password.";
@@ -188,7 +188,7 @@ export async function resetPassword(_: ActionState, fd: FormData): Promise<Actio
 export async function closeAccount(_: ActionState, fd: FormData): Promise<ActionState> {
   return attempt(async () => {
     const account = await currentAccount();
-    if (!account) redirect("/login");
+    if (!account) redirect("/brokers-club/login");
     if (await overLimit(`pw:${account.id}`, 6, 900)) return problem(WAIT);
     if (!(await verifyPassword(String(fd.get("closePassword") ?? "").slice(0, 200), account.passwordHash)))
       return fail({ closePassword: "This isn't your current password." });
@@ -203,6 +203,6 @@ export async function closeAccount(_: ActionState, fd: FormData): Promise<Action
       updateTag("jobs");
     }
     await endSession();
-    redirect("/login?closed=1");
+    redirect("/brokers-club/login?closed=1");
   });
 }

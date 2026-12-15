@@ -10,14 +10,13 @@ import { getContent } from "@/lib/server/data";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Answers about The Brokers Club membership, verification and Discreet Mode, and about Abdullah Anwar's consulting in Dubai.",
+  description: "Straight answers about starting or growing a business in Dubai with Abdullah Anwar's coordinated consultancy.",
   alternates: { canonical: "/faq" },
 };
 
 /** Native <details> accordions: accessible, keyboard-friendly and zero JavaScript. */
 export default async function FaqPage() {
-  const { faqs: consulting, clubFaqs } = await getContent();
-  const faqs = [...clubFaqs, ...consulting];
+  const { faqs } = await getContent();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -35,10 +34,10 @@ export default async function FaqPage() {
         }
         title={
           <>
-            Questions about the club <em className="text-copper-deep">and consulting.</em>
+            Have questions about doing business <em className="text-copper-deep">in Dubai?</em>
           </>
         }
-        intro="How membership, verification and Discreet Mode work, followed by how Abdullah's consultancy works."
+        intro="Clear answers about how the consultancy works, what Abdullah does, and what no one can promise."
       />
 
       <section aria-label="Questions and answers" className="relative isolate overflow-hidden bg-bone py-12 sm:py-16">
@@ -50,10 +49,10 @@ export default async function FaqPage() {
             <div className="lg:sticky lg:top-32">
               <p className="label text-copper-deep">{faqs.length} questions</p>
               <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-                Can&apos;t find your answer? Send your question and the team will reply.
+                Can&apos;t find your answer? Ask it during a consultation — there&apos;s no obligation.
               </p>
               <Link href="/contact" className="label mt-6 inline-flex min-h-11 items-center border-b border-copper-deep text-copper-deep">
-                Contact the club
+                Book a consultation
               </Link>
             </div>
           </aside>

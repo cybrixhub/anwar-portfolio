@@ -24,7 +24,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps<"/admin
   const found = byNewest(all).filter((p) => (!review || p.review === review) && (!status || p.status === status) && has(one(sp, "q"), p.title, name.get(p.companyId) ?? "", p.areas));
   const { items, page, pages } = paginate(found, sp);
   return (
-    <AdminPage title="Hiring posts" description="Roles written by companies. Roles you write yourself are under Curated roles.">
+    <AdminPage title="Hiring posts" description="Roles written by companies. Roles you write yourself are under Careers > Jobs.">
       {() => (
         <>
           <Filters

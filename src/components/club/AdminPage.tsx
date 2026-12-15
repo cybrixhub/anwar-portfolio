@@ -6,7 +6,7 @@ import { clubLocked } from "@/lib/club/db";
 export function AdminPage({ title, description, children }: { title: string; description?: string; children: () => React.ReactNode }) {
   return (
     <>
-      <PageHeader eyebrow="The club" title={title} description={description} />
+      <PageHeader eyebrow="The Brokers Club" title={title} description={description} />
       {clubLocked() ? (
         <div className="mt-8">
           <Notice tone="bad" title="The club is closed until you set an admin password">

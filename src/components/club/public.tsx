@@ -3,7 +3,7 @@ import Image from "next/image";
 import { EyeOff, Minus, Plus } from "lucide-react";
 import { VerifiedMark } from "./ui";
 import type { Opportunity } from "@/lib/club/db";
-import { joinLink } from "@/data/content";
+const joinLink = { label: "Become a Founding Member", href: "/brokers-club/join" };
 import portrait from "../../../public/images/abdullah-portrait-desk.jpg";
 
 /* Sections shared by the club's public pages. */
@@ -80,7 +80,7 @@ export function RoleRows({ list }: { list: Opportunity[] }) {
     <ul className="divide-y divide-ink/12 border-y border-ink/12">
       {list.map((o) => (
         <li key={o.id}>
-          <a href={`/careers#role-${o.id}`} className="group grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[1.5fr_1fr] sm:items-baseline">
+          <a href={`/brokers-club/opportunities#role-${o.id}`} className="group grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[1.5fr_1fr] sm:items-baseline">
             <span className="serif text-2xl leading-tight group-hover:text-copper-deep sm:text-3xl">{o.title}</span>
             <span className="text-sm leading-relaxed text-ink-soft sm:text-right">
               {o.companyName || "Curated by the club"}
@@ -127,8 +127,8 @@ export function Founder() {
             <Link href="/about" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-copper-deep">
               Meet Abdullah
             </Link>
-            <Link href="/consulting" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-copper-deep">
-              Business consulting
+            <Link href="/" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-copper-deep">
+              Abdullah&apos;s consultancy
             </Link>
           </div>
         </div>
@@ -166,7 +166,7 @@ export function FinalCall() {
           <p className="leading-relaxed text-bone/80">Joining is free for brokers at launch, and you control who sees you from the first day.</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <JoinButton />
-            <Link href="/for-companies" className="inline-flex min-h-14 items-center justify-center rounded-full px-7 ring-1 ring-bone/30 hover:ring-bone">
+            <Link href="/brokers-club/companies" className="inline-flex min-h-14 items-center justify-center rounded-full px-7 ring-1 ring-bone/30 hover:ring-bone">
               For companies
             </Link>
           </div>

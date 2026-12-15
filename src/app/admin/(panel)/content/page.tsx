@@ -11,7 +11,7 @@ export default async function ContentPage() {
   const content = await readContent();
   return (
     <>
-      <PageHeader eyebrow="Website" title="Site content" description="Edit the home page, consulting page, opportunities intro and contact details." />
+      <PageHeader eyebrow="Website" title="Site content" description="Edit the home page hero, tagline, careers intro, The Brokers Club page and contact details." />
       <ContentForm content={content} />
     </>
   );

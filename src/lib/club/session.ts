@@ -45,7 +45,7 @@ export const currentAccount = cache(async (): Promise<Account | null> => {
   return account && String(account.sessionVersion) === version ? account : null;
 });
 
-export const homeFor = (role: Role) => (role === "member" ? "/club" : "/company");
+export const homeFor = (role: Role) => (role === "member" ? "/brokers-club/dashboard" : "/brokers-club/company");
 
 /** Where to go after signing in: the requested page when it is inside the account's own area, else its overview. */
 export const landing = (role: Role, next: string) => (next.startsWith(`${homeFor(role)}/`) && /^[\w\-/]+$/.test(next) ? next : homeFor(role));
@@ -53,19 +53,19 @@ export const landing = (role: Role, next: string) => (next.startsWith(`${homeFor
 /** Signed-in member of any status. Pages and actions decide separately what a pending member may do. */
 export async function requireMember(): Promise<Member> {
   const account = await currentAccount();
-  if (!account) redirect("/login");
-  if (account.role !== "member") redirect("/company");
+  if (!account) redirect("/brokers-club/login");
+  if (account.role !== "member") redirect("/brokers-club/company");
   const m = await members.get(account.id);
-  if (!m) redirect("/login");
+  if (!m) redirect("/brokers-club/login");
   return m;
 }
 
 export async function requireCompany(): Promise<Company> {
   const account = await currentAccount();
-  if (!account) redirect("/login");
-  if (account.role !== "company") redirect("/club");
+  if (!account) redirect("/brokers-club/login");
+  if (account.role !== "company") redirect("/brokers-club/dashboard");
   const c = await companies.get(account.id);
-  if (!c) redirect("/login");
+  if (!c) redirect("/brokers-club/login");
   return c;
 }
 

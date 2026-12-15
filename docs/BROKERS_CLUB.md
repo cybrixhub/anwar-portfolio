@@ -1,5 +1,7 @@
 # The Brokers Club
 
+The club is one section of Abdullah Anwar's website. The consultancy site (`/`, `/about`, `/services`, `/how-it-works`, `/webinars`, `/careers`, `/faq`, `/contact`) is unchanged; the club lives under `/brokers-club` with its own header, footer and look, and shares the one admin panel.
+
 A private club for UAE real estate brokers whose registration is checked by a person, with hiring built in.
 Brokers join free. Companies are the customers: they post roles, search verified brokers and send private offers.
 
@@ -9,12 +11,12 @@ This is phase 1. Online payment, email and later-phase features are designed for
 
 | Area | Who | Routes |
 | --- | --- | --- |
-| Public site | Everyone | `/`, `/membership`, `/for-companies`, `/careers`, `/join`, `/companies/join`, `/login`, `/reset/[token]`, `/members/[slug]`, `/privacy`, consulting pages |
-| Member area | Brokers | `/club`, `profile`, `verification`, `opportunities`, `applications`, `offers`, `privacy`, `account` |
-| Company area | Companies | `/company`, `profile`, `posts`, `applications`, `brokers`, `offers`, `packages`, `account` |
+| Club public pages | Everyone | `/brokers-club`, `/brokers-club/opportunities`, `/brokers-club/companies`, `/brokers-club/join`, `/brokers-club/companies/join`, `/brokers-club/login`, `/brokers-club/reset/[token]`, `/brokers-club/members/[slug]`, `/brokers-club/privacy` |
+| Member area | Brokers | `/brokers-club/dashboard`, `profile`, `verification`, `opportunities`, `applications`, `offers`, `privacy`, `account` |
+| Company area | Companies | `/brokers-club/company`, `profile`, `posts`, `applications`, `brokers`, `offers`, `packages`, `account` |
 | Admin panel | Club team | `/admin`: members, companies, hiring posts, curated roles, member applications, private offers, packages, reports, activity log, club settings, plus the existing form queries, content, FAQs and form fields |
 
-The old homepage moved to `/consulting`. No existing route was removed and the four guest forms still post to `/api/forms`.
+No consultancy route changed. The main navigation gained one item, "The Brokers Club". The four guest forms still post to `/api/forms`, and `/careers` keeps the site's own job board, separate from the club's opportunities. `robots.txt` keeps the signed-in areas, reset links and member profiles out of search.
 
 ## Code map
 

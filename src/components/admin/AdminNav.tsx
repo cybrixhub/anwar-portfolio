@@ -35,12 +35,11 @@ const groups = [
     items: [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard }],
   },
   {
-    label: "The club",
+    label: "The Brokers Club",
     items: [
       { href: "/admin/members", label: "Members", icon: BadgeCheck, count: "members" },
       { href: "/admin/companies", label: "Companies", icon: Building2, count: "companies" },
       { href: "/admin/posts", label: "Hiring posts", icon: BriefcaseBusiness, count: "posts" },
-      { href: "/admin/jobs", label: "Curated roles", icon: FileText },
       { href: "/admin/club-applications", label: "Member applications", icon: Send },
       { href: "/admin/offers", label: "Private offers", icon: Mail },
       { href: "/admin/packages", label: "Packages", icon: Package, count: "packages" },
@@ -50,9 +49,13 @@ const groups = [
     ],
   },
   {
+    label: "Careers",
+    items: [{ href: "/admin/jobs", label: "Jobs", icon: BriefcaseBusiness }],
+  },
+  {
     label: "Form queries",
     items: [
-      { href: "/admin/applications", label: "Guest applications", icon: UserRoundCheck, count: "applications" },
+      { href: "/admin/applications", label: "Job applications", icon: UserRoundCheck, count: "applications" },
       { href: "/admin/employers", label: "Brokerage requests", icon: Building2, count: "employers" },
       { href: "/admin/consultations", label: "Consultations", icon: MessageSquareText, count: "consultations" },
       { href: "/admin/webinars", label: "Webinar sign-ups", icon: CalendarCheck, count: "webinars" },

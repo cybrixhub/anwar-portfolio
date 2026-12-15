@@ -14,9 +14,9 @@ export type Faq = { q: string; a: string };
 export type SiteContent = {
   tagline: string;
   contact: { email: string; phone: string; whatsapp: string; bookingUrl: string };
-  /** Consulting page hero */
-  hero: { eyebrow: string; line1: string; line2: string; intro: string };
   /** Home page hero */
+  hero: { eyebrow: string; line1: string; line2: string; intro: string };
+  /** The Brokers Club landing hero */
   club: { line1: string; line2: string; intro: string };
   careersIntro: string;
   faqs: Faq[];
@@ -120,6 +120,12 @@ export async function getFormOptions() {
   "use cache";
   cacheTag("form-options");
   return readFormOptions();
+}
+
+export async function getOpenJobs() {
+  "use cache";
+  cacheTag("jobs");
+  return (await readJobs()).filter((j) => j.status === "open");
 }
 
 /* ---------- Writes ---------- */

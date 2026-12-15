@@ -66,9 +66,9 @@ export function FaqEditor({ clubFaqs, faqs, careerFaqs }: { clubFaqs: Faq[]; faq
       <input type="hidden" name="clubFaqs" value={strip(club)} />
       <input type="hidden" name="faqs" value={strip(site)} />
       <input type="hidden" name="careerFaqs" value={strip(careers)} />
-      <FaqList title="Club FAQ" description="Shown on the membership page and first on the FAQ page." rows={club} setRows={setClub} />
-      <FaqList title="Consulting FAQ" description="Shown on the FAQ page." rows={site} setRows={setSite} />
-      <FaqList title="Opportunities FAQ" description="Shown at the bottom of the opportunities page." rows={careers} setRows={setCareers} />
+      <FaqList title="Website FAQ" description="Shown on the FAQ page." rows={site} setRows={setSite} />
+      <FaqList title="Careers FAQ" description="Shown at the bottom of the careers page." rows={careers} setRows={setCareers} />
+      <FaqList title="The Brokers Club FAQ" description="Shown on the /brokers-club page." rows={club} setRows={setClub} />
       <SaveBar pending={pending} state={state} label="Save FAQs" />
     </form>
   );

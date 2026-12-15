@@ -1,8 +1,8 @@
-# The Brokers Club by Abdullah Anwar
+# Abdullah Anwar — Real Estate Business Consultant
 
-A private, verified club for UAE real estate brokers with hiring built in, plus Abdullah Anwar's consulting site. Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion and Three.js.
+Abdullah Anwar's consultancy website, with The Brokers Club as a separate section under `/brokers-club`. Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion and Three.js.
 
-Architecture, data model, access rules and deployment: [docs/BROKERS_CLUB.md](docs/BROKERS_CLUB.md).
+The Brokers Club (architecture, data model, access rules and deployment): [docs/BROKERS_CLUB.md](docs/BROKERS_CLUB.md).
 
 ## Run
 
@@ -14,9 +14,9 @@ npm run build && npm run start
 
 ## Pages
 
-- Club: `/` · `/membership` · `/for-companies` · `/careers` (Opportunities) · `/join` · `/companies/join` · `/login` · `/members/[slug]` · `/privacy`
-- Signed in: `/club` (members) · `/company` (companies) · `/admin` (club team)
-- Consulting: `/consulting` · `/about` · `/services` · `/how-it-works` · `/webinars` · `/faq` · `/contact`
+- Consultancy: `/` Home · `/about` · `/services` · `/how-it-works` · `/webinars` · `/webinars/[slug]` · `/webinars/[slug]/register` · `/careers` · `/faq` · `/contact` (consultation)
+- The Brokers Club: `/brokers-club` · `/brokers-club/opportunities` · `/brokers-club/companies` · `/brokers-club/join` · `/brokers-club/companies/join` · `/brokers-club/login` · `/brokers-club/members/[slug]` · `/brokers-club/privacy`
+- Signed in: `/brokers-club/dashboard` (members) · `/brokers-club/company` (companies) · `/admin` (site and club team)
 
 ## Before launch: configuration points
 

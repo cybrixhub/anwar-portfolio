@@ -24,12 +24,12 @@ export default function LoginPage() {
             <path d="M32 10v8M24 40h16" stroke="#f7f5ef" strokeWidth="4" strokeLinecap="round" />
           </svg>
           <div>
-            <p className="serif text-2xl leading-none">The Brokers Club</p>
+            <p className="serif text-2xl leading-none">Abdullah Anwar</p>
             <p className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-soft">Admin panel</p>
           </div>
         </div>
         <h1 className="serif mt-8 text-4xl leading-tight">Sign in</h1>
-        <p className="mt-2 text-sm text-ink-soft">Manage members, companies, opportunities and site content.</p>
+        <p className="mt-2 text-sm text-ink-soft">Manage jobs, form submissions and site content.</p>
         <LoginForm />
       </div>
     </div>

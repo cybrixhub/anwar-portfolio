@@ -96,7 +96,7 @@ export async function makeResetLink(_: ActionState, fd: FormData): Promise<Actio
     if (!a) return problem("We couldn't find this account.");
     const token = await createResetToken(a.id);
     await audit(ADMIN, "account.reset_link_created", a.email);
-    return done(`/reset/${token}`);
+    return done(`/brokers-club/reset/${token}`);
   });
 }
 

@@ -24,7 +24,7 @@ export function Shell({ who, items, children }: { who: string; items: Item[]; ch
     <div className="min-h-dvh bg-limestone text-ink">
       <header className="bg-forest text-bone">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 pt-5 sm:px-8">
-          <Link href="/" className="serif py-2 text-2xl leading-none">
+          <Link href="/brokers-club" className="serif py-2 text-2xl leading-none">
             The Brokers Club
           </Link>
           <div className="flex min-w-0 items-center gap-4 text-sm">

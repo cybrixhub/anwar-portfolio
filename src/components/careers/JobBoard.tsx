@@ -22,10 +22,10 @@ import {
   X,
 } from "lucide-react";
 import { jobCategories } from "@/data/brokerJobs";
-import type { Opportunity } from "@/lib/club/db";
+import type { Job } from "@/lib/server/data";
 import { ApplyForm, type ApplyOptions } from "./ApplyForm";
 
-type BrokerJob = Opportunity;
+type BrokerJob = Job;
 
 const icons: Record<string, React.ComponentType<{ className?: string }>> = {
   offplan: Building2,
@@ -52,7 +52,7 @@ function readSaved(): string[] {
 }
 
 /** Searchable, filterable board of broker roles with a detail drawer and an application form per role. */
-export function JobBoard({ jobs: brokerJobs, areas, options }: { jobs: Opportunity[]; areas: string[]; options: ApplyOptions }) {
+export function JobBoard({ jobs: brokerJobs, areas, options }: { jobs: Job[]; areas: string[]; options: ApplyOptions }) {
   const { experienceLevels } = options;
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -99,7 +99,7 @@ export function JobBoard({ jobs: brokerJobs, areas, options }: { jobs: Opportuni
       if (brn === "no-brn" && j.brn === "BRN required") return false;
       if (savedOnly && !saved.includes(j.id)) return false;
       if (!q) return true;
-      return [j.title, j.companyName, j.summary, catLabel(j.category), ...j.areas, ...j.languages].join(" ").toLowerCase().includes(q);
+      return [j.title, j.summary, catLabel(j.category), ...j.areas, ...j.languages].join(" ").toLowerCase().includes(q);
     });
   }, [brokerJobs, query, category, area, experience, brn, savedOnly, saved]);
 
@@ -297,13 +297,11 @@ function JobCard({ job, saved, onSave, onOpen }: { job: BrokerJob; saved: boolea
           {job.title}
         </button>
       </h3>
-      {job.companyName && <p className="mt-2 text-sm text-ink">{job.companyName}</p>}
       <p className="mt-3 flex items-start gap-2 text-sm text-ink-soft">
         <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-copper-deep" /> {job.areas.join(" · ")}
       </p>
       <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-ink-soft">{job.summary}</p>
       <div className="mt-6 flex flex-wrap gap-2">
-        {job.featured && <Chip accent>Featured</Chip>}
         {job.openings ? <Chip accent>{job.openings === 1 ? "1 opening" : `${job.openings} openings`}</Chip> : null}
         <Chip>{job.experience}</Chip>
         <Chip>{job.package}</Chip>
@@ -423,7 +421,6 @@ function JobDrawer({
                 <h2 id="drawer-title" className="serif text-[clamp(2.4rem,6vw,3.6rem)] leading-[0.98] text-ink">
                   {job.title}
                 </h2>
-                {job.companyName && <p className="mt-3 text-lg text-ink">{job.companyName}</p>}
                 <p className="mt-4 flex items-start gap-2 text-sm text-ink-soft">
                   <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-copper-deep" /> {job.areas.join(" · ")}
                 </p>
@@ -471,39 +468,16 @@ function JobDrawer({
                   <span className="font-medium text-ink">Languages:</span> {job.languages.join(" · ")}
                 </p>
                 <p className="mt-3 border-l-2 border-copper bg-limestone p-4 text-xs leading-relaxed text-ink-soft">
-                  {job.companyId
-                    ? "Posted by a company the club has approved. The company confirms the exact package, commission split and start date."
-                    : "This is a role profile from brokerages in Abdullah's real estate network. The exact package, commission split and start date are confirmed by the hiring brokerage at interview."}
+                  This is a role profile from brokerages in Abdullah&apos;s real estate network. The exact package, commission
+                  split and start date are confirmed by the hiring brokerage at interview.
                 </p>
 
                 <div className="mt-12 border-t border-ink/12 pt-10">
-                  {job.companyId ? (
-                    <>
-                      <h3 className="serif text-3xl text-ink sm:text-4xl">Apply as a member</h3>
-                      <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
-                        This company hires through the club. Approved members apply with their profile, and their details go only to this company.
-                      </p>
-                      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                        <a href="/join" className="inline-flex min-h-12 items-center justify-center rounded-full bg-forest px-7 text-sm font-medium text-bone hover:bg-copper-deep">
-                          Become a member
-                        </a>
-                        <a
-                          href={`/login?next=/club/opportunities/${job.id}`}
-                          className="inline-flex min-h-12 items-center justify-center rounded-full border border-ink/25 px-7 text-sm hover:border-ink"
-                        >
-                          Sign in and apply
-                        </a>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <h3 className="serif text-3xl text-ink sm:text-4xl">Apply for this role</h3>
-                      <p className="mt-2 text-sm text-ink-soft">Takes about two minutes. All fields are required unless marked optional.</p>
-                      <div className="mt-8">
-                        <ApplyForm key={job.id} role={job.id} onDone={onClose} options={options} />
-                      </div>
-                    </>
-                  )}
+                  <h3 className="serif text-3xl text-ink sm:text-4xl">Apply for this role</h3>
+                  <p className="mt-2 text-sm text-ink-soft">Takes about two minutes. All fields are required unless marked optional.</p>
+                  <div className="mt-8">
+                    <ApplyForm key={job.id} role={job.id} onDone={onClose} options={options} />
+                  </div>
                 </div>
               </m.div>
             </div>
