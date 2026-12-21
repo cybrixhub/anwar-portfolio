@@ -55,17 +55,20 @@ function FaqList({ title, description, rows, setRows }: { title: string; descrip
   );
 }
 
-export function FaqEditor({ faqs, careerFaqs }: { faqs: Faq[]; careerFaqs: Faq[] }) {
+export function FaqEditor({ clubFaqs, faqs, careerFaqs }: { clubFaqs: Faq[]; faqs: Faq[]; careerFaqs: Faq[] }) {
   const { state, onSubmit, pending } = useAdminForm(saveFaqs);
+  const [club, setClub] = useState(() => withKeys(clubFaqs));
   const [site, setSite] = useState(() => withKeys(faqs));
   const [careers, setCareers] = useState(() => withKeys(careerFaqs));
   const strip = (rows: Row[]) => JSON.stringify(rows.map(({ q, a }) => ({ q, a })));
   return (
     <form method="post" onSubmit={onSubmit} className="mt-8 space-y-6">
+      <input type="hidden" name="clubFaqs" value={strip(club)} />
       <input type="hidden" name="faqs" value={strip(site)} />
       <input type="hidden" name="careerFaqs" value={strip(careers)} />
       <FaqList title="Website FAQ" description="Shown on the FAQ page." rows={site} setRows={setSite} />
       <FaqList title="Careers FAQ" description="Shown at the bottom of the careers page." rows={careers} setRows={setCareers} />
+      <FaqList title="The Brokers Club FAQ" description="Shown on the /brokers-club page." rows={club} setRows={setClub} />
       <SaveBar pending={pending} state={state} label="Save FAQs" />
     </form>
   );

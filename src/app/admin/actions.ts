@@ -4,7 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { refresh, updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/admin/auth";
-import { SESSION_COOKIE, checkCredentials, clearFailures, createSessionToken, loginBlocked, noteFailure, sessionCookieOptions } from "@/lib/admin/token";
+import { SESSION_COOKIE, checkCredentials, createSessionToken, sessionCookieOptions } from "@/lib/admin/token";
 import {
   readContent,
   readFormOptions,
@@ -17,9 +17,10 @@ import {
   type Job,
   type SubmissionStatus,
 } from "@/lib/server/data";
-import { StorageNotConfiguredError } from "@/lib/server/store";
+import type { ActionState } from "@/lib/club/types";
+import { StorageNotConfiguredError, clearLimit, overLimit } from "@/lib/server/store";
 
-export type ActionState = { ok?: boolean; message?: string; errors?: Record<string, string> } | undefined;
+export type { ActionState } from "@/lib/club/types";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const lines = (v: string) =>
@@ -43,13 +44,12 @@ async function persist(save: () => Promise<unknown>): Promise<ActionState | null
 
 export async function login(_: ActionState, fd: FormData): Promise<ActionState> {
   const h = await headers();
-  const key = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";
-  if (loginBlocked(key)) return { ok: false, message: "Too many attempts. Please wait 15 minutes and try again." };
+  const key = `admin:${(h.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local"}`;
+  if (await overLimit(key, 6, 900)) return { ok: false, message: "Too many attempts. Please wait 15 minutes and try again." };
   if (!checkCredentials(str(fd, "email"), String(fd.get("password") ?? ""))) {
-    noteFailure(key);
     return { ok: false, message: "Email or password is incorrect." };
   }
-  clearFailures(key);
+  await clearLimit(key);
   (await cookies()).set(SESSION_COOKIE, await createSessionToken(), sessionCookieOptions);
   redirect("/admin");
 }
@@ -167,6 +167,7 @@ export async function saveSiteContent(_: ActionState, fd: FormData): Promise<Act
   const bookingUrl = str(fd, "bookingUrl");
   const whatsapp = str(fd, "whatsapp").replace(/[^\d]/g, "");
   if (str(fd, "tagline").length < 3) errors.tagline = "Enter a tagline.";
+  if (str(fd, "clubLine1").length < 2) errors.clubLine1 = "Enter the first title line.";
   if (str(fd, "line1").length < 2) errors.line1 = "Enter the first title line.";
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "Enter a valid email or leave empty.";
   if (bookingUrl && !/^https:\/\/\S+\.\S+/.test(bookingUrl)) errors.bookingUrl = "Use a full https:// link or leave empty.";
@@ -175,6 +176,7 @@ export async function saveSiteContent(_: ActionState, fd: FormData): Promise<Act
     ...current,
     tagline: str(fd, "tagline"),
     hero: { eyebrow: str(fd, "eyebrow"), line1: str(fd, "line1"), line2: str(fd, "line2"), intro: str(fd, "intro") },
+    club: { line1: str(fd, "clubLine1"), line2: str(fd, "clubLine2"), intro: str(fd, "clubIntro") },
     careersIntro: str(fd, "careersIntro"),
     contact: { email, phone: str(fd, "phone"), whatsapp, bookingUrl },
   }));
@@ -201,8 +203,9 @@ export async function saveFaqs(_: ActionState, fd: FormData): Promise<ActionStat
   const current = await readContent();
   const faqs = parseFaqs(str(fd, "faqs"));
   const careerFaqs = parseFaqs(str(fd, "careerFaqs"));
-  if (!faqs.length || !careerFaqs.length) return { ok: false, message: "Each list needs at least one question with an answer." };
-  const failed = await persist(() => saveContent({ ...current, faqs, careerFaqs }));
+  const clubFaqs = parseFaqs(str(fd, "clubFaqs"));
+  if (!faqs.length || !careerFaqs.length || !clubFaqs.length) return { ok: false, message: "Each list needs at least one question with an answer." };
+  const failed = await persist(() => saveContent({ ...current, faqs, careerFaqs, clubFaqs }));
   if (failed) return failed;
   updateTag("content");
   return { ok: true, message: "FAQs saved." };

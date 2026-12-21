@@ -8,11 +8,11 @@ export const metadata: Metadata = { title: "FAQs" };
 
 export default async function FaqsPage() {
   await requireAdmin();
-  const { faqs, careerFaqs } = await readContent();
+  const { faqs, careerFaqs, clubFaqs } = await readContent();
   return (
     <>
       <PageHeader eyebrow="Website" title="FAQs" description="Add, edit, reorder or remove questions." />
-      <FaqEditor faqs={faqs} careerFaqs={careerFaqs} />
+      <FaqEditor clubFaqs={clubFaqs} faqs={faqs} careerFaqs={careerFaqs} />
     </>
   );
 }

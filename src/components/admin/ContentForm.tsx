@@ -30,6 +30,22 @@ export function ContentForm({ content }: { content: SiteContent }) {
       </section>
 
       <section className="rounded-3xl bg-bone p-5 ring-1 ring-ink/10 sm:p-8">
+        <h2 className="serif text-2xl">The Brokers Club page</h2>
+        <p className="mt-1 text-sm text-ink-soft">The opening of /brokers-club.</p>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          <AdminField name="clubLine1" label="Title, line 1" error={e.clubLine1}>
+            <input id="f-clubLine1" name="clubLine1" defaultValue={content.club.line1} className={inputCls} {...inv("clubLine1")} />
+          </AdminField>
+          <AdminField name="clubLine2" label="Title, line 2 (italic)">
+            <input id="f-clubLine2" name="clubLine2" defaultValue={content.club.line2} className={inputCls} />
+          </AdminField>
+          <AdminField name="clubIntro" label="Intro paragraph" className="sm:col-span-2">
+            <textarea id="f-clubIntro" name="clubIntro" rows={3} defaultValue={content.club.intro} className={`${inputCls} resize-y`} />
+          </AdminField>
+        </div>
+      </section>
+
+      <section className="rounded-3xl bg-bone p-5 ring-1 ring-ink/10 sm:p-8">
         <h2 className="serif text-2xl">Brand & careers</h2>
         <div className="mt-6 grid gap-5">
           <AdminField name="tagline" label="Tagline" hint="Shown under the name in the header and footer." error={e.tagline}>

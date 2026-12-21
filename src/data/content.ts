@@ -8,6 +8,7 @@ export const navigation: NavItem[] = [
   { label: "How It Works", href: "/how-it-works", note: "Five simple steps" },
   { label: "Webinars", href: "/webinars", note: "Educational sessions" },
   { label: "Careers", href: "/careers", note: "Broker jobs in Dubai" },
+  { label: "The Brokers Club", href: "/brokers-club", note: "Private club for verified brokers" },
   { label: "FAQ", href: "/faq", note: "Straight answers" },
 ];
 

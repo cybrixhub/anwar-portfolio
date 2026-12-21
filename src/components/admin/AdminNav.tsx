@@ -5,27 +5,48 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BriefcaseBusiness,
+  BadgeCheck,
   Building2,
   CalendarCheck,
+  ChartNoAxesColumn,
   ExternalLink,
   FileText,
   HelpCircle,
+  History,
   LayoutDashboard,
   ListChecks,
   LogOut,
   Menu,
+  Mail,
   MessageSquareText,
+  Package,
+  Send,
+  Settings,
   UserRoundCheck,
   X,
 } from "lucide-react";
 import { logout } from "@/app/admin/actions";
 
-type Counts = Record<"applications" | "employers" | "consultations" | "webinars", number>;
+type Counts = Record<"applications" | "employers" | "consultations" | "webinars" | "members" | "companies" | "posts" | "packages", number>;
 
 const groups = [
   {
     label: "Overview",
     items: [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard }],
+  },
+  {
+    label: "The Brokers Club",
+    items: [
+      { href: "/admin/members", label: "Members", icon: BadgeCheck, count: "members" },
+      { href: "/admin/companies", label: "Companies", icon: Building2, count: "companies" },
+      { href: "/admin/posts", label: "Hiring posts", icon: BriefcaseBusiness, count: "posts" },
+      { href: "/admin/club-applications", label: "Member applications", icon: Send },
+      { href: "/admin/offers", label: "Private offers", icon: Mail },
+      { href: "/admin/packages", label: "Packages", icon: Package, count: "packages" },
+      { href: "/admin/reports", label: "Reports", icon: ChartNoAxesColumn },
+      { href: "/admin/activity", label: "Activity log", icon: History },
+      { href: "/admin/club-settings", label: "Club settings", icon: Settings },
+    ],
   },
   {
     label: "Careers",
@@ -69,7 +90,7 @@ export function AdminNav({ counts }: { counts: Counts }) {
           </svg>
         </span>
         <div>
-          <p className="serif text-xl leading-none text-bone">Abdullah Anwar</p>
+          <p className="serif text-xl leading-none text-bone">The Brokers Club</p>
           <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-bone/55">Admin panel</p>
         </div>
       </div>

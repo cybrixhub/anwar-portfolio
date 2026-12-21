@@ -47,15 +47,15 @@ export function Header({ tagline = site.tagline }: { tagline?: string }) {
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-4 2xl:gap-7">
               {navigation.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <li key={item.href}>
+                  <li key={item.href} className={item.href === "/" ? "hidden 2xl:block" : undefined}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative py-2 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:bg-copper after:transition-transform after:duration-500 ${
+                      className={`relative whitespace-nowrap py-2 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:bg-copper after:transition-transform after:duration-500 ${
                         active ? "font-medium text-ink after:scale-x-100" : "text-ink-soft after:scale-x-0 hover:text-ink hover:after:scale-x-100"
                       }`}
                     >

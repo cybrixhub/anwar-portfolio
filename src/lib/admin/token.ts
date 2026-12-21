@@ -16,6 +16,9 @@ const SESSION_DAYS = 7;
 const adminEmail = () => (process.env.ADMIN_EMAIL || "admin@gmail.com").trim().toLowerCase();
 const adminPassword = () => process.env.ADMIN_PASSWORD || "admin12345";
 
+/** The built-in fallback is readable in the source code, so it must not protect a live site. */
+export const usingDefaultPassword = () => !process.env.ADMIN_PASSWORD;
+
 function secret(): string {
   const configured = process.env.ADMIN_SESSION_SECRET?.trim();
   if (configured) return configured;
@@ -61,16 +64,3 @@ export const sessionCookieOptions = {
   path: "/",
   maxAge: SESSION_DAYS * 86400,
 };
-
-/* Login throttle: 5 failed attempts per address per 15 minutes */
-const attempts = new Map<string, { n: number; until: number }>();
-export function loginBlocked(key: string) {
-  const a = attempts.get(key);
-  return Boolean(a && a.n >= 5 && a.until > Date.now());
-}
-export function noteFailure(key: string) {
-  const a = attempts.get(key);
-  const fresh = !a || a.until < Date.now();
-  attempts.set(key, { n: fresh ? 1 : a.n + 1, until: Date.now() + 15 * 60_000 });
-}
-export const clearFailures = (key: string) => attempts.delete(key);
