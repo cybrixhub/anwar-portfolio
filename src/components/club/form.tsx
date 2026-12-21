@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useId, useState } from "react";
-import { Check as CheckIcon, Copy } from "lucide-react";
+import { Check as CheckIcon, Copy, Eye, EyeOff } from "lucide-react";
 import { AdminField, FormMessage, SubmitButton, inputCls, useAdminForm } from "@/components/admin/ui";
 import type { ActionState } from "@/lib/club/types";
 
@@ -60,6 +60,25 @@ type FieldProps = {
   rows?: number;
 } & Omit<React.ComponentProps<"input">, "name" | "className" | "defaultValue">;
 
+/** Password input with a button that shows what was typed or filled in by the browser. */
+function PasswordInput(props: React.ComponentProps<"input">) {
+  const [show, setShow] = useState(false);
+  const Icon = show ? EyeOff : Eye;
+  return (
+    <div className="relative">
+      <input {...props} type={show ? "text" : "password"} className={`${inputCls} pr-12`} />
+      <button
+        type="button"
+        onClick={() => setShow((v) => !v)}
+        aria-label={show ? "Hide password" : "Show password"}
+        className="absolute inset-y-0 right-0 grid w-12 place-items-center text-ink-soft hover:text-ink"
+      >
+        <Icon aria-hidden className="size-5" />
+      </button>
+    </div>
+  );
+}
+
 /** Labelled input, textarea (`rows`) or select (`options`) that shows its own error. */
 export function F({ name, label, hint, className, defaultValue, options, choose, rows, ...rest }: FieldProps) {
   const error = useContext(Errors)[name];
@@ -82,6 +101,8 @@ export function F({ name, label, hint, className, defaultValue, options, choose,
         </select>
       ) : rows ? (
         <textarea {...common} rows={rows} placeholder={rest.placeholder} maxLength={rest.maxLength} className={`${inputCls} resize-y`} />
+      ) : rest.type === "password" ? (
+        <PasswordInput {...common} {...rest} />
       ) : (
         <input {...common} {...rest} className={`${inputCls} read-only:bg-ink/5 read-only:text-ink-soft`} />
       )}

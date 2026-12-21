@@ -3,8 +3,9 @@ import Image from "next/image";
 import { EyeOff, Minus, Plus } from "lucide-react";
 import { VerifiedMark } from "./ui";
 import type { Opportunity } from "@/lib/club/db";
-const joinLink = { label: "Become a Founding Member", href: "/brokers-club/join" };
 import portrait from "../../../public/images/abdullah-portrait-desk.jpg";
+
+const joinLink = { label: "Become a Founding Member", href: "/brokers-club/join" };
 
 /* Sections shared by the club's public pages. */
 
